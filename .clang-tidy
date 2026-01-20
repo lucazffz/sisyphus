@@ -1,3 +1,4 @@
+# clang-tidy docs: https://clang.llvm.org/extra/clang-tidy/
 # checks copied from: https://github.com/cpp-best-practices/gui_starter_template/blob/main/.clang-tidy
 Checks: "*,
         -abseil-*,
@@ -17,18 +18,19 @@ FormatStyle: llvm
 HeaderFilterRegex: ''
 WarningsAsErrors: ''
 CheckOptions:
-  - { key: readability-identifier-naming.StructCase,            value: Camel_Snake_Case  }
-  - { key: readability-identifier-naming.MemberCase,            value: lower_case }
-  - { key: readability-identifier-naming.MemberIgnoredRegexp,   value: "_.*" }
-  - { key: readability-identifier-naming.ConstantParameterCase, value: lower_case }
-  - { key: readability-identifier-naming.FunctionCase,          value: lower_case }
-  - { key: readability-identifier-naming.FunctionIgnoredRegexp, value: "_.*" }
-  - { key: readability-identifier-naming.ParameterCase,         value: lower_case }
-  - { key: readability-identifier-naming.VariableCase,          value: lower_case }
-  - { key: readability-identifier-naming.ConstantCase,          value: UPPER_CASE }
-  - { key: readability-identifier-naming.GlobalVariableCase,    value: lower_case }
-  - { key: readability-identifier-naming.GlobalVariablePrefix,  value: 'g_'       }
-  - { key: readability-identifier-naming.UnionCase,             value: Camel_Snake_Case  } 
-  - { key: readability-identifier-naming.EnumCase,              value: Camel_Snake_Case  }
-  - { key: readability-identifier-naming.TypedefCase,           value: Camel_Snake_Case  } 
-  - { key: readability-identifier-naming.TypedefSuffix,         value: '_t'       }
+# readabiliy-identifier-naming docs: https://clang.llvm.org/extra/clang-tidy/checks/readability/identifier-naming.html
+  - { key: readability-identifier-naming.StructCase,            value: Camel_Snake_Case }
+  - { key: readability-identifier-naming.MemberCase,            value: lower_case       }
+  - { key: readability-identifier-naming.MemberIgnoredRegexp,   value: "_.*"            }
+  - { key: readability-identifier-naming.ConstantParameterCase, value: lower_case       }
+  - { key: readability-identifier-naming.FunctionCase,          value: lower_case       }
+  - { key: readability-identifier-naming.FunctionIgnoredRegexp, value: "_.*"            }
+  - { key: readability-identifier-naming.ParameterCase,         value: lower_case       }
+  - { key: readability-identifier-naming.VariableCase,          value: lower_case       }
+  - { key: readability-identifier-naming.ConstantCase,          value: UPPER_CASE       }
+  - { key: readability-identifier-naming.GlobalVariableCase,    value: lower_case       }
+  - { key: readability-identifier-naming.GlobalVariablePrefix,  value: 'g_'             }
+  - { key: readability-identifier-naming.UnionCase,             value: Camel_Snake_Case } 
+  - { key: readability-identifier-naming.EnumCase,              value: Camel_Snake_Case }
+  - { key: readability-identifier-naming.TypedefCase,           value: Camel_Snake_Case } 
+  - { key: readability-identifier-naming.TypedefSuffix,         value: '_t'             }
