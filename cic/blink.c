@@ -12,4 +12,17 @@ void loop() {
 }
 
 //avrdude -p t13a -c arduino_as_isp -P /dev/ttyACM0 -U flash:w:blink.ino.hex
+//avrdude -p t13 -c arduino_as_isp -P /dev/ttyACM0 -U hfuse:w:0xFB:m -U lfuse:w:0x70:m
+
+/*
+# Set the fuse values
+avrdude -p t13a -c arduino_as_isp -P /dev/ttyACM0 -U hfuse:w:0xFB:m -U lfuse:w:0x70:m
+
+# Upload the HEX file
+avrdude -p t13a -c arduino_as_isp -P /dev/ttyACM0 -U flash:w:/path/to/your_sketch.hex:i
+
+# Check Fuse settings
+avrdude -p t13 -c arduino_as_isp -P /dev/ttyACM0 -v
+
+*/
 
