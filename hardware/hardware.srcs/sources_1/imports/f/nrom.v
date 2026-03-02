@@ -19,6 +19,9 @@ module nrom (
     output ciram_ce_n,
     output ciram_a10
 );
+    
+
+
     wire ppu_a13_n;
     wire [7:0] ppu_data_out;
     wire [7:0] cpu_data_out;

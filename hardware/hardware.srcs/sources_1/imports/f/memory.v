@@ -14,7 +14,11 @@ module mem #(
     output [7:0] data_out
 );
   reg [7:0] ram[0:MEM_DEPTH-1];
-  
+
+  initial begin
+        $readmemh("prg_mem_init.mem", ram);
+  end
+
   // not neccrecaily good for FPGA implementation, problems:
   // 1. no clock which might cause glithes
   // 2. internal tri-state logic, not good for FPGA implementation
