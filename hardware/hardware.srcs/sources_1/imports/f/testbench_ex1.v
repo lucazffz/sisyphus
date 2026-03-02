@@ -16,7 +16,7 @@ module test ();
     wire ciram_ce_n;
     wire ciram_a10;
 
-    wire [5:0] test_results;
+    reg [5:0] test_results;
 
     // instantiate DUT
     nrom nrom1(
@@ -49,11 +49,11 @@ module test ();
         $display("--- CHR memory reads (via PPU) ---");
         ppu_rd_n = 0; // enable PPU output
         ppu_addr = 14'h000; #5 $display("chr[0] = %02x", ppu_data); 
-        assign test_results[0] = (ppu_data == 8'h00); // expect 0x00 
+        test_results[0] = (ppu_data == 8'h00); // expect 0x00 
         ppu_addr = 14'h010; #5 $display("chr[0x10] = %02x", ppu_data);
-        assign test_results[1] = (ppu_data == 8'hFF); // expect 0xFF
+        test_results[1] = (ppu_data == 8'hFF); // expect 0xFF
         ppu_addr = 14'h1FF; #5 $display("chr[0x1FF] = %02x", ppu_data);
-        assign test_results[2] = (ppu_data == 8'h00); // expect 0x00
+        test_results[2] = (ppu_data == 8'h00); // expect 0x00
         ppu_rd_n = 1;
 
         // Read from PRG memory (CPU side)
@@ -62,16 +62,16 @@ module test ();
         $display("--- PRG memory reads (via CPU) ---");
         romsel_n = 0; // enable PRG output
         cpu_addr = 15'h0000; #5 $display("prg[0] = %02x", cpu_data);
-        assign test_results[3] = (cpu_data == 8'h00); // expect 0x00
+        test_results[3] = (cpu_data == 8'h00); // expect 0x00
         cpu_addr = 15'h1000; #5 $display("prg[0x1000] = %02x", cpu_data);
-        assign test_results[4] = (cpu_data == 8'hFF); // expect 0xFF
+        test_results[4] = (cpu_data == 8'hFF); // expect 0xFF
         cpu_addr = 15'h7FFF; #5 $display("prg[0x7FFF] = %02x", cpu_data);
-        assign test_results[5] = (cpu_data == 8'h00); // expect 0x00
+        test_results[5] = (cpu_data == 8'h00); // expect 0x00
         romsel_n = 1;
 
         $display("Test results: %06b", test_results);
         if (test_results == 6'b111111) $display("All tests passed!");
-        else $display("Some tests failed!");
+        else $display("Some tests failed!: %06b", test_results);
 
         $display("Done");
         $finish;

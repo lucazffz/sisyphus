@@ -1,0 +1,154 @@
+`timescale 1ns/1ps
+
+module test ();
+
+    // PPU signals
+    reg [13:0] ppu_addr;
+    wire [7:0] ppu_data;
+    reg ppu_rd_n;
+
+    // CPU signals
+    reg [14:0] cpu_addr;
+    wire [7:0] cpu_data;
+    reg romsel_n;
+
+    // helper regs for tests
+    reg [7:0] prg_lo;
+    reg [7:0] prg_hi;
+    wire irq_n;
+    wire ciram_ce_n;
+    wire ciram_a10;
+
+    reg [2:0] chr_mem_test_results;
+    reg [2:0] prg_mem_test_results;
+    reg prg_mapping_test_result;
+    reg tri_state_cpu_test_result;
+    reg tri_state_ppu_test_result;
+
+    reg [4:0] test_results;
+
+    // instantiate DUT
+    nrom nrom1(
+        .ppu_data(ppu_data),
+        .ppu_addr(ppu_addr),
+        .ppu_rd_n(ppu_rd_n),
+        .cpu_data(cpu_data),
+        .cpu_addr(cpu_addr),
+        .romsel_n(romsel_n),
+        .irq_n(irq_n),
+        .ciram_ce_n(ciram_ce_n),
+        .ciram_a10(ciram_a10)
+    );
+
+    
+    function [31:0] pass_fail_str;
+        input result;
+        begin
+            pass_fail_str = result ? "PASS" : "FAIL";
+        end
+    endfunction
+        
+
+    initial begin
+        // preload memories from hex files (same folder)
+        $readmemh("chr_mem_init.mem", nrom1.chr_mem.ram);
+        $readmemh("prg_mem_init.mem", nrom1.prg_mem.ram);
+
+        // default inactive signals
+        ppu_addr = 14'd0;
+        cpu_addr = 15'd0;
+        ppu_rd_n = 1;
+        romsel_n = 1;
+
+        // clear test results
+        test_results = 7'b0;
+        prg_lo = 8'h00;
+        prg_hi = 8'h00;
+
+        // small delay then perform reads
+        #5
+
+        // Read from CHR memory (PPU side)
+        $display("--- CHR memory reads (via PPU) ---");
+        ppu_rd_n = 0; // enable PPU output
+        ppu_addr = 14'h000; #5 $display("chr[0] = %02x", ppu_data);
+        chr_mem_test_results[0] = (ppu_data == 8'h00); // expect 0x00
+        ppu_addr = 14'h010; #5 $display("chr[0x10] = %02x", ppu_data);
+        chr_mem_test_results[1] = (ppu_data == 8'hFF); // expect 0xFF
+        ppu_addr = 14'h1FF; #5 $display("chr[0x1FF] = %02x", ppu_data);
+        chr_mem_test_results[2] = (ppu_data == 8'h00); // expect 0x00
+        ppu_rd_n = 1;
+
+        // Read from PRG memory (CPU side)
+        #5
+
+        $display("--- PRG memory reads (via CPU) ---");
+        romsel_n = 0; // enable PRG output
+        cpu_addr = 15'h0000; #5 $display("prg[0] = %02x", cpu_data);
+        prg_mem_test_results[0] = (cpu_data == 8'h00); // expect 0x00
+        cpu_addr = 15'h1000; #5 $display("prg[0x1000] = %02x", cpu_data);
+        prg_mem_test_results[1] = (cpu_data == 8'hFF); // expect 0xFF
+        cpu_addr = 15'h7FFF; #5 $display("prg[0x7FFF] = %02x", cpu_data);
+        prg_mem_test_results[2] = (cpu_data == 8'h00); // expect 0x00
+
+        // PRG mapping/mirror detection: read base and base+16KB
+        cpu_addr = 15'h0000; #5 prg_lo = cpu_data;
+        cpu_addr = 15'h4000; #5 prg_hi = cpu_data; // 16KB = 0x4000
+        $display("PRG mapping check: prg[0]=%02x prg[0+16KB]=%02x", prg_lo, prg_hi);
+        // If they match then this is a 16KB PRG mirrored into the upper half
+        if (prg_lo == prg_hi) begin
+            $display("Detected 16KB PRG (mirrored)");
+            prg_mapping_test_result = 1'b1;
+        end else begin
+            $display("Detected 32KB PRG (no mirror)");
+            prg_mapping_test_result = 1'b0;
+        end
+
+        romsel_n = 1;
+        ppu_rd_n = 1;
+
+        #5
+
+        if (cpu_data === 8'hzz) begin
+            $display("Tri-state check passed: CPU data bus is high impedance when romsel_n is high");
+            tri_state_cpu_test_result = 1'b1; // pass the tri-state test
+        end else begin
+            $display("Error: CPU data bus should be high impedance when romsel_n is high");
+            test_results[7] = 1'b0; // fail the tri-state test
+        end
+
+        #5
+        
+        if (ppu_data === 8'hzz) begin
+            $display("Tri-state check passed: PPU data bus is high impedance when ppu_rd_n is high");
+            tri_state_ppu_test_result = 1'b1; // pass the tri-state test
+        end else begin
+            $display("Error: PPU data bus should be high impedance when ppu_rd_n is high");
+            tri_state_ppu_test_result = 1'b0; // fail the tri-state test
+        end
+
+        // Update test_results based on individual test results
+        test_results[0] = &chr_mem_test_results; // all CHR mem tests must pass
+        test_results[1] = &prg_mem_test_results; // all PRG mem tests must pass
+        test_results[2] = prg_mapping_test_result;
+        test_results[3] = tri_state_cpu_test_result;
+        test_results[4] = tri_state_ppu_test_result;
+
+        $display("Test results: %05b", test_results);
+        if (test_results == 5'b11111) $display("All tests passed!");
+        else $display("Some tests failed.");
+
+        if (test_results != 5'b11111) begin
+            $display("Detailed test results:");
+            $display("CHR mem test: %s", pass_fail_str(&chr_mem_test_results));
+            $display("PRG mem test: %s", pass_fail_str(&prg_mem_test_results));
+            $display("PRG mapping test (16KB mirror detection): %s", pass_fail_str(prg_mapping_test_result));
+            $display("CPU tri-state test: %s", pass_fail_str(tri_state_cpu_test_result));
+            $display("PPU tri-state test: %s", pass_fail_str(tri_state_ppu_test_result));
+        end
+
+        $display("Done");
+        $finish;
+    end
+
+endmodule
