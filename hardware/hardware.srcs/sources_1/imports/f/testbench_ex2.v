@@ -114,7 +114,7 @@ module test ();
             tri_state_cpu_test_result = 1'b1; // pass the tri-state test
         end else begin
             $display("Error: CPU data bus should be high impedance when romsel_n is high");
-            test_results[7] = 1'b0; // fail the tri-state test
+            tri_state_cpu_test_result = 1'b0; // fail the tri-state test
         end
 
         #5
