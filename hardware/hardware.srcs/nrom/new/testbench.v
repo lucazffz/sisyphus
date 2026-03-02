@@ -1,6 +1,6 @@
 `timescale 1ns/1ps
 
-module test ();
+module testbench ();
 
     // PPU signals
     reg [13:0] ppu_addr;

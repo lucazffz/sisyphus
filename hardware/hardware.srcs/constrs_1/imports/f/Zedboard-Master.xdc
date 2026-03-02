@@ -79,7 +79,8 @@
 # ----------------------------------------------------------------------------
 # Clock Source - Bank 13
 # ---------------------------------------------------------------------------- 
-set_property PACKAGE_PIN Y9 [get_ports {GCLK}];  # "GCLK"
+create_clock -period 10.000 -name gclk -waveform [0.000 5.000] [get_ports gclk]
+set_property PACKAGE_PIN Y9 [get_ports {gclk}];  # "GCLK"
 
 # ----------------------------------------------------------------------------
 # JA Pmod - Bank 13 
@@ -172,7 +173,7 @@ set_property PACKAGE_PIN Y9 [get_ports {GCLK}];  # "GCLK"
 # ----------------------------------------------------------------------------
 # User LEDs - Bank 33
 # ---------------------------------------------------------------------------- 
-set_property PACKAGE_PIN T22 [get_ports {LD0}];  # "LD0"
+#set_property PACKAGE_PIN T22 [get_ports {LD0}];  # "LD0"
 #set_property PACKAGE_PIN T21 [get_ports {LD1}];  # "LD1"
 #set_property PACKAGE_PIN U22 [get_ports {LD2}];  # "LD2"
 #set_property PACKAGE_PIN U21 [get_ports {LD3}];  # "LD3"
