@@ -34,7 +34,7 @@ module nrom (
     assign ciram_a10 = ppu_addr[10]; // vertical mirroring
     
     // handle data busses tri-state logic
-    assign ppu_d_tx_en = ~ppu_rd_n & ~ppu_a13_n;
+    assign ppu_d_tx_en = ~ppu_rd_n & ppu_a13_n;
     assign cpu_d_tx_en = ~romsel_n; // maybe and with CPU_RW to prevent NROM bus conflicts
     
     // memory mapping
