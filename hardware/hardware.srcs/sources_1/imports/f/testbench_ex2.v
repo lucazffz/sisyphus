@@ -41,10 +41,21 @@ module test ();
     );
 
     
-    function [31:0] pass_fail_str;
+    function [55:0] pass_fail_str;
         input result;
         begin
-            pass_fail_str = result ? "PASS" : "FAIL";
+            case(result)
+                1'b1: pass_fail_str = {"PASS", {3{" "}}};
+                1'b0: pass_fail_str = {"FAIL", {3{" "}}};
+                default: pass_fail_str = "UNKNOWN";
+            endcase
+        end
+    endfunction
+
+    function [95:0] mirror_str;
+        input result;
+        begin
+            mirror_str = result ? {"MIRRORING", {3{" "}}} : "NO MIRRORING";
         end
     endfunction
         
@@ -135,17 +146,15 @@ module test ();
         test_results[4] = tri_state_ppu_test_result;
 
         $display("Test results: %05b", test_results);
-        if (test_results == 5'b11111) $display("All tests passed!");
+        if (test_results == 5'b11x11) $display("All tests passed!");
         else $display("Some tests failed.");
 
-        if (test_results != 5'b11111) begin
-            $display("Detailed test results:");
-            $display("CHR mem test: %s", pass_fail_str(&chr_mem_test_results));
-            $display("PRG mem test: %s", pass_fail_str(&prg_mem_test_results));
-            $display("PRG mapping test (16KB mirror detection): %s", pass_fail_str(prg_mapping_test_result));
-            $display("CPU tri-state test: %s", pass_fail_str(tri_state_cpu_test_result));
-            $display("PPU tri-state test: %s", pass_fail_str(tri_state_ppu_test_result));
-        end
+        $display("Detailed test results:");
+        $display("CHR mem test: %s", pass_fail_str(&chr_mem_test_results));
+        $display("PRG mem test: %s", pass_fail_str(&prg_mem_test_results));
+        $display("PRG mapping test (16KB mirror detection): %s", mirror_str(prg_mapping_test_result));
+        $display("CPU tri-state test: %s", pass_fail_str(tri_state_cpu_test_result));
+        $display("PPU tri-state test: %s", pass_fail_str(tri_state_ppu_test_result));
 
         $display("Done");
         $finish;
