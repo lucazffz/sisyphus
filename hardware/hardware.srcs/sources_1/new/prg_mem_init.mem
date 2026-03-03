@@ -1,4 +1,5 @@
 // Ice CLimber (NTSC) PRG ROM
+// command used: hexdump -v -e '16/1 "%02x " "\n"' -s 16 -n 16KB <rom file path>
 @0000 
 01 4c b8 e3 94 00 ed df 81 00 03 05 c6 c6 c6 04
 c6 04 04 06 78 d8 a9 10 8d 00 20 a2 ff 9a ad 02
