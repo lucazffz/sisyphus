@@ -47,9 +47,9 @@ module nrom (
         .ce(ppu_a13_n)
     );
 
-    mem #(.MEM_DEPTH(32768), .INIT_FILE("prg_mem_init.mem")) prg_mem (
+    mem #(.MEM_DEPTH(16384), .INIT_FILE("prg_mem_init.mem")) prg_mem (
         .clk(clk),
-        .addr(cpu_addr),
+        .addr(cpu_addr[13:0]),
         .data_in(cpu_data_in),
         .data_out(cpu_data_out),
         .wr_n(1),
