@@ -1,5 +1,5 @@
 // Ice CLimber (NTSC) CHR ROM
-// command used: hexdump -v -e '16/1 "%02x " "\n"' -s 16400 -n 8KB <rom file path>
+// command used: hexdump -v -e '16/1 "%02x " "\n"' -s 16400 -n 8KiB <rom file path>
 @0000
 00 00 00 00 00 0f 1f 13 00 00 00 00 00 00 00 00
 11 0d 0b 1b 1f 3d 1c 1f 00 00 00 00 00 00 00 00
@@ -501,3 +501,15 @@ aa 55 aa 75 ba fd ff ff ff ff ff ff ff ff ff ff
 00 00 00 00 00 00 00 00 1e 06 66 7e 7e 3c 00 00
 00 00 00 00 00 00 00 00 00 00 0c 1c 3c 3c 6c 6c
 00 00 00 00 00 00 00 00 6c 7e 7e 7e 0c 0c 00 00
+00 00 00 00 00 00 00 00 00 00 7e 7e 7e 60 7c 7e
+00 00 00 00 00 00 00 00 06 06 66 7e 7e 3c 00 00
+00 00 00 00 00 00 00 00 00 00 3c 7e 7e 66 60 7c
+00 00 00 00 00 00 00 00 7e 66 66 7e 7e 3c 00 00
+00 00 00 00 00 00 00 00 00 00 7e 7e 7e 66 0e 0c
+00 00 00 00 00 00 00 00 1c 18 18 18 18 18 00 00
+00 00 00 00 00 00 00 00 00 00 3c 7e 7e 66 66 3c
+00 00 00 00 00 00 00 00 7e 66 66 7e 7e 3c 00 00
+3c 42 99 a1 a1 99 42 3c 00 00 00 00 00 00 00 00
+ff ff ff ff ff ff ff ff 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 ff ff ff ff ff ff ff ff
+ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
