@@ -41,6 +41,7 @@ module test ();
         .cpu_data_in(cpu_data_in),
         .cpu_data_out(cpu_data_out),
         .cpu_addr(cpu_addr),
+        .cpu_rw(cpu_rw),
         .romsel_n(romsel_n),
         .irq_n(irq_n),
         .ciram_ce_n(ciram_ce_n),
@@ -49,6 +50,7 @@ module test ();
         .ppu_d_tx_en(ppu_d_tx_en)
     );
 
+    reg cpu_rw; // added cpu_rw signal for tri-state test
     
     function [55:0] pass_fail_str;
         input result;
@@ -140,7 +142,8 @@ module test ();
 
         romsel_n = 1;
         ppu_rd_n = 1;
-
+        
+        cpu_rw = 1; // set to read mode for tri-state test
         cpu_addr = 15'h8FFF; // an address outside of PRG ROM range to check tri-state behavior
 
         @(posedge clk); // wait for CPU data bus to go high impedance
