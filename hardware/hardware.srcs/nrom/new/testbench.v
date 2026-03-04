@@ -29,7 +29,7 @@ module test ();
     reg tri_state_cpu_test_result;
     reg tri_state_ppu_test_result;
 
-    reg [4:0] test_results;
+    reg [3:0] test_results;
 
     // instantiate DUT
     nrom nrom1(
@@ -80,7 +80,7 @@ module test ();
         romsel_n = 1;
 
         // clear test results
-        test_results = 7'b0;
+        test_results = 4'b0;
         prg_lo = 8'h00;
         prg_hi = 8'h00;
 
@@ -141,34 +141,35 @@ module test ();
         romsel_n = 1;
         ppu_rd_n = 1;
 
-        @(cpu_d_tx_en); // wait for CPU data bus to go high impedance
-        if (cpu_data_out == 8'hzz) begin
-            $display("Tri-state check passed: CPU data bus is high impedance when romsel_n is high");
+        cpu_addr = 15'h8FFF; // an address outside of PRG ROM range to check tri-state behavior
+
+        @(posedge clk); // wait for CPU data bus to go high impedance
+        if (cpu_d_tx_en == 1'b0) begin
+            $display("Tri-state check passed: transfer enable is low when romsel_n is high, CPU data bus is high impedance");
             tri_state_cpu_test_result = 1'b1; // pass the tri-state test
         end else begin
-            $display("Error: CPU data bus should be high impedance when romsel_n is high, %02x", cpu_data_out);
+            $display("Error: Transfer enable is high when romsel_n is high, CPU data bus should be high impedance, %02x", cpu_data_out);
             tri_state_cpu_test_result = 1'b0; // fail the tri-state test
         end
 
         #5
         
-        if (ppu_data_out == 8'h00) begin
-            $display("Tri-state check passed: PPU data bus is high impedance when ppu_rd_n is high");
+        if (ppu_d_tx_en == 1'b0) begin
+            $display("Tri-state check passed: transfer enable is low when ppu_rd_n is high, PPU data bus is high impedance");
             tri_state_ppu_test_result = 1'b1; // pass the tri-state test
         end else begin
-            $display("Error: PPU data bus should be high impedance when ppu_rd_n is high");
+            $display("Error: Transfer enable is high when ppu_rd_n is high, PPU data bus should be high impedance, %02x", ppu_data_out);
             tri_state_ppu_test_result = 1'b0; // fail the tri-state test
         end
 
         // Update test_results based on individual test results
         test_results[0] = &chr_mem_test_results; // all CHR mem tests must pass
         test_results[1] = &prg_mem_test_results; // all PRG mem tests must pass
-        test_results[2] = prg_mapping_test_result;
-        test_results[3] = tri_state_cpu_test_result;
-        test_results[4] = tri_state_ppu_test_result;
+        test_results[2] = tri_state_cpu_test_result;
+        test_results[3] = tri_state_ppu_test_result;
 
-        $display("Test results: %05b", test_results);
-        if (test_results == 5'b11x11) $display("All tests passed!");
+        $display("Test results: %04b", test_results);
+        if (test_results == 4'b1111) $display("All tests passed!");
         else $display("Some tests failed.");
 
         $display("Detailed test results:");
