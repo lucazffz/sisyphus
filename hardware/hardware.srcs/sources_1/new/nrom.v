@@ -11,9 +11,9 @@ module nrom (
     input [7:0] cpu_data_in,
     output [7:0] cpu_data_out,
     input [14:0] cpu_addr,
-    //input cpu_rw,
+    input cpu_rw,
 
-    // System pins 
+    //System pins, 
     //input m2,
     //input system_clk,
     input romsel_n,
@@ -34,8 +34,10 @@ module nrom (
     assign ciram_a10 = ppu_addr[10]; // vertical mirroring
     
     // handle data busses tri-state logic
-    assign ppu_d_tx_en = ~ppu_rd_n & ~ppu_a13_n;
-    assign cpu_d_tx_en = ~romsel_n; // maybe and with CPU_RW to prevent NROM bus conflicts
+    assign ppu_d_tx_en = ~ppu_rd_n & ppu_a13_n;
+    assign cpu_d_tx_en = ~romsel_n & cpu_rw; // maybe and with CPU_RW to prevent NROM bus conflicts,
+    //should not be an issue as CPU_RW should never be high when romsel_n is high,
+    //but better safe than sorry
     
     // memory mapping
     mem #(.MEM_DEPTH(8192), .INIT_FILE("chr_mem_init.mem")) chr_mem (
