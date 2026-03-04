@@ -22256,6 +22256,16 @@
 	)
 	(wire
 		(pts
+			(xy 106.68 90.17) (xy 120.65 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "21a3a945-35b6-44ba-a2bb-4d12cb31b411")
+	)
+	(wire
+		(pts
 			(xy 209.55 127) (xy 223.52 127)
 		)
 		(stroke
@@ -22343,6 +22353,16 @@
 			(type default)
 		)
 		(uuid "280c2c1f-b07d-461b-bc99-f57ea9f88580")
+	)
+	(wire
+		(pts
+			(xy 106.68 87.63) (xy 119.38 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "29f2ef06-33c9-44c7-8d0f-7e9bf28fc680")
 	)
 	(wire
 		(pts
@@ -22773,16 +22793,6 @@
 			(type default)
 		)
 		(uuid "47fc9031-620f-44a7-be82-7b0aef8b8555")
-	)
-	(wire
-		(pts
-			(xy 106.68 82.55) (xy 113.03 82.55)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "487cbb48-6b87-4c26-a5a0-aa24d431af0f")
 	)
 	(wire
 		(pts
@@ -24106,6 +24116,16 @@
 	)
 	(wire
 		(pts
+			(xy 118.11 85.09) (xy 118.11 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a10fbf7b-d8ff-4ec7-9ae5-1ff7744b3b1a")
+	)
+	(wire
+		(pts
 			(xy 173.99 176.53) (xy 167.64 176.53)
 		)
 		(stroke
@@ -24223,6 +24243,16 @@
 			(type default)
 		)
 		(uuid "a78ddb1e-6a43-4e88-a3e2-6ae210f2a722")
+	)
+	(wire
+		(pts
+			(xy 119.38 83.82) (xy 121.92 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a7de4618-8908-4cbb-8780-5dad2de881bf")
 	)
 	(wire
 		(pts
@@ -24596,6 +24626,16 @@
 	)
 	(wire
 		(pts
+			(xy 119.38 87.63) (xy 119.38 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bb7dd82b-66ba-4fab-867c-aeb198073a3a")
+	)
+	(wire
+		(pts
 			(xy 467.36 168.91) (xy 481.33 168.91)
 		)
 		(stroke
@@ -24646,6 +24686,16 @@
 	)
 	(wire
 		(pts
+			(xy 120.65 86.36) (xy 121.92 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bfd1f9e8-5326-4c77-a702-ab284dd76736")
+	)
+	(wire
+		(pts
 			(xy 113.03 41.91) (xy 143.51 41.91)
 		)
 		(stroke
@@ -24663,6 +24713,16 @@
 			(type default)
 		)
 		(uuid "c3bc3c1b-3f18-4127-abb0-c31171e8d16f")
+	)
+	(wire
+		(pts
+			(xy 118.11 81.28) (xy 121.92 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c3d59955-b538-49ea-86c1-576027c1eb44")
 	)
 	(wire
 		(pts
@@ -24796,16 +24856,6 @@
 	)
 	(wire
 		(pts
-			(xy 106.68 85.09) (xy 113.03 85.09)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cc359e29-0cf0-414b-bc13-3eb3fc49b30f")
-	)
-	(wire
-		(pts
 			(xy 53.34 151.13) (xy 127 151.13)
 		)
 		(stroke
@@ -24856,16 +24906,6 @@
 	)
 	(wire
 		(pts
-			(xy 106.68 87.63) (xy 113.03 87.63)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ce27707e-a071-4f36-932f-0fb60938e68b")
-	)
-	(wire
-		(pts
 			(xy 292.1 182.88) (xy 306.07 182.88)
 		)
 		(stroke
@@ -24913,6 +24953,16 @@
 			(type default)
 		)
 		(uuid "d0cccb0a-1a92-49a2-a106-39179bf1117a")
+	)
+	(wire
+		(pts
+			(xy 120.65 90.17) (xy 120.65 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d16a2866-51f3-404c-808f-4844ff37382a")
 	)
 	(wire
 		(pts
@@ -25583,6 +25633,16 @@
 			(type default)
 		)
 		(uuid "f396f6d1-6a85-4fb9-9f36-157700777a3e")
+	)
+	(wire
+		(pts
+			(xy 106.68 85.09) (xy 118.11 85.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f400c26f-f2e5-4663-9cb8-8712c310184c")
 	)
 	(wire
 		(pts
@@ -30885,7 +30945,7 @@
 	)
 	(symbol
 		(lib_id "pmod:PMOD-Host-x2-GPIO")
-		(at 116.84 93.98 0)
+		(at 125.73 92.71 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -30893,7 +30953,7 @@
 		(dnp no)
 		(uuid "3e711b61-ad09-4ac8-a894-84f35319ee30")
 		(property "Reference" "JA1"
-			(at 122.936 77.216 0)
+			(at 131.826 75.946 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -30901,7 +30961,7 @@
 			)
 		)
 		(property "Value" "PMOD-Host-x2-GPIO"
-			(at 124.46 101.6 90)
+			(at 133.35 100.33 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -30910,7 +30970,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 118.11 86.36 0)
+			(at 127 85.09 0)
 			(effects
 				(font
 					(size 1.524 1.524)
@@ -30918,7 +30978,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 118.11 86.36 0)
+			(at 127 85.09 0)
 			(effects
 				(font
 					(size 1.524 1.524)
@@ -30926,7 +30986,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 116.84 93.98 0)
+			(at 125.73 92.71 0)
 			(effects
 				(font
 					(size 1.27 1.27)
