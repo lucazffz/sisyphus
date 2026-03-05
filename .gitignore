@@ -131,11 +131,7 @@ fp-info-cache
 unisims
 
 ## dirs
-vivado.cache/
-vivado.hw/
-vivado.ip_user_files/
-vivado.runs/
-vivado.sim/
+vivado/
 platform/
 
 ###### for Xilinx Vivado|ISE
