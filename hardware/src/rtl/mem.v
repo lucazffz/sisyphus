@@ -17,17 +17,15 @@ module mem #(
     input [7:0] data_in,
     output reg [7:0] data_out
 );
-    (* ram_style = "block" *) reg [7:0] ram[MEM_DEPTH-1:0];
-    
-    initial begin
-        if (INIT_FILE != "") 
-            $readmemh(INIT_FILE, ram, 0, MEM_DEPTH-1);
-    end
+  (* ram_style = "block" *) reg [7:0] ram[MEM_DEPTH-1:0];
 
-    always @(posedge clk) begin
-        if (ce && !wr_n) 
-            ram[addr] <= data_in;
-        data_out <= (ce && wr_n) ? ram[addr] : 8'h00; // wr_n here???
-    end
+  initial begin
+    if (INIT_FILE != "") $readmemh(INIT_FILE, ram, 0, MEM_DEPTH - 1);
+  end
+
+  always @(posedge clk) begin
+    if (ce && !wr_n) ram[addr] <= data_in;
+    data_out <= (ce && wr_n) ? ram[addr] : 8'h00;  // wr_n here???
+  end
 endmodule
 
