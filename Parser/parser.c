@@ -76,8 +76,7 @@ int main() {
     return 0;
 }
 
-Nes_2_t ines_parse_data(uint8_t data[]) {
-    Nes_2_t nes;
+bool ines_parse_data(uint8_t data[], Nes_2_t* nes) {
     Nes_2_Header_t header;
 
     header.prg_rom_size = data[4];
@@ -94,8 +93,7 @@ Nes_2_t ines_parse_data(uint8_t data[]) {
             header.format = FORMAT_INES;
         }
     } else {
-        fprintf(stderr, "Invalid iNES file: Missing magic number.\n");
-        exit(EXIT_FAILURE);
+       return false;
     }
     //assignments for flags 6
     if (data[6] & 0x01) {
@@ -158,10 +156,10 @@ Nes_2_t ines_parse_data(uint8_t data[]) {
 
     uint16_t chr_rom_base_address = prg_rom_base_address + prg_rom_size;
 
-    nes.header = header;
-    nes.trainer = header.trainer ? &data[16] : NULL; //Trainer starts immediately after the header if present.
-    nes.prg_rom = &data[prg_rom_base_address];
-    nes.chr_rom = &data[chr_rom_base_address];
+    nes -> header = header;
+    nes -> trainer = header.trainer ? &data[16] : NULL; //Trainer starts immediately after the header if present.
+    nes -> prg_rom = &data[prg_rom_base_address];
+    nes -> chr_rom = &data[chr_rom_base_address];
 
     //PRG RAM and NVRAM sizes are calculated based on the value in header[10]. If the value is 0, there is no RAM. Otherwise, the size is 64 bytes shifted left by (value - 1).
     if ((data[10] & 0x0F) == 0){
@@ -210,6 +208,6 @@ Nes_2_t ines_parse_data(uint8_t data[]) {
     header.misc_rom = data[14];
     header.default_expansion_device = data[15];
 
-return nes;
+return true;
 }
 
