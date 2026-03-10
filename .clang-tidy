@@ -4,6 +4,7 @@ Checks: "-*,
         cert-*,
         clang-analyzer-*,
         readability-*,
+        -readability-magic-numbers,
         -cppcoreguidelines-*,
         -modernize-*"
 FormatStyle: llvm
