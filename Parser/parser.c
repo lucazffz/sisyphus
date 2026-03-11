@@ -72,10 +72,6 @@ typedef struct {
 
 } Nes_2_t;
 
-int main() {
-    return 0;
-}
-
 bool ines_parse_data(uint8_t data[], Nes_2_t* nes) {
     Nes_2_Header_t header;
 
@@ -87,7 +83,7 @@ bool ines_parse_data(uint8_t data[], Nes_2_t* nes) {
     uint16_t prg_rom_base_address = 16; //Header is 16 bytes, trainer is 512 bytes if present, then PRG ROM starts.
 
     if(data[0] == 'N' && data[1] == 'E' && data[2] == 'S' && data[3]== 0x1A) {
-        if (data[7] & 0x0C == 0x08) {
+        if ((data[7] & 0x0C) == 0x08) {
             header.format = FORMAT_INES_2;
         } else {
             header.format = FORMAT_INES;
@@ -199,9 +195,6 @@ bool ines_parse_data(uint8_t data[], Nes_2_t* nes) {
         case 0x03:
             header.timing_mode = TIMING_DENDY;
             break;
-        default:
-            fprintf(stderr, "Invalid timing mode in iNES 2.0 header.\n");
-            exit(EXIT_FAILURE);
     }
 
     header.console_type_data = data[13]; //header[13] vs. system type or extended console type.
@@ -210,4 +203,83 @@ bool ines_parse_data(uint8_t data[], Nes_2_t* nes) {
 
 return true;
 }
+//Function for finding the size of the file for memory allocation.
+long int ines_find_size(char file_name[]) {
+    // opening the file in read mode
+    FILE* fp = fopen(file_name, "r");
+
+    // checking if the file exist or not
+    if (fp == NULL) {
+        printf("File Not Found!\n");
+        return -1;
+    }
+
+    fseek(fp, 0L, SEEK_END);
+
+    // calculating the size of the file
+    long int res = ftell(fp);
+
+    // closing the file
+    fclose(fp);
+
+    return res;
+}
+//function for printing header information.
+void ines_print_header(Nes_2_Header_t header) {
+    printf("PRG ROM Size: %d bytes\n", (header.prg_rom_size_msb << 8 | header.prg_rom_size) * 16 * 1024);
+    printf("CHR ROM Size: %d bytes\n", (header.chr_rom_size_msb << 8 | header.chr_rom_size) * 8 * 1024);
+    printf("Mapper Number: %d\n", header.mapper);
+    printf("Submapper Number: %d\n", header.submapper);
+    printf("Mirroring: %s\n", header.mirroring == MIRRORING_VERTICAL ? "Vertical" : "Horizontal");
+    printf("Battery-backed RAM: %s\n", header.battery ? "Yes" : "No");
+    printf("Trainer Present: %s\n", header.trainer ? "Yes" : "No");
+    printf("Console Type: ");
+    switch (header.console_type) {
+        case CONSOLE_NES_FAMICOM:
+            printf("NES/Famicom\n");
+            break;
+        case CONSOLE_VS_UNISYSTEM:
+            printf("VS Unisystem\n");
+            break;
+        case CONSOLE_PLAYCHOICE_10:
+            printf("PlayChoice 10\n");
+            break;
+        case CONSOLE_EXTENDED:
+            printf("Extended Console Type\n");
+            break;
+    }
+    printf("Timing Mode: ");
+    switch (header.timing_mode) {
+        case TIMING_NTSC:
+            printf("NTSC\n");
+            break;
+        case TIMING_PAL:
+            printf("PAL\n");
+            break;
+        case TIMING_MULTIPLE_REGION:
+            printf("Multiple Region\n");
+            break;
+        case TIMING_DENDY:
+            printf("Dendy\n");
+            break;
+    }
+}
+
+int main() {
+    //initializes nes_2_t struct and allocates memory for the ROM data based on the size of the file. 
+    //Then it opens the file, reads its contents into the allocated memory,
+    // and calls the parsing function to fill the nes_2_t struct with the
+    // header information and pointers to the ROM data. 
+    // Finally, it prints out the header information using a helper function.
+    Nes_2_t nes = {0};
+    uint8_t *data = malloc(ines_find_size("C:\\prog\\Kandidat\\sisyphus\\Parser\\Ice Climber (USA, Europe, Korea) (En).nes"));
+
+    FILE *file = fopen("C:\\prog\\Kandidat\\sisyphus\\Parser\\Ice Climber (USA, Europe, Korea) (En).nes", "rb");
+    fscanf(file, "%[^\n]", data);
+    ines_parse_data(data, &nes);
+    //printf("PRG ROM Size: %d bytes\n", nes.header.prg_rom_size * 16 * 1024);
+    //ines_print_header(nes.header);
+    return 0;
+}
+
 
