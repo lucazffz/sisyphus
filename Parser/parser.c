@@ -203,7 +203,7 @@ bool ines_parse_data(uint8_t data[], Nes_2_t* nes) {
 
 return true;
 }
-
+//Function for finding the size of the file for memory allocation.
 long int ines_find_size(char file_name[]) {
     // opening the file in read mode
     FILE* fp = fopen(file_name, "r");
@@ -224,7 +224,7 @@ long int ines_find_size(char file_name[]) {
 
     return res;
 }
-
+//function for printing header information.
 void ines_print_header(Nes_2_Header_t header) {
     printf("PRG ROM Size: %d bytes\n", (header.prg_rom_size_msb << 8 | header.prg_rom_size) * 16 * 1024);
     printf("CHR ROM Size: %d bytes\n", (header.chr_rom_size_msb << 8 | header.chr_rom_size) * 8 * 1024);
@@ -266,6 +266,11 @@ void ines_print_header(Nes_2_Header_t header) {
 }
 
 int main() {
+    //initializes nes_2_t struct and allocates memory for the ROM data based on the size of the file. 
+    //Then it opens the file, reads its contents into the allocated memory,
+    // and calls the parsing function to fill the nes_2_t struct with the
+    // header information and pointers to the ROM data. 
+    // Finally, it prints out the header information using a helper function.
     Nes_2_t nes = {0};
     uint8_t *data = malloc(ines_find_size("C:\\prog\\Kandidat\\sisyphus\\Parser\\Ice Climber (USA, Europe, Korea) (En).nes"));
 
