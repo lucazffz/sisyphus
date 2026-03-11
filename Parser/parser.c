@@ -8,12 +8,12 @@ typedef struct {
     enum File_Format {
 
         FORMAT_INES,
-        FORMAT_INES_2
+        FORMAT_NES_2
 
     } format;
-    //uint32_t magic_number; This will be done later, no need to save data. header[0-3] should be $4E $45 $53 $1A
-    uint8_t prg_rom_size; //header[4]
-    uint8_t chr_rom_size; //header[5]
+    // uint32_t magic_number; This will be done later, no need to save data. header[0-3] should be $4E $45 $53 $1A
+    uint8_t prg_rom_size; // header[4]
+    uint8_t chr_rom_size; // header[5]
 
     enum Mirroring {
 
@@ -24,8 +24,8 @@ typedef struct {
 
     uint8_t battery;
     uint8_t trainer;
-    uint8_t alternate_nametable; //header[6]
-    
+    uint8_t alternate_nametable; // header[6]
+
     enum Console_Type {
 
         CONSOLE_NES_FAMICOM,
@@ -33,42 +33,43 @@ typedef struct {
         CONSOLE_PLAYCHOICE_10,
         CONSOLE_EXTENDED
 
-    } console_type; //lower 2 bits of header[7]
-    uint8_t ines_2_identifier; //header[7]
-    
-    uint16_t mapper; //upper 4 bits are submapper, lower 12 bits are mapper number. (header[6-8])
-    uint8_t submapper; //upper 4 bits of header[8]
-    
+    } console_type;            // lower 2 bits of header[7]
+    uint8_t ines_2_identifier; // header[7]
+
+    uint16_t mapper;   // upper 4 bits are submapper, lower 12 bits are mapper number. (header[6-8])
+    uint8_t submapper; // upper 4 bits of header[8]
+
     uint8_t prg_rom_size_msb;
-    uint8_t chr_rom_size_msb; //header[9]
+    uint8_t chr_rom_size_msb; // header[9]
 
     uint8_t prg_ram_size;
-    uint8_t prg_nvram_size; //header[10]
-    uint8_t chr_ram_size; 
-    uint8_t chr_nvram_size; //header[11]
+    uint8_t prg_nvram_size; // header[10]
+    uint8_t chr_ram_size;
+    uint8_t chr_nvram_size; // header[11]
 
     enum Timing_Mode {
 
         TIMING_NTSC,
         TIMING_PAL,
         TIMING_MULTIPLE_REGION,
-        TIMING_DENDY
+        TIMING_DENDY,
+        TIMING_UNDEFINED
 
-    } timing_mode; //lower 2 bits of header[12]
-    
-    uint8_t console_type_data;  //header[13] vs. system type or extended console type.
+    } timing_mode; // lower 2 bits of header[12]
 
-    uint8_t misc_rom; //header[14]
-    uint8_t default_expansion_device; //header[15]
+    uint8_t console_type_data; // header[13] vs. system type or extended console type.
+
+    uint8_t misc_rom;                 // header[14]
+    uint8_t default_expansion_device; // header[15]
 
 } Nes_2_Header_t;
 
 typedef struct {
     Nes_2_Header_t header;
-    uint8_t *trainer;
-    uint8_t *prg_rom;
-    uint8_t *chr_rom;
-    uint8_t *misc_rom;
+    uint8_t* trainer;
+    uint8_t* prg_rom;
+    uint8_t* chr_rom;
+    uint8_t* misc_rom;
 
 } Nes_2_t;
 
@@ -77,21 +78,21 @@ bool ines_parse_data(uint8_t data[], Nes_2_t* nes) {
 
     header.prg_rom_size = data[4];
     header.chr_rom_size = data[5];
-    header.prg_rom_size_msb = data[9] & 0x0F; //lower 4 bits of header[9]
-    header.chr_rom_size_msb = data[9] & 0xF0; //upper 4 bits of header[9]
-    
-    uint16_t prg_rom_base_address = 16; //Header is 16 bytes, trainer is 512 bytes if present, then PRG ROM starts.
+    header.prg_rom_size_msb = data[9] & 0x0F; // lower 4 bits of header[9]
+    header.chr_rom_size_msb = (data[9] & 0xF0) >> 4; // upper 4 bits of header[9]
 
-    if(data[0] == 'N' && data[1] == 'E' && data[2] == 'S' && data[3]== 0x1A) {
+    uint16_t prg_rom_base_address = 16; // Header is 16 bytes, trainer is 512 bytes if present, then PRG ROM starts.
+
+    if (data[0] == 'N' && data[1] == 'E' && data[2] == 'S' && data[3] == 0x1A) {
         if ((data[7] & 0x0C) == 0x08) {
-            header.format = FORMAT_INES_2;
+            header.format = FORMAT_NES_2;
         } else {
             header.format = FORMAT_INES;
         }
     } else {
-       return false;
+        return false;
     }
-    //assignments for flags 6
+    // assignments for flags 6
     if (data[6] & 0x01) {
         header.mirroring = MIRRORING_VERTICAL;
     } else {
@@ -101,35 +102,35 @@ bool ines_parse_data(uint8_t data[], Nes_2_t* nes) {
     header.alternate_nametable = (data[6] & 0x08) >> 3;
     if (data[6] & 0x04) {
         header.trainer = 1;
-        prg_rom_base_address += 512; //Trainer is 512 bytes
+        prg_rom_base_address += 512; // Trainer is 512 bytes
     } else {
         header.trainer = 0;
     }
     uint16_t prg_rom_size = 0;
     uint16_t chr_rom_size = 0;
 
-    switch (data[7] & 0x03){ //lower 2 bits of header[7]
-        case 0x00: //NES/Famicom
-            header.console_type = CONSOLE_NES_FAMICOM;
-            break;
-        case 0x01: //VS Unisystem
-            header.console_type = CONSOLE_VS_UNISYSTEM;
-            break;
-        case 0x02: //PlayChoice 10
-            header.console_type = CONSOLE_PLAYCHOICE_10;
-            break;
-        case 0x03: //Extended Console Type
-            header.console_type = CONSOLE_EXTENDED;
-            break;
+    switch (data[7] & 0x03) { // lower 2 bits of header[7]
+    case 0x00:                // NES/Famicom
+        header.console_type = CONSOLE_NES_FAMICOM;
+        break;
+    case 0x01: // VS Unisystem
+        header.console_type = CONSOLE_VS_UNISYSTEM;
+        break;
+    case 0x02: // PlayChoice 10
+        header.console_type = CONSOLE_PLAYCHOICE_10;
+        break;
+    case 0x03: // Extended Console Type
+        header.console_type = CONSOLE_EXTENDED;
+        break;
     }
-    header.ines_2_identifier = (data[7] & 0x0C) >> 2; //lower 2 bits of header[7]
+    header.ines_2_identifier = (data[7] & 0x0C) >> 2; // lower 2 bits of header[7]
 
     // IDFK how to calculate PRG ROM and CHR ROM sizes for iNES 2.0, but this is what the spec says. For iNES 1.0, it's just the value in the header multiplied by the block size (16 KB for PRG, 8 KB for CHR).
     if (header.format == FORMAT_INES) {
         prg_rom_size = header.prg_rom_size * 16 * 1024;
         chr_rom_size = header.chr_rom_size * 8 * 1024;
-    } else if (header.format == FORMAT_INES_2) {
-        if (header.prg_rom_size_msb == 0x0F) { 
+    } else if (header.format == FORMAT_NES_2) {
+        if (header.prg_rom_size_msb == 0x0F) {
             int exponent = (header.prg_rom_size & 0xFC) >> 2;
             int multiplier = (header.prg_rom_size & 0x03) * 2 + 1;
             prg_rom_size = multiplier * (1 << exponent);
@@ -147,42 +148,43 @@ bool ines_parse_data(uint8_t data[], Nes_2_t* nes) {
         }
     }
 
-    header.mapper = (data[6] & 0xF0) >> 4 | (data[7] & 0xF0) | (data[8] & 0x0F) << 8; //Mapper number is spread across header[6-8]
-    header.submapper = (data[8] & 0xF0) >> 4; //Submapper is upper 4 bits of header[8]
+    header.mapper =
+    (data[6] >> 4) |
+    (data[7] & 0xF0) |
+    ((data[8] & 0x0F) << 8); // Mapper number is spread across header[6-8]
+    header.submapper = (data[8] & 0xF0) >> 4;                                         // Submapper is upper 4 bits of header[8]
 
     uint16_t chr_rom_base_address = prg_rom_base_address + prg_rom_size;
 
-    nes -> header = header;
-    nes -> trainer = header.trainer ? &data[16] : NULL; //Trainer starts immediately after the header if present.
-    nes -> prg_rom = &data[prg_rom_base_address];
-    nes -> chr_rom = &data[chr_rom_base_address];
-
-    //PRG RAM and NVRAM sizes are calculated based on the value in header[10]. If the value is 0, there is no RAM. Otherwise, the size is 64 bytes shifted left by (value - 1).
-    if ((data[10] & 0x0F) == 0){
+    // PRG RAM and NVRAM sizes are calculated based on the value in header[10]. If the value is 0, there is no RAM. Otherwise, the size is 64 bytes shifted left by (value - 1).
+    if ((data[10] & 0x0F) == 0) {
         header.prg_ram_size = 0;
     } else {
-        header.prg_ram_size = 64 << (data[10] & 0x0F); //PRG RAM size is 64 bytes shifted left by value
+        header.prg_ram_size = 64 << (data[10] & 0x0F); // PRG RAM size is 64 bytes shifted left by value
     }
-    if ((data[10] & 0xF0) == 0){
+    if ((data[10] & 0xF0) == 0) {
         header.prg_nvram_size = 0;
     } else {
-        header.prg_nvram_size = 64 << ((data[10] & 0xF0) >> 4); //PRG NVRAM size is 64 bytes shifted left by (value - 1)
+        header.prg_nvram_size = 64 << ((data[10] & 0xF0) >> 4); // PRG NVRAM size is 64 bytes shifted left by (value - 1)
     }
 
-    //CHR RAM and NVRAM sizes are calculated based on the value in header[11]. If the value is 0, there is no RAM. Otherwise, the size is 64 bytes shifted left by (value - 1).
-    if ((data[11] & 0x0F) == 0){
+    // CHR RAM and NVRAM sizes are calculated based on the value in header[11]. If the value is 0, there is no RAM. Otherwise, the size is 64 bytes shifted left by (value - 1).
+    if ((data[11] & 0x0F) == 0) {
         header.chr_ram_size = 0;
     } else {
-        header.chr_ram_size = 64 << (data[11] & 0x0F); //CHR RAM size is 64 bytes shifted left by value
+        header.chr_ram_size = 64 << (data[11] & 0x0F); // CHR RAM size is 64 bytes shifted left by value
     }
 
-    if ((data[11] & 0xF0) == 0){
+    if ((data[11] & 0xF0) == 0) {
         header.chr_nvram_size = 0;
     } else {
-        header.chr_nvram_size = 64 << ((data[11] & 0xF0) >> 4); //CHR NVRAM size is 64 bytes shifted left by (value - 1)
+        header.chr_nvram_size = 64 << ((data[11] & 0xF0) >> 4); // CHR NVRAM size is 64 bytes shifted left by (value - 1)
     }
 
-    switch (data[12] & 0x03) { //lower 2 bits of header[12]
+    if (header.format == FORMAT_INES) {
+        header.timing_mode = TIMING_UNDEFINED;
+    } else {
+        switch (data[12] & 0x03) { // lower 2 bits of header[12]
         case 0x00:
             header.timing_mode = TIMING_NTSC;
             break;
@@ -195,15 +197,20 @@ bool ines_parse_data(uint8_t data[], Nes_2_t* nes) {
         case 0x03:
             header.timing_mode = TIMING_DENDY;
             break;
+        }
     }
-
-    header.console_type_data = data[13]; //header[13] vs. system type or extended console type.
+    header.console_type_data = data[13]; // header[13] vs. system type or extended console type.
     header.misc_rom = data[14];
     header.default_expansion_device = data[15];
 
-return true;
+    nes->header = header;
+    nes->trainer = header.trainer ? &data[16] : NULL; // Trainer starts immediately after the header if present.
+    nes->prg_rom = &data[prg_rom_base_address];
+    nes->chr_rom = &data[chr_rom_base_address];
+
+    return true;
 }
-//Function for finding the size of the file for memory allocation.
+// Function for finding the size of the file for memory allocation.
 long int ines_find_size(char file_name[]) {
     // opening the file in read mode
     FILE* fp = fopen(file_name, "r");
@@ -224,8 +231,9 @@ long int ines_find_size(char file_name[]) {
 
     return res;
 }
-//function for printing header information.
+// function for printing header information.
 void ines_print_header(Nes_2_Header_t header) {
+    printf("file format: %d\n", header.format);
     printf("PRG ROM Size: %d bytes\n", (header.prg_rom_size_msb << 8 | header.prg_rom_size) * 16 * 1024);
     printf("CHR ROM Size: %d bytes\n", (header.chr_rom_size_msb << 8 | header.chr_rom_size) * 8 * 1024);
     printf("Mapper Number: %d\n", header.mapper);
@@ -235,51 +243,56 @@ void ines_print_header(Nes_2_Header_t header) {
     printf("Trainer Present: %s\n", header.trainer ? "Yes" : "No");
     printf("Console Type: ");
     switch (header.console_type) {
-        case CONSOLE_NES_FAMICOM:
-            printf("NES/Famicom\n");
-            break;
-        case CONSOLE_VS_UNISYSTEM:
-            printf("VS Unisystem\n");
-            break;
-        case CONSOLE_PLAYCHOICE_10:
-            printf("PlayChoice 10\n");
-            break;
-        case CONSOLE_EXTENDED:
-            printf("Extended Console Type\n");
-            break;
+    case CONSOLE_NES_FAMICOM:
+        printf("NES/Famicom\n");
+        break;
+    case CONSOLE_VS_UNISYSTEM:
+        printf("VS Unisystem\n");
+        break;
+    case CONSOLE_PLAYCHOICE_10:
+        printf("PlayChoice 10\n");
+        break;
+    case CONSOLE_EXTENDED:
+        printf("Extended Console Type\n");
+        break;
     }
     printf("Timing Mode: ");
     switch (header.timing_mode) {
-        case TIMING_NTSC:
-            printf("NTSC\n");
-            break;
-        case TIMING_PAL:
-            printf("PAL\n");
-            break;
-        case TIMING_MULTIPLE_REGION:
-            printf("Multiple Region\n");
-            break;
-        case TIMING_DENDY:
-            printf("Dendy\n");
-            break;
+    case TIMING_NTSC:
+        printf("NTSC\n");
+        break;
+    case TIMING_PAL:
+        printf("PAL\n");
+        break;
+    case TIMING_MULTIPLE_REGION:
+        printf("Multiple Region\n");
+        break;
+    case TIMING_DENDY:
+        printf("Dendy\n");
+        break;
+    case TIMING_UNDEFINED:
+        printf("Undefined\n");
+        break;
+    default:
+        printf("Unknown\n");
+        break;
     }
 }
 
 int main() {
-    //initializes nes_2_t struct and allocates memory for the ROM data based on the size of the file. 
-    //Then it opens the file, reads its contents into the allocated memory,
-    // and calls the parsing function to fill the nes_2_t struct with the
-    // header information and pointers to the ROM data. 
-    // Finally, it prints out the header information using a helper function.
+    // initializes nes_2_t struct and allocates memory for the ROM data based on the size of the file.
+    // Then it opens the file, reads its contents into the allocated memory,
+    //  and calls the parsing function to fill the nes_2_t struct with the
+    //  header information and pointers to the ROM data.
+    //  Finally, it prints out the header information using a helper function.
     Nes_2_t nes = {0};
-    uint8_t *data = malloc(ines_find_size("C:\\prog\\Kandidat\\sisyphus\\Parser\\Ice Climber (USA, Europe, Korea) (En).nes"));
+    FILE* file = fopen("C:\\prog\\Kandidat\\sisyphus\\Parser\\Ice Climber (USA, Europe, Korea) (En).nes", "rb");
+    long size = ines_find_size("C:\\prog\\Kandidat\\sisyphus\\Parser\\Ice Climber (USA, Europe, Korea) (En).nes");
+    uint8_t* data = malloc(size);
 
-    FILE *file = fopen("C:\\prog\\Kandidat\\sisyphus\\Parser\\Ice Climber (USA, Europe, Korea) (En).nes", "rb");
-    fscanf(file, "%[^\n]", data);
+    fread(data, 1, size, file);
+    fclose(file);
     ines_parse_data(data, &nes);
-    //printf("PRG ROM Size: %d bytes\n", nes.header.prg_rom_size * 16 * 1024);
-    //ines_print_header(nes.header);
+    ines_print_header(nes.header);
     return 0;
 }
-
-
