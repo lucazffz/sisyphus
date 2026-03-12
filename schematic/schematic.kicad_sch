@@ -3075,12 +3075,13 @@
 					)
 				)
 			)
-			(property "Value" "SN74LVC245AN"
-				(at 0 2.54 0)
+			(property "Value" "TRANSCEIVER-8BIT"
+				(at 0 0 0)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
+					(justify bottom)
 					(hide yes)
 				)
 			)
@@ -3153,16 +3154,6 @@
 				)
 			)
 			(property "Price" "None"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify bottom)
-					(hide yes)
-				)
-			)
-			(property "VALUE" "TRANSCEIVER-8BIT"
 				(at 0 0 0)
 				(effects
 					(font
@@ -8922,16 +8913,6 @@
 		)
 		(uuid "2df70ddf-bd04-4a18-97d5-1c38fabb8459")
 	)
-	(label "FMC_LA29_N"
-		(at 64.77 171.45 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "2e8cab0e-d387-4698-86c5-04fe0d9b94fd")
-	)
 	(label "FMC_LA31_P"
 		(at 279.4 101.6 0)
 		(effects
@@ -9272,6 +9253,16 @@
 		)
 		(uuid "663dda4c-593b-4636-b886-2c7bf7d77471")
 	)
+	(label "FMC_LA02_P"
+		(at 64.77 135.89 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6641aa99-6d94-4021-a95d-11c57d2814e2")
+	)
 	(label "CPU_D7"
 		(at 64.77 156.21 0)
 		(effects
@@ -9291,6 +9282,16 @@
 			(justify left bottom)
 		)
 		(uuid "6932f1f7-c071-4d98-99f1-0cbd13c945ad")
+	)
+	(label "FMC_LA02_N"
+		(at 64.77 171.45 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "69c65f92-a213-4bb5-be6d-4f8b5a8fd75d")
 	)
 	(label "FMC_LA07_P"
 		(at 204.47 105.41 0)
@@ -9701,16 +9702,6 @@
 			(justify left bottom)
 		)
 		(uuid "a22d3d16-f834-487e-baaa-16b738c1f0b9")
-	)
-	(label "FMC_LA25_P"
-		(at 64.77 135.89 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "a348b76b-8fbc-4e6e-8263-3970a69a4a58")
 	)
 	(label "FMC_LA08_N"
 		(at 250.19 185.42 0)
