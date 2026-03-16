@@ -44,6 +44,7 @@ module top (
       .cpu_data_out(cpu_data_out),
       .cpu_addr(cpu_addr),
       .romsel_n(romsel_n),
+      .cpu_rw(cpu_rw),
 
       .irq_n(irq_n),
       .ciram_ce_n(ciram_ce_n),
