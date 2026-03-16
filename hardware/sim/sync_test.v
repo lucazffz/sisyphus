@@ -1,15 +1,26 @@
 `timescale 1ns / 1ps
 
 module sync_test ();
+  // all periods given in ns
+  localparam BramClkPeriod = 10;
+  localparam SystemClkPeriod = 37.5915648;
+  localparam M2Period = SystemClkPeriod * 16;
+  localparam PpuClkPeriod = SystemClkPeriod * 4;
+
+
   reg m2;  // cpu_addr stable when high
-  reg clk;
+  reg ppu_clk;
+  reg bram_clk;
 
   // PPU signals
   reg [13:0] ppu_addr;
+  reg [13:0] ppu_addr_l;
   reg [7:0] ppu_data_in;
   wire [7:0] ppu_data_out;
   reg ppu_wr_n;
   reg ppu_rd_n;
+
+  reg ppu_cycle;
 
   // CPU signals
   // reg [14:0] cpu_addr;
@@ -22,7 +33,7 @@ module sync_test ();
 
 
   xrom mapper (
-      .clk(clk),
+      .clk(bram_clk),
 
       .ppu_data_in(ppu_data_in),
       .ppu_data_out(ppu_data_out),
@@ -38,17 +49,27 @@ module sync_test ();
 
   );
 
-  
-
-  // m2 is 1.662607 MHz for PAL (~601 ns per cycle)
-  always #300 m2 = ~m2;
-  // always @(m2_lead) #1 m2 <= m2_lead;
-  // always @(m2) #1 m2_lag <= m2;
-
-  always #150 clk = ~clk;  // clk is assumed to be 100 MHz (10 ns per cycle)
+  always #(PpuClkPeriod / 2) ppu_clk = ~ppu_clk;
+  always #(M2Period / 2) m2 = ~m2;
+  always #(BramClkPeriod / 2) bram_clk = ~bram_clk;
 
   assign romsel_n = ~m2;  // assume that cpu a15 is always high
-  always @(posedge clk) romsel_n_l <= romsel_n;
+  always @(posedge bram_clk) romsel_n_l <= romsel_n;
+
+  always @(posedge ppu_clk) begin
+    ppu_cycle <= ~ppu_cycle;
+
+    if (ppu_cycle == 0) begin
+      ppu_wr_n = 1;
+      // ppu_rd_n = 1;
+    end else begin
+      ppu_wr_n = 0;
+      // ppu_rd_n = 0;
+    end
+  end
+
+  always @(negedge ppu_wr_n) ppu_addr_l <= ppu_addr;
+  always @(negedge ppu_rd_n) ppu_addr_l <= ppu_addr;
 
   // always @(posedge m2) begin
   //   cpu_addr <= 15'h0001;
@@ -67,18 +88,17 @@ module sync_test ();
 
   initial begin
     m2 = 0;
-    // m2_lead = 0;
-    // m2_lead = 0;
-    clk = 1;
+    ppu_clk = 0;
+    bram_clk = 1;
 
     cpu_data_in_l = 8'b0;
     cpu_addr_l = 15'h0000;
     cpu_rw = 0;
 
-
     ppu_data_in = 8'b0;
-    ppu_rd_n = 0;
+    ppu_rd_n = 1;
     ppu_wr_n = 1;
+    ppu_cycle = 0;
 
 
 
