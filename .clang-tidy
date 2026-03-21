@@ -5,6 +5,7 @@ Checks: "-*,
         clang-analyzer-*,
         readability-*,
         -readability-magic-numbers,
+        -readability-function-cognitive-complexity,
         -cppcoreguidelines-*,
         -modernize-*"
 FormatStyle: llvm
