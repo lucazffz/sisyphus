@@ -79,8 +79,8 @@
 # ----------------------------------------------------------------------------
 # Clock Source - Bank 13
 # ---------------------------------------------------------------------------- 
-create_clock -period 10 -name gclk -waveform {0 5} [get_ports gclk]
-set_property PACKAGE_PIN Y9 [get_ports {gclk}];  # "GCLK"
+#create_clock -period 10 -name gclk -waveform {0 5} [get_ports gclk]
+#set_property PACKAGE_PIN Y9 [get_ports {gclk}];  # "GCLK"
 
 # ----------------------------------------------------------------------------
 # JA Pmod - Bank 13 
