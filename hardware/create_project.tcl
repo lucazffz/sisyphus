@@ -27,10 +27,11 @@ if {[llength $mem_files] > 0} {
 }
 
 # add block designs (.bd)
-set bd_files [glob -nocomplain -directory "$origin_dir/src/bd" *.bd]
+set bd_files [glob -nocomplain -join "$origin_dir/src/bd" "*" "*.bd"]
 if {[llength $bd_files] > 0} {
-    read_bd $bd_files
+    add_files -fileset [get_filesets sources_1] $bd_files
 }
+
 
 # add ip cores (.xci)
 set ip_files [glob -nocomplain -directory "$origin_dir/src/ip" *.xci]
@@ -52,5 +53,8 @@ if {[llength $sim_files] > 0} {
 
 set_property top top [current_fileset]
 set_property target_constrs_file [get_files "$origin_dir/constr/constraints.xdc"] [current_fileset -constrset]
+# add ip repository
+set_property ip_repo_paths "$origin_dir/src/ip_repo" [current_project]
+update_ip_catalog
 
 puts "Project $project_name created successfully in $build_dir"
