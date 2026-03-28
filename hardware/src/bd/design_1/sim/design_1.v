@@ -2,7 +2,7 @@
 //Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
-//Date        : Sun Mar 22 20:36:06 2026
+//Date        : Sat Mar 28 21:25:19 2026
 //Host        : lucazs-desktop running 64-bit unknown
 //Command     : generate_target design_1.bd
 //Design      : design_1
@@ -11,96 +11,389 @@
 `timescale 1 ps / 1 ps
 
 module cartridge_imp_13YHPQD
-   (CHR_BRAM_addr,
-    CHR_BRAM_clk,
-    CHR_BRAM_din,
-    CHR_BRAM_dout,
-    CHR_BRAM_en,
-    CHR_BRAM_we,
-    PRG_BRAM_addr,
-    PRG_BRAM_clk,
-    PRG_BRAM_din,
-    PRG_BRAM_dout,
-    PRG_BRAM_en,
-    PRG_BRAM_we,
+   (S_AXI_CHR_araddr,
+    S_AXI_CHR_arburst,
+    S_AXI_CHR_arcache,
+    S_AXI_CHR_arlen,
+    S_AXI_CHR_arlock,
+    S_AXI_CHR_arprot,
+    S_AXI_CHR_arready,
+    S_AXI_CHR_arsize,
+    S_AXI_CHR_arvalid,
+    S_AXI_CHR_awaddr,
+    S_AXI_CHR_awburst,
+    S_AXI_CHR_awcache,
+    S_AXI_CHR_awlen,
+    S_AXI_CHR_awlock,
+    S_AXI_CHR_awprot,
+    S_AXI_CHR_awready,
+    S_AXI_CHR_awsize,
+    S_AXI_CHR_awvalid,
+    S_AXI_CHR_bready,
+    S_AXI_CHR_bresp,
+    S_AXI_CHR_bvalid,
+    S_AXI_CHR_rdata,
+    S_AXI_CHR_rlast,
+    S_AXI_CHR_rready,
+    S_AXI_CHR_rresp,
+    S_AXI_CHR_rvalid,
+    S_AXI_CHR_wdata,
+    S_AXI_CHR_wlast,
+    S_AXI_CHR_wready,
+    S_AXI_CHR_wstrb,
+    S_AXI_CHR_wvalid,
+    S_AXI_PRG_araddr,
+    S_AXI_PRG_arburst,
+    S_AXI_PRG_arcache,
+    S_AXI_PRG_arlen,
+    S_AXI_PRG_arlock,
+    S_AXI_PRG_arprot,
+    S_AXI_PRG_arready,
+    S_AXI_PRG_arsize,
+    S_AXI_PRG_arvalid,
+    S_AXI_PRG_awaddr,
+    S_AXI_PRG_awburst,
+    S_AXI_PRG_awcache,
+    S_AXI_PRG_awlen,
+    S_AXI_PRG_awlock,
+    S_AXI_PRG_awprot,
+    S_AXI_PRG_awready,
+    S_AXI_PRG_awsize,
+    S_AXI_PRG_awvalid,
+    S_AXI_PRG_bready,
+    S_AXI_PRG_bresp,
+    S_AXI_PRG_bvalid,
+    S_AXI_PRG_rdata,
+    S_AXI_PRG_rlast,
+    S_AXI_PRG_rready,
+    S_AXI_PRG_rresp,
+    S_AXI_PRG_rvalid,
+    S_AXI_PRG_wdata,
+    S_AXI_PRG_wlast,
+    S_AXI_PRG_wready,
+    S_AXI_PRG_wstrb,
+    S_AXI_PRG_wvalid,
     led,
+    s_axi_aclk,
+    s_axi_aresetn,
     s_mapper_cpu_addr_0);
-  input [14:0]CHR_BRAM_addr;
-  input CHR_BRAM_clk;
-  input [31:0]CHR_BRAM_din;
-  output [7:0]CHR_BRAM_dout;
-  input CHR_BRAM_en;
-  input [3:0]CHR_BRAM_we;
-  input [14:0]PRG_BRAM_addr;
-  input PRG_BRAM_clk;
-  input [31:0]PRG_BRAM_din;
-  output [7:0]PRG_BRAM_dout;
-  input PRG_BRAM_en;
-  input [3:0]PRG_BRAM_we;
+  input [14:0]S_AXI_CHR_araddr;
+  input [1:0]S_AXI_CHR_arburst;
+  input [3:0]S_AXI_CHR_arcache;
+  input [7:0]S_AXI_CHR_arlen;
+  input S_AXI_CHR_arlock;
+  input [2:0]S_AXI_CHR_arprot;
+  output S_AXI_CHR_arready;
+  input [2:0]S_AXI_CHR_arsize;
+  input S_AXI_CHR_arvalid;
+  input [14:0]S_AXI_CHR_awaddr;
+  input [1:0]S_AXI_CHR_awburst;
+  input [3:0]S_AXI_CHR_awcache;
+  input [7:0]S_AXI_CHR_awlen;
+  input S_AXI_CHR_awlock;
+  input [2:0]S_AXI_CHR_awprot;
+  output S_AXI_CHR_awready;
+  input [2:0]S_AXI_CHR_awsize;
+  input S_AXI_CHR_awvalid;
+  input S_AXI_CHR_bready;
+  output [1:0]S_AXI_CHR_bresp;
+  output S_AXI_CHR_bvalid;
+  output [31:0]S_AXI_CHR_rdata;
+  output S_AXI_CHR_rlast;
+  input S_AXI_CHR_rready;
+  output [1:0]S_AXI_CHR_rresp;
+  output S_AXI_CHR_rvalid;
+  input [31:0]S_AXI_CHR_wdata;
+  input S_AXI_CHR_wlast;
+  output S_AXI_CHR_wready;
+  input [3:0]S_AXI_CHR_wstrb;
+  input S_AXI_CHR_wvalid;
+  input [14:0]S_AXI_PRG_araddr;
+  input [1:0]S_AXI_PRG_arburst;
+  input [3:0]S_AXI_PRG_arcache;
+  input [7:0]S_AXI_PRG_arlen;
+  input S_AXI_PRG_arlock;
+  input [2:0]S_AXI_PRG_arprot;
+  output S_AXI_PRG_arready;
+  input [2:0]S_AXI_PRG_arsize;
+  input S_AXI_PRG_arvalid;
+  input [14:0]S_AXI_PRG_awaddr;
+  input [1:0]S_AXI_PRG_awburst;
+  input [3:0]S_AXI_PRG_awcache;
+  input [7:0]S_AXI_PRG_awlen;
+  input S_AXI_PRG_awlock;
+  input [2:0]S_AXI_PRG_awprot;
+  output S_AXI_PRG_awready;
+  input [2:0]S_AXI_PRG_awsize;
+  input S_AXI_PRG_awvalid;
+  input S_AXI_PRG_bready;
+  output [1:0]S_AXI_PRG_bresp;
+  output S_AXI_PRG_bvalid;
+  output [31:0]S_AXI_PRG_rdata;
+  output S_AXI_PRG_rlast;
+  input S_AXI_PRG_rready;
+  output [1:0]S_AXI_PRG_rresp;
+  output S_AXI_PRG_rvalid;
+  input [31:0]S_AXI_PRG_wdata;
+  input S_AXI_PRG_wlast;
+  output S_AXI_PRG_wready;
+  input [3:0]S_AXI_PRG_wstrb;
+  input S_AXI_PRG_wvalid;
   output [7:0]led;
+  input s_axi_aclk;
+  input s_axi_aresetn;
   input [7:0]s_mapper_cpu_addr_0;
 
-  wire [14:0]CHR_BRAM_addr;
-  wire CHR_BRAM_clk;
-  wire [31:0]CHR_BRAM_din;
-  wire [7:0]CHR_BRAM_dout;
-  wire CHR_BRAM_en;
-  wire [3:0]CHR_BRAM_we;
-  wire [14:0]PRG_BRAM_addr;
-  wire PRG_BRAM_clk;
-  wire [31:0]PRG_BRAM_din;
-  wire [7:0]PRG_BRAM_dout;
-  wire PRG_BRAM_en;
-  wire [3:0]PRG_BRAM_we;
+  wire [14:0]S_AXI_CHR_araddr;
+  wire [1:0]S_AXI_CHR_arburst;
+  wire [3:0]S_AXI_CHR_arcache;
+  wire [7:0]S_AXI_CHR_arlen;
+  wire S_AXI_CHR_arlock;
+  wire [2:0]S_AXI_CHR_arprot;
+  wire S_AXI_CHR_arready;
+  wire [2:0]S_AXI_CHR_arsize;
+  wire S_AXI_CHR_arvalid;
+  wire [14:0]S_AXI_CHR_awaddr;
+  wire [1:0]S_AXI_CHR_awburst;
+  wire [3:0]S_AXI_CHR_awcache;
+  wire [7:0]S_AXI_CHR_awlen;
+  wire S_AXI_CHR_awlock;
+  wire [2:0]S_AXI_CHR_awprot;
+  wire S_AXI_CHR_awready;
+  wire [2:0]S_AXI_CHR_awsize;
+  wire S_AXI_CHR_awvalid;
+  wire S_AXI_CHR_bready;
+  wire [1:0]S_AXI_CHR_bresp;
+  wire S_AXI_CHR_bvalid;
+  wire [31:0]S_AXI_CHR_rdata;
+  wire S_AXI_CHR_rlast;
+  wire S_AXI_CHR_rready;
+  wire [1:0]S_AXI_CHR_rresp;
+  wire S_AXI_CHR_rvalid;
+  wire [31:0]S_AXI_CHR_wdata;
+  wire S_AXI_CHR_wlast;
+  wire S_AXI_CHR_wready;
+  wire [3:0]S_AXI_CHR_wstrb;
+  wire S_AXI_CHR_wvalid;
+  wire [14:0]S_AXI_PRG_araddr;
+  wire [1:0]S_AXI_PRG_arburst;
+  wire [3:0]S_AXI_PRG_arcache;
+  wire [7:0]S_AXI_PRG_arlen;
+  wire S_AXI_PRG_arlock;
+  wire [2:0]S_AXI_PRG_arprot;
+  wire S_AXI_PRG_arready;
+  wire [2:0]S_AXI_PRG_arsize;
+  wire S_AXI_PRG_arvalid;
+  wire [14:0]S_AXI_PRG_awaddr;
+  wire [1:0]S_AXI_PRG_awburst;
+  wire [3:0]S_AXI_PRG_awcache;
+  wire [7:0]S_AXI_PRG_awlen;
+  wire S_AXI_PRG_awlock;
+  wire [2:0]S_AXI_PRG_awprot;
+  wire S_AXI_PRG_awready;
+  wire [2:0]S_AXI_PRG_awsize;
+  wire S_AXI_PRG_awvalid;
+  wire S_AXI_PRG_bready;
+  wire [1:0]S_AXI_PRG_bresp;
+  wire S_AXI_PRG_bvalid;
+  wire [31:0]S_AXI_PRG_rdata;
+  wire S_AXI_PRG_rlast;
+  wire S_AXI_PRG_rready;
+  wire [1:0]S_AXI_PRG_rresp;
+  wire S_AXI_PRG_rvalid;
+  wire [31:0]S_AXI_PRG_wdata;
+  wire S_AXI_PRG_wlast;
+  wire S_AXI_PRG_wready;
+  wire [3:0]S_AXI_PRG_wstrb;
+  wire S_AXI_PRG_wvalid;
+  wire [14:0]axi_bram_ctrl_0_BRAM_PORTA_ADDR;
+  wire axi_bram_ctrl_0_BRAM_PORTA_CLK;
+  wire [31:0]axi_bram_ctrl_0_BRAM_PORTA_DIN;
+  wire [31:0]axi_bram_ctrl_0_BRAM_PORTA_DOUT;
+  wire axi_bram_ctrl_0_BRAM_PORTA_EN;
+  wire axi_bram_ctrl_0_BRAM_PORTA_RST;
+  wire [3:0]axi_bram_ctrl_0_BRAM_PORTA_WE;
+  wire [14:0]axi_bram_ctrl_1_BRAM_PORTA_ADDR;
+  wire axi_bram_ctrl_1_BRAM_PORTA_CLK;
+  wire [31:0]axi_bram_ctrl_1_BRAM_PORTA_DIN;
+  wire [31:0]axi_bram_ctrl_1_BRAM_PORTA_DOUT;
+  wire axi_bram_ctrl_1_BRAM_PORTA_EN;
+  wire axi_bram_ctrl_1_BRAM_PORTA_RST;
+  wire [3:0]axi_bram_ctrl_1_BRAM_PORTA_WE;
+  wire [0:0]ilconstant_0_dout;
+  wire [3:0]ilslice_0_Dout;
+  wire [3:0]ilslice_1_Dout;
   wire [7:0]led;
-  wire [13:0]nrom_0_bram_addr;
-  wire nrom_0_bram_en;
-  wire nrom_0_bram_we;
-  wire [12:0]nrom_0_chr_addr;
-  wire nrom_0_chr_en;
-  wire nrom_0_chr_we;
+  wire [12:0]mapper_wrapper_0_BRAM_CHR_ADDR;
+  wire mapper_wrapper_0_BRAM_CHR_CLK;
+  wire [31:0]mapper_wrapper_0_BRAM_CHR_DIN;
+  wire [31:0]mapper_wrapper_0_BRAM_CHR_DOUT;
+  wire mapper_wrapper_0_BRAM_CHR_EN;
+  wire mapper_wrapper_0_BRAM_CHR_RST;
+  wire [3:0]mapper_wrapper_0_BRAM_CHR_WE;
+  wire [12:0]mapper_wrapper_0_BRAM_PRG_ADDR;
+  wire mapper_wrapper_0_BRAM_PRG_CLK;
+  wire [31:0]mapper_wrapper_0_BRAM_PRG_DIN;
+  wire [31:0]mapper_wrapper_0_BRAM_PRG_DOUT;
+  wire mapper_wrapper_0_BRAM_PRG_EN;
+  wire mapper_wrapper_0_BRAM_PRG_RST;
+  wire [3:0]mapper_wrapper_0_BRAM_PRG_WE;
+  wire [7:0]mapper_wrapper_0_temp_cpu_data;
+  wire [7:0]mapper_wrapper_0_temp_ppu_data;
+  wire s_axi_aclk;
+  wire s_axi_aresetn;
   wire [7:0]s_mapper_cpu_addr_0;
 
-  design_1_axi_bram_ctrl_0_bram_0 axi_bram_ctrl_0_bram
-       (.addra(PRG_BRAM_addr),
-        .addrb({1'b0,nrom_0_bram_addr}),
-        .clka(PRG_BRAM_clk),
-        .clkb(1'b0),
-        .dina(PRG_BRAM_din[7:0]),
-        .dinb({1'b0,1'b0,1'b0,1'b0,1'b1,1'b0,1'b0,1'b0}),
-        .douta(PRG_BRAM_dout),
-        .doutb(led),
-        .ena(PRG_BRAM_en),
-        .enb(nrom_0_bram_en),
-        .wea(PRG_BRAM_we[0]),
-        .web(nrom_0_bram_we));
-  design_1_axi_bram_ctrl_0_bram_1 axi_bram_ctrl_0_bram1
-       (.addra(CHR_BRAM_addr),
-        .addrb({1'b0,1'b0,nrom_0_chr_addr}),
-        .clka(CHR_BRAM_clk),
-        .clkb(1'b0),
-        .dina(CHR_BRAM_din[7:0]),
-        .dinb({1'b0,1'b0,1'b0,1'b0,1'b1,1'b0,1'b0,1'b0}),
-        .douta(CHR_BRAM_dout),
-        .ena(CHR_BRAM_en),
-        .enb(nrom_0_chr_en),
-        .wea(CHR_BRAM_we[0]),
-        .web(nrom_0_chr_we));
-  design_1_nrom_0_0 nrom_0
-       (.chr_addr(nrom_0_chr_addr),
-        .chr_en(nrom_0_chr_en),
-        .chr_we(nrom_0_chr_we),
-        .prg_addr(nrom_0_bram_addr),
-        .prg_en(nrom_0_bram_en),
-        .prg_we(nrom_0_bram_we),
-        .s_mapper_cpu_addr({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,s_mapper_cpu_addr_0}),
-        .s_mapper_ppu_a13_n(1'b1),
-        .s_mapper_ppu_addr({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
-        .s_mapper_ppu_rd_n(1'b1),
-        .s_mapper_romsel_n(1'b1));
+  (* BMM_INFO_ADDRESS_SPACE = "byte  0x42000000 32 > design_1 cartridge/axi_bram_ctrl_chr_bram" *) 
+  (* KEEP_HIERARCHY = "YES" *) 
+  design_1_axi_bram_ctrl_0_2 axi_bram_ctrl_chr
+       (.bram_addr_a(axi_bram_ctrl_1_BRAM_PORTA_ADDR),
+        .bram_clk_a(axi_bram_ctrl_1_BRAM_PORTA_CLK),
+        .bram_en_a(axi_bram_ctrl_1_BRAM_PORTA_EN),
+        .bram_rddata_a(axi_bram_ctrl_1_BRAM_PORTA_DOUT),
+        .bram_rst_a(axi_bram_ctrl_1_BRAM_PORTA_RST),
+        .bram_we_a(axi_bram_ctrl_1_BRAM_PORTA_WE),
+        .bram_wrdata_a(axi_bram_ctrl_1_BRAM_PORTA_DIN),
+        .s_axi_aclk(s_axi_aclk),
+        .s_axi_araddr(S_AXI_CHR_araddr),
+        .s_axi_arburst(S_AXI_CHR_arburst),
+        .s_axi_arcache(S_AXI_CHR_arcache),
+        .s_axi_aresetn(s_axi_aresetn),
+        .s_axi_arlen(S_AXI_CHR_arlen),
+        .s_axi_arlock(S_AXI_CHR_arlock),
+        .s_axi_arprot(S_AXI_CHR_arprot),
+        .s_axi_arready(S_AXI_CHR_arready),
+        .s_axi_arsize(S_AXI_CHR_arsize),
+        .s_axi_arvalid(S_AXI_CHR_arvalid),
+        .s_axi_awaddr(S_AXI_CHR_awaddr),
+        .s_axi_awburst(S_AXI_CHR_awburst),
+        .s_axi_awcache(S_AXI_CHR_awcache),
+        .s_axi_awlen(S_AXI_CHR_awlen),
+        .s_axi_awlock(S_AXI_CHR_awlock),
+        .s_axi_awprot(S_AXI_CHR_awprot),
+        .s_axi_awready(S_AXI_CHR_awready),
+        .s_axi_awsize(S_AXI_CHR_awsize),
+        .s_axi_awvalid(S_AXI_CHR_awvalid),
+        .s_axi_bready(S_AXI_CHR_bready),
+        .s_axi_bresp(S_AXI_CHR_bresp),
+        .s_axi_bvalid(S_AXI_CHR_bvalid),
+        .s_axi_rdata(S_AXI_CHR_rdata),
+        .s_axi_rlast(S_AXI_CHR_rlast),
+        .s_axi_rready(S_AXI_CHR_rready),
+        .s_axi_rresp(S_AXI_CHR_rresp),
+        .s_axi_rvalid(S_AXI_CHR_rvalid),
+        .s_axi_wdata(S_AXI_CHR_wdata),
+        .s_axi_wlast(S_AXI_CHR_wlast),
+        .s_axi_wready(S_AXI_CHR_wready),
+        .s_axi_wstrb(S_AXI_CHR_wstrb),
+        .s_axi_wvalid(S_AXI_CHR_wvalid));
+  design_1_axi_bram_ctrl_0_bram_1 axi_bram_ctrl_chr_bram
+       (.addra({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,axi_bram_ctrl_1_BRAM_PORTA_ADDR}),
+        .addrb({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,mapper_wrapper_0_BRAM_CHR_ADDR}),
+        .clka(axi_bram_ctrl_1_BRAM_PORTA_CLK),
+        .clkb(mapper_wrapper_0_BRAM_CHR_CLK),
+        .dina(axi_bram_ctrl_1_BRAM_PORTA_DIN),
+        .dinb(mapper_wrapper_0_BRAM_CHR_DIN),
+        .douta(axi_bram_ctrl_1_BRAM_PORTA_DOUT),
+        .doutb(mapper_wrapper_0_BRAM_CHR_DOUT),
+        .ena(axi_bram_ctrl_1_BRAM_PORTA_EN),
+        .enb(mapper_wrapper_0_BRAM_CHR_EN),
+        .rsta(axi_bram_ctrl_1_BRAM_PORTA_RST),
+        .rstb(mapper_wrapper_0_BRAM_CHR_RST),
+        .wea(axi_bram_ctrl_1_BRAM_PORTA_WE),
+        .web(mapper_wrapper_0_BRAM_CHR_WE));
+  (* BMM_INFO_ADDRESS_SPACE = "byte  0x40000000 32 > design_1 cartridge/axi_bram_ctrl_prg_bram" *) 
+  (* KEEP_HIERARCHY = "YES" *) 
+  design_1_axi_bram_ctrl_0_0 axi_bram_ctrl_prg
+       (.bram_addr_a(axi_bram_ctrl_0_BRAM_PORTA_ADDR),
+        .bram_clk_a(axi_bram_ctrl_0_BRAM_PORTA_CLK),
+        .bram_en_a(axi_bram_ctrl_0_BRAM_PORTA_EN),
+        .bram_rddata_a(axi_bram_ctrl_0_BRAM_PORTA_DOUT),
+        .bram_rst_a(axi_bram_ctrl_0_BRAM_PORTA_RST),
+        .bram_we_a(axi_bram_ctrl_0_BRAM_PORTA_WE),
+        .bram_wrdata_a(axi_bram_ctrl_0_BRAM_PORTA_DIN),
+        .s_axi_aclk(s_axi_aclk),
+        .s_axi_araddr(S_AXI_PRG_araddr),
+        .s_axi_arburst(S_AXI_PRG_arburst),
+        .s_axi_arcache(S_AXI_PRG_arcache),
+        .s_axi_aresetn(s_axi_aresetn),
+        .s_axi_arlen(S_AXI_PRG_arlen),
+        .s_axi_arlock(S_AXI_PRG_arlock),
+        .s_axi_arprot(S_AXI_PRG_arprot),
+        .s_axi_arready(S_AXI_PRG_arready),
+        .s_axi_arsize(S_AXI_PRG_arsize),
+        .s_axi_arvalid(S_AXI_PRG_arvalid),
+        .s_axi_awaddr(S_AXI_PRG_awaddr),
+        .s_axi_awburst(S_AXI_PRG_awburst),
+        .s_axi_awcache(S_AXI_PRG_awcache),
+        .s_axi_awlen(S_AXI_PRG_awlen),
+        .s_axi_awlock(S_AXI_PRG_awlock),
+        .s_axi_awprot(S_AXI_PRG_awprot),
+        .s_axi_awready(S_AXI_PRG_awready),
+        .s_axi_awsize(S_AXI_PRG_awsize),
+        .s_axi_awvalid(S_AXI_PRG_awvalid),
+        .s_axi_bready(S_AXI_PRG_bready),
+        .s_axi_bresp(S_AXI_PRG_bresp),
+        .s_axi_bvalid(S_AXI_PRG_bvalid),
+        .s_axi_rdata(S_AXI_PRG_rdata),
+        .s_axi_rlast(S_AXI_PRG_rlast),
+        .s_axi_rready(S_AXI_PRG_rready),
+        .s_axi_rresp(S_AXI_PRG_rresp),
+        .s_axi_rvalid(S_AXI_PRG_rvalid),
+        .s_axi_wdata(S_AXI_PRG_wdata),
+        .s_axi_wlast(S_AXI_PRG_wlast),
+        .s_axi_wready(S_AXI_PRG_wready),
+        .s_axi_wstrb(S_AXI_PRG_wstrb),
+        .s_axi_wvalid(S_AXI_PRG_wvalid));
+  design_1_axi_bram_ctrl_0_bram_0 axi_bram_ctrl_prg_bram
+       (.addra({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,axi_bram_ctrl_0_BRAM_PORTA_ADDR}),
+        .addrb({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,mapper_wrapper_0_BRAM_PRG_ADDR}),
+        .clka(axi_bram_ctrl_0_BRAM_PORTA_CLK),
+        .clkb(mapper_wrapper_0_BRAM_PRG_CLK),
+        .dina(axi_bram_ctrl_0_BRAM_PORTA_DIN),
+        .dinb(mapper_wrapper_0_BRAM_PRG_DIN),
+        .douta(axi_bram_ctrl_0_BRAM_PORTA_DOUT),
+        .doutb(mapper_wrapper_0_BRAM_PRG_DOUT),
+        .ena(axi_bram_ctrl_0_BRAM_PORTA_EN),
+        .enb(mapper_wrapper_0_BRAM_PRG_EN),
+        .rsta(axi_bram_ctrl_0_BRAM_PORTA_RST),
+        .rstb(mapper_wrapper_0_BRAM_PRG_RST),
+        .wea(axi_bram_ctrl_0_BRAM_PORTA_WE),
+        .web(mapper_wrapper_0_BRAM_PRG_WE));
+  assign led = {ilslice_1_Dout, ilslice_0_Dout};
+  assign ilconstant_0_dout = 1'h0;
+  assign ilslice_0_Dout = mapper_wrapper_0_temp_cpu_data[3:0];
+  assign ilslice_1_Dout = mapper_wrapper_0_temp_ppu_data[3:0];
+  design_1_mapper_wrapper_0_1 mapper_wrapper_0
+       (.bram_chr_addr(mapper_wrapper_0_BRAM_CHR_ADDR),
+        .bram_chr_clk(mapper_wrapper_0_BRAM_CHR_CLK),
+        .bram_chr_din(mapper_wrapper_0_BRAM_CHR_DIN),
+        .bram_chr_dout(mapper_wrapper_0_BRAM_CHR_DOUT),
+        .bram_chr_en(mapper_wrapper_0_BRAM_CHR_EN),
+        .bram_chr_rst(mapper_wrapper_0_BRAM_CHR_RST),
+        .bram_chr_we(mapper_wrapper_0_BRAM_CHR_WE),
+        .bram_prg_addr(mapper_wrapper_0_BRAM_PRG_ADDR),
+        .bram_prg_clk(mapper_wrapper_0_BRAM_PRG_CLK),
+        .bram_prg_din(mapper_wrapper_0_BRAM_PRG_DIN),
+        .bram_prg_dout(mapper_wrapper_0_BRAM_PRG_DOUT),
+        .bram_prg_en(mapper_wrapper_0_BRAM_PRG_EN),
+        .bram_prg_rst(mapper_wrapper_0_BRAM_PRG_RST),
+        .bram_prg_we(mapper_wrapper_0_BRAM_PRG_WE),
+        .cartridge_cpu_a({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,s_mapper_cpu_addr_0}),
+        .cartridge_cpu_rw(1'b1),
+        .cartridge_m2(1'b0),
+        .cartridge_ppu_a({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,s_mapper_cpu_addr_0}),
+        .cartridge_ppu_a13_n(1'b1),
+        .cartridge_ppu_rd_n(ilconstant_0_dout),
+        .cartridge_ppu_wr_n(1'b1),
+        .cartridge_romsel_n(ilconstant_0_dout),
+        .cartridge_system_clk(1'b0),
+        .clk(s_axi_aclk),
+        .temp_cpu_data(mapper_wrapper_0_temp_cpu_data),
+        .temp_ppu_data(mapper_wrapper_0_temp_ppu_data));
 endmodule
 
-(* CORE_GENERATION_INFO = "design_1,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=design_1,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=9,numReposBlks=8,numNonXlnxBlks=0,numHierBlks=1,maxHierDepth=1,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=1,numPkgbdBlks=0,bdsource=USER,da_axi4_cnt=4,da_board_cnt=4,da_bram_cntlr_cnt=6,da_clkrst_cnt=5,da_ps7_cnt=1,synth_mode=Hierarchical}" *) (* HW_HANDOFF = "design_1.hwdef" *) 
+(* CORE_GENERATION_INFO = "design_1,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=design_1,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=13,numReposBlks=12,numNonXlnxBlks=0,numHierBlks=1,maxHierDepth=1,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=1,numPkgbdBlks=0,bdsource=USER,da_axi4_cnt=4,da_board_cnt=4,da_bram_cntlr_cnt=6,da_clkrst_cnt=5,da_ps7_cnt=1,synth_mode=Hierarchical}" *) (* HW_HANDOFF = "design_1.hwdef" *) 
 module design_1
    (DDR_addr,
     DDR_ba,
@@ -170,53 +463,65 @@ module design_1
   wire FIXED_IO_ps_clk;
   wire FIXED_IO_ps_porb;
   wire FIXED_IO_ps_srstb;
-  wire [14:0]axi_bram_ctrl_0_BRAM_PORTA_ADDR;
-  wire axi_bram_ctrl_0_BRAM_PORTA_CLK;
-  wire [31:0]axi_bram_ctrl_0_BRAM_PORTA_DIN;
-  wire [7:0]axi_bram_ctrl_0_BRAM_PORTA_DOUT;
-  wire axi_bram_ctrl_0_BRAM_PORTA_EN;
-  wire [3:0]axi_bram_ctrl_0_BRAM_PORTA_WE;
-  wire [14:0]axi_bram_ctrl_1_BRAM_PORTA_ADDR;
-  wire axi_bram_ctrl_1_BRAM_PORTA_CLK;
-  wire [31:0]axi_bram_ctrl_1_BRAM_PORTA_DIN;
-  wire [7:0]axi_bram_ctrl_1_BRAM_PORTA_DOUT;
-  wire axi_bram_ctrl_1_BRAM_PORTA_EN;
-  wire [3:0]axi_bram_ctrl_1_BRAM_PORTA_WE;
   wire [14:0]axi_smc_M00_AXI_ARADDR;
+  wire [1:0]axi_smc_M00_AXI_ARBURST;
+  wire [3:0]axi_smc_M00_AXI_ARCACHE;
+  wire [7:0]axi_smc_M00_AXI_ARLEN;
+  wire [0:0]axi_smc_M00_AXI_ARLOCK;
   wire [2:0]axi_smc_M00_AXI_ARPROT;
   wire axi_smc_M00_AXI_ARREADY;
+  wire [2:0]axi_smc_M00_AXI_ARSIZE;
   wire axi_smc_M00_AXI_ARVALID;
   wire [14:0]axi_smc_M00_AXI_AWADDR;
+  wire [1:0]axi_smc_M00_AXI_AWBURST;
+  wire [3:0]axi_smc_M00_AXI_AWCACHE;
+  wire [7:0]axi_smc_M00_AXI_AWLEN;
+  wire [0:0]axi_smc_M00_AXI_AWLOCK;
   wire [2:0]axi_smc_M00_AXI_AWPROT;
   wire axi_smc_M00_AXI_AWREADY;
+  wire [2:0]axi_smc_M00_AXI_AWSIZE;
   wire axi_smc_M00_AXI_AWVALID;
   wire axi_smc_M00_AXI_BREADY;
   wire [1:0]axi_smc_M00_AXI_BRESP;
   wire axi_smc_M00_AXI_BVALID;
   wire [31:0]axi_smc_M00_AXI_RDATA;
+  wire axi_smc_M00_AXI_RLAST;
   wire axi_smc_M00_AXI_RREADY;
   wire [1:0]axi_smc_M00_AXI_RRESP;
   wire axi_smc_M00_AXI_RVALID;
   wire [31:0]axi_smc_M00_AXI_WDATA;
+  wire axi_smc_M00_AXI_WLAST;
   wire axi_smc_M00_AXI_WREADY;
   wire [3:0]axi_smc_M00_AXI_WSTRB;
   wire axi_smc_M00_AXI_WVALID;
   wire [14:0]axi_smc_M01_AXI_ARADDR;
+  wire [1:0]axi_smc_M01_AXI_ARBURST;
+  wire [3:0]axi_smc_M01_AXI_ARCACHE;
+  wire [7:0]axi_smc_M01_AXI_ARLEN;
+  wire [0:0]axi_smc_M01_AXI_ARLOCK;
   wire [2:0]axi_smc_M01_AXI_ARPROT;
   wire axi_smc_M01_AXI_ARREADY;
+  wire [2:0]axi_smc_M01_AXI_ARSIZE;
   wire axi_smc_M01_AXI_ARVALID;
   wire [14:0]axi_smc_M01_AXI_AWADDR;
+  wire [1:0]axi_smc_M01_AXI_AWBURST;
+  wire [3:0]axi_smc_M01_AXI_AWCACHE;
+  wire [7:0]axi_smc_M01_AXI_AWLEN;
+  wire [0:0]axi_smc_M01_AXI_AWLOCK;
   wire [2:0]axi_smc_M01_AXI_AWPROT;
   wire axi_smc_M01_AXI_AWREADY;
+  wire [2:0]axi_smc_M01_AXI_AWSIZE;
   wire axi_smc_M01_AXI_AWVALID;
   wire axi_smc_M01_AXI_BREADY;
   wire [1:0]axi_smc_M01_AXI_BRESP;
   wire axi_smc_M01_AXI_BVALID;
   wire [31:0]axi_smc_M01_AXI_RDATA;
+  wire axi_smc_M01_AXI_RLAST;
   wire axi_smc_M01_AXI_RREADY;
   wire [1:0]axi_smc_M01_AXI_RRESP;
   wire axi_smc_M01_AXI_RVALID;
   wire [31:0]axi_smc_M01_AXI_WDATA;
+  wire axi_smc_M01_AXI_WLAST;
   wire axi_smc_M01_AXI_WREADY;
   wire [3:0]axi_smc_M01_AXI_WSTRB;
   wire axi_smc_M01_AXI_WVALID;
@@ -264,102 +569,66 @@ module design_1
   wire [0:0]rst_ps7_0_100M_peripheral_aresetn;
   wire [7:0]sw;
 
-  (* BMM_INFO_ADDRESS_SPACE = "byte  0x40000000 32 > design_1 cartridge/axi_bram_ctrl_0_bram" *) 
-  (* KEEP_HIERARCHY = "YES" *) 
-  design_1_axi_bram_ctrl_0_0 axi_bram_ctrl_0
-       (.bram_addr_a(axi_bram_ctrl_0_BRAM_PORTA_ADDR),
-        .bram_clk_a(axi_bram_ctrl_0_BRAM_PORTA_CLK),
-        .bram_en_a(axi_bram_ctrl_0_BRAM_PORTA_EN),
-        .bram_rddata_a({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,axi_bram_ctrl_0_BRAM_PORTA_DOUT}),
-        .bram_we_a(axi_bram_ctrl_0_BRAM_PORTA_WE),
-        .bram_wrdata_a(axi_bram_ctrl_0_BRAM_PORTA_DIN),
-        .s_axi_aclk(processing_system7_0_FCLK_CLK0),
-        .s_axi_araddr(axi_smc_M00_AXI_ARADDR),
-        .s_axi_aresetn(rst_ps7_0_100M_peripheral_aresetn),
-        .s_axi_arprot(axi_smc_M00_AXI_ARPROT),
-        .s_axi_arready(axi_smc_M00_AXI_ARREADY),
-        .s_axi_arvalid(axi_smc_M00_AXI_ARVALID),
-        .s_axi_awaddr(axi_smc_M00_AXI_AWADDR),
-        .s_axi_awprot(axi_smc_M00_AXI_AWPROT),
-        .s_axi_awready(axi_smc_M00_AXI_AWREADY),
-        .s_axi_awvalid(axi_smc_M00_AXI_AWVALID),
-        .s_axi_bready(axi_smc_M00_AXI_BREADY),
-        .s_axi_bresp(axi_smc_M00_AXI_BRESP),
-        .s_axi_bvalid(axi_smc_M00_AXI_BVALID),
-        .s_axi_rdata(axi_smc_M00_AXI_RDATA),
-        .s_axi_rready(axi_smc_M00_AXI_RREADY),
-        .s_axi_rresp(axi_smc_M00_AXI_RRESP),
-        .s_axi_rvalid(axi_smc_M00_AXI_RVALID),
-        .s_axi_wdata(axi_smc_M00_AXI_WDATA),
-        .s_axi_wready(axi_smc_M00_AXI_WREADY),
-        .s_axi_wstrb(axi_smc_M00_AXI_WSTRB),
-        .s_axi_wvalid(axi_smc_M00_AXI_WVALID));
-  (* BMM_INFO_ADDRESS_SPACE = "byte  0x42000000 32 > design_1 cartridge/axi_bram_ctrl_0_bram1" *) 
-  (* KEEP_HIERARCHY = "YES" *) 
-  design_1_axi_bram_ctrl_0_2 axi_bram_ctrl_1
-       (.bram_addr_a(axi_bram_ctrl_1_BRAM_PORTA_ADDR),
-        .bram_clk_a(axi_bram_ctrl_1_BRAM_PORTA_CLK),
-        .bram_en_a(axi_bram_ctrl_1_BRAM_PORTA_EN),
-        .bram_rddata_a({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,axi_bram_ctrl_1_BRAM_PORTA_DOUT}),
-        .bram_we_a(axi_bram_ctrl_1_BRAM_PORTA_WE),
-        .bram_wrdata_a(axi_bram_ctrl_1_BRAM_PORTA_DIN),
-        .s_axi_aclk(processing_system7_0_FCLK_CLK0),
-        .s_axi_araddr(axi_smc_M01_AXI_ARADDR),
-        .s_axi_aresetn(rst_ps7_0_100M_peripheral_aresetn),
-        .s_axi_arprot(axi_smc_M01_AXI_ARPROT),
-        .s_axi_arready(axi_smc_M01_AXI_ARREADY),
-        .s_axi_arvalid(axi_smc_M01_AXI_ARVALID),
-        .s_axi_awaddr(axi_smc_M01_AXI_AWADDR),
-        .s_axi_awprot(axi_smc_M01_AXI_AWPROT),
-        .s_axi_awready(axi_smc_M01_AXI_AWREADY),
-        .s_axi_awvalid(axi_smc_M01_AXI_AWVALID),
-        .s_axi_bready(axi_smc_M01_AXI_BREADY),
-        .s_axi_bresp(axi_smc_M01_AXI_BRESP),
-        .s_axi_bvalid(axi_smc_M01_AXI_BVALID),
-        .s_axi_rdata(axi_smc_M01_AXI_RDATA),
-        .s_axi_rready(axi_smc_M01_AXI_RREADY),
-        .s_axi_rresp(axi_smc_M01_AXI_RRESP),
-        .s_axi_rvalid(axi_smc_M01_AXI_RVALID),
-        .s_axi_wdata(axi_smc_M01_AXI_WDATA),
-        .s_axi_wready(axi_smc_M01_AXI_WREADY),
-        .s_axi_wstrb(axi_smc_M01_AXI_WSTRB),
-        .s_axi_wvalid(axi_smc_M01_AXI_WVALID));
   design_1_axi_smc_0 axi_smc
        (.M00_AXI_araddr(axi_smc_M00_AXI_ARADDR),
+        .M00_AXI_arburst(axi_smc_M00_AXI_ARBURST),
+        .M00_AXI_arcache(axi_smc_M00_AXI_ARCACHE),
+        .M00_AXI_arlen(axi_smc_M00_AXI_ARLEN),
+        .M00_AXI_arlock(axi_smc_M00_AXI_ARLOCK),
         .M00_AXI_arprot(axi_smc_M00_AXI_ARPROT),
         .M00_AXI_arready(axi_smc_M00_AXI_ARREADY),
+        .M00_AXI_arsize(axi_smc_M00_AXI_ARSIZE),
         .M00_AXI_arvalid(axi_smc_M00_AXI_ARVALID),
         .M00_AXI_awaddr(axi_smc_M00_AXI_AWADDR),
+        .M00_AXI_awburst(axi_smc_M00_AXI_AWBURST),
+        .M00_AXI_awcache(axi_smc_M00_AXI_AWCACHE),
+        .M00_AXI_awlen(axi_smc_M00_AXI_AWLEN),
+        .M00_AXI_awlock(axi_smc_M00_AXI_AWLOCK),
         .M00_AXI_awprot(axi_smc_M00_AXI_AWPROT),
         .M00_AXI_awready(axi_smc_M00_AXI_AWREADY),
+        .M00_AXI_awsize(axi_smc_M00_AXI_AWSIZE),
         .M00_AXI_awvalid(axi_smc_M00_AXI_AWVALID),
         .M00_AXI_bready(axi_smc_M00_AXI_BREADY),
         .M00_AXI_bresp(axi_smc_M00_AXI_BRESP),
         .M00_AXI_bvalid(axi_smc_M00_AXI_BVALID),
         .M00_AXI_rdata(axi_smc_M00_AXI_RDATA),
+        .M00_AXI_rlast(axi_smc_M00_AXI_RLAST),
         .M00_AXI_rready(axi_smc_M00_AXI_RREADY),
         .M00_AXI_rresp(axi_smc_M00_AXI_RRESP),
         .M00_AXI_rvalid(axi_smc_M00_AXI_RVALID),
         .M00_AXI_wdata(axi_smc_M00_AXI_WDATA),
+        .M00_AXI_wlast(axi_smc_M00_AXI_WLAST),
         .M00_AXI_wready(axi_smc_M00_AXI_WREADY),
         .M00_AXI_wstrb(axi_smc_M00_AXI_WSTRB),
         .M00_AXI_wvalid(axi_smc_M00_AXI_WVALID),
         .M01_AXI_araddr(axi_smc_M01_AXI_ARADDR),
+        .M01_AXI_arburst(axi_smc_M01_AXI_ARBURST),
+        .M01_AXI_arcache(axi_smc_M01_AXI_ARCACHE),
+        .M01_AXI_arlen(axi_smc_M01_AXI_ARLEN),
+        .M01_AXI_arlock(axi_smc_M01_AXI_ARLOCK),
         .M01_AXI_arprot(axi_smc_M01_AXI_ARPROT),
         .M01_AXI_arready(axi_smc_M01_AXI_ARREADY),
+        .M01_AXI_arsize(axi_smc_M01_AXI_ARSIZE),
         .M01_AXI_arvalid(axi_smc_M01_AXI_ARVALID),
         .M01_AXI_awaddr(axi_smc_M01_AXI_AWADDR),
+        .M01_AXI_awburst(axi_smc_M01_AXI_AWBURST),
+        .M01_AXI_awcache(axi_smc_M01_AXI_AWCACHE),
+        .M01_AXI_awlen(axi_smc_M01_AXI_AWLEN),
+        .M01_AXI_awlock(axi_smc_M01_AXI_AWLOCK),
         .M01_AXI_awprot(axi_smc_M01_AXI_AWPROT),
         .M01_AXI_awready(axi_smc_M01_AXI_AWREADY),
+        .M01_AXI_awsize(axi_smc_M01_AXI_AWSIZE),
         .M01_AXI_awvalid(axi_smc_M01_AXI_AWVALID),
         .M01_AXI_bready(axi_smc_M01_AXI_BREADY),
         .M01_AXI_bresp(axi_smc_M01_AXI_BRESP),
         .M01_AXI_bvalid(axi_smc_M01_AXI_BVALID),
         .M01_AXI_rdata(axi_smc_M01_AXI_RDATA),
+        .M01_AXI_rlast(axi_smc_M01_AXI_RLAST),
         .M01_AXI_rready(axi_smc_M01_AXI_RREADY),
         .M01_AXI_rresp(axi_smc_M01_AXI_RRESP),
         .M01_AXI_rvalid(axi_smc_M01_AXI_RVALID),
         .M01_AXI_wdata(axi_smc_M01_AXI_WDATA),
+        .M01_AXI_wlast(axi_smc_M01_AXI_WLAST),
         .M01_AXI_wready(axi_smc_M01_AXI_WREADY),
         .M01_AXI_wstrb(axi_smc_M01_AXI_WSTRB),
         .M01_AXI_wvalid(axi_smc_M01_AXI_WVALID),
@@ -404,21 +673,73 @@ module design_1
         .aclk(processing_system7_0_FCLK_CLK0),
         .aresetn(rst_ps7_0_100M_peripheral_aresetn));
   cartridge_imp_13YHPQD cartridge
-       (.CHR_BRAM_addr(axi_bram_ctrl_1_BRAM_PORTA_ADDR),
-        .CHR_BRAM_clk(axi_bram_ctrl_1_BRAM_PORTA_CLK),
-        .CHR_BRAM_din(axi_bram_ctrl_1_BRAM_PORTA_DIN),
-        .CHR_BRAM_dout(axi_bram_ctrl_1_BRAM_PORTA_DOUT),
-        .CHR_BRAM_en(axi_bram_ctrl_1_BRAM_PORTA_EN),
-        .CHR_BRAM_we(axi_bram_ctrl_1_BRAM_PORTA_WE),
-        .PRG_BRAM_addr(axi_bram_ctrl_0_BRAM_PORTA_ADDR),
-        .PRG_BRAM_clk(axi_bram_ctrl_0_BRAM_PORTA_CLK),
-        .PRG_BRAM_din(axi_bram_ctrl_0_BRAM_PORTA_DIN),
-        .PRG_BRAM_dout(axi_bram_ctrl_0_BRAM_PORTA_DOUT),
-        .PRG_BRAM_en(axi_bram_ctrl_0_BRAM_PORTA_EN),
-        .PRG_BRAM_we(axi_bram_ctrl_0_BRAM_PORTA_WE),
+       (.S_AXI_CHR_araddr(axi_smc_M01_AXI_ARADDR),
+        .S_AXI_CHR_arburst(axi_smc_M01_AXI_ARBURST),
+        .S_AXI_CHR_arcache(axi_smc_M01_AXI_ARCACHE),
+        .S_AXI_CHR_arlen(axi_smc_M01_AXI_ARLEN),
+        .S_AXI_CHR_arlock(axi_smc_M01_AXI_ARLOCK),
+        .S_AXI_CHR_arprot(axi_smc_M01_AXI_ARPROT),
+        .S_AXI_CHR_arready(axi_smc_M01_AXI_ARREADY),
+        .S_AXI_CHR_arsize(axi_smc_M01_AXI_ARSIZE),
+        .S_AXI_CHR_arvalid(axi_smc_M01_AXI_ARVALID),
+        .S_AXI_CHR_awaddr(axi_smc_M01_AXI_AWADDR),
+        .S_AXI_CHR_awburst(axi_smc_M01_AXI_AWBURST),
+        .S_AXI_CHR_awcache(axi_smc_M01_AXI_AWCACHE),
+        .S_AXI_CHR_awlen(axi_smc_M01_AXI_AWLEN),
+        .S_AXI_CHR_awlock(axi_smc_M01_AXI_AWLOCK),
+        .S_AXI_CHR_awprot(axi_smc_M01_AXI_AWPROT),
+        .S_AXI_CHR_awready(axi_smc_M01_AXI_AWREADY),
+        .S_AXI_CHR_awsize(axi_smc_M01_AXI_AWSIZE),
+        .S_AXI_CHR_awvalid(axi_smc_M01_AXI_AWVALID),
+        .S_AXI_CHR_bready(axi_smc_M01_AXI_BREADY),
+        .S_AXI_CHR_bresp(axi_smc_M01_AXI_BRESP),
+        .S_AXI_CHR_bvalid(axi_smc_M01_AXI_BVALID),
+        .S_AXI_CHR_rdata(axi_smc_M01_AXI_RDATA),
+        .S_AXI_CHR_rlast(axi_smc_M01_AXI_RLAST),
+        .S_AXI_CHR_rready(axi_smc_M01_AXI_RREADY),
+        .S_AXI_CHR_rresp(axi_smc_M01_AXI_RRESP),
+        .S_AXI_CHR_rvalid(axi_smc_M01_AXI_RVALID),
+        .S_AXI_CHR_wdata(axi_smc_M01_AXI_WDATA),
+        .S_AXI_CHR_wlast(axi_smc_M01_AXI_WLAST),
+        .S_AXI_CHR_wready(axi_smc_M01_AXI_WREADY),
+        .S_AXI_CHR_wstrb(axi_smc_M01_AXI_WSTRB),
+        .S_AXI_CHR_wvalid(axi_smc_M01_AXI_WVALID),
+        .S_AXI_PRG_araddr(axi_smc_M00_AXI_ARADDR),
+        .S_AXI_PRG_arburst(axi_smc_M00_AXI_ARBURST),
+        .S_AXI_PRG_arcache(axi_smc_M00_AXI_ARCACHE),
+        .S_AXI_PRG_arlen(axi_smc_M00_AXI_ARLEN),
+        .S_AXI_PRG_arlock(axi_smc_M00_AXI_ARLOCK),
+        .S_AXI_PRG_arprot(axi_smc_M00_AXI_ARPROT),
+        .S_AXI_PRG_arready(axi_smc_M00_AXI_ARREADY),
+        .S_AXI_PRG_arsize(axi_smc_M00_AXI_ARSIZE),
+        .S_AXI_PRG_arvalid(axi_smc_M00_AXI_ARVALID),
+        .S_AXI_PRG_awaddr(axi_smc_M00_AXI_AWADDR),
+        .S_AXI_PRG_awburst(axi_smc_M00_AXI_AWBURST),
+        .S_AXI_PRG_awcache(axi_smc_M00_AXI_AWCACHE),
+        .S_AXI_PRG_awlen(axi_smc_M00_AXI_AWLEN),
+        .S_AXI_PRG_awlock(axi_smc_M00_AXI_AWLOCK),
+        .S_AXI_PRG_awprot(axi_smc_M00_AXI_AWPROT),
+        .S_AXI_PRG_awready(axi_smc_M00_AXI_AWREADY),
+        .S_AXI_PRG_awsize(axi_smc_M00_AXI_AWSIZE),
+        .S_AXI_PRG_awvalid(axi_smc_M00_AXI_AWVALID),
+        .S_AXI_PRG_bready(axi_smc_M00_AXI_BREADY),
+        .S_AXI_PRG_bresp(axi_smc_M00_AXI_BRESP),
+        .S_AXI_PRG_bvalid(axi_smc_M00_AXI_BVALID),
+        .S_AXI_PRG_rdata(axi_smc_M00_AXI_RDATA),
+        .S_AXI_PRG_rlast(axi_smc_M00_AXI_RLAST),
+        .S_AXI_PRG_rready(axi_smc_M00_AXI_RREADY),
+        .S_AXI_PRG_rresp(axi_smc_M00_AXI_RRESP),
+        .S_AXI_PRG_rvalid(axi_smc_M00_AXI_RVALID),
+        .S_AXI_PRG_wdata(axi_smc_M00_AXI_WDATA),
+        .S_AXI_PRG_wlast(axi_smc_M00_AXI_WLAST),
+        .S_AXI_PRG_wready(axi_smc_M00_AXI_WREADY),
+        .S_AXI_PRG_wstrb(axi_smc_M00_AXI_WSTRB),
+        .S_AXI_PRG_wvalid(axi_smc_M00_AXI_WVALID),
         .led(led),
+        .s_axi_aclk(processing_system7_0_FCLK_CLK0),
+        .s_axi_aresetn(rst_ps7_0_100M_peripheral_aresetn),
         .s_mapper_cpu_addr_0(sw));
-  (* BMM_INFO_PROCESSOR = "arm > design_1 axi_bram_ctrl_0 design_1 axi_bram_ctrl_1" *) 
+  (* BMM_INFO_PROCESSOR = "arm > design_1 cartridge/axi_bram_ctrl_prg design_1 cartridge/axi_bram_ctrl_chr" *) 
   (* KEEP_HIERARCHY = "YES" *) 
   design_1_processing_system7_0_0 processing_system7_0
        (.DDR_Addr(DDR_addr),

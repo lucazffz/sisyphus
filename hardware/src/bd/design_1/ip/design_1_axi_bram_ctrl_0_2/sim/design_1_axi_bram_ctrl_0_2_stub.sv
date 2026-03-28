@@ -69,22 +69,34 @@ module design_1_axi_bram_ctrl_0_2 (
   input bit_as_bool s_axi_aclk,
   input bit_as_bool s_axi_aresetn,
   input bit [14 : 0] s_axi_awaddr,
+  input bit [7 : 0] s_axi_awlen,
+  input bit [2 : 0] s_axi_awsize,
+  input bit [1 : 0] s_axi_awburst,
+  input bit_as_bool s_axi_awlock,
+  input bit [3 : 0] s_axi_awcache,
   input bit [2 : 0] s_axi_awprot,
   input bit_as_bool s_axi_awvalid,
   output bit_as_bool s_axi_awready,
   input bit [31 : 0] s_axi_wdata,
   input bit [3 : 0] s_axi_wstrb,
+  input bit_as_bool s_axi_wlast,
   input bit_as_bool s_axi_wvalid,
   output bit_as_bool s_axi_wready,
   output bit [1 : 0] s_axi_bresp,
   output bit_as_bool s_axi_bvalid,
   input bit_as_bool s_axi_bready,
   input bit [14 : 0] s_axi_araddr,
+  input bit [7 : 0] s_axi_arlen,
+  input bit [2 : 0] s_axi_arsize,
+  input bit [1 : 0] s_axi_arburst,
+  input bit_as_bool s_axi_arlock,
+  input bit [3 : 0] s_axi_arcache,
   input bit [2 : 0] s_axi_arprot,
   input bit_as_bool s_axi_arvalid,
   output bit_as_bool s_axi_arready,
   output bit [31 : 0] s_axi_rdata,
   output bit [1 : 0] s_axi_rresp,
+  output bit_as_bool s_axi_rlast,
   output bit_as_bool s_axi_rvalid,
   input bit_as_bool s_axi_rready,
   output bit_as_bool bram_rst_a,
@@ -100,28 +112,40 @@ endmodule
 
 `ifdef XCELIUM
 (* XMSC_MODULE_EXPORT *)
-module design_1_axi_bram_ctrl_0_2 (s_axi_aclk,s_axi_aresetn,s_axi_awaddr,s_axi_awprot,s_axi_awvalid,s_axi_awready,s_axi_wdata,s_axi_wstrb,s_axi_wvalid,s_axi_wready,s_axi_bresp,s_axi_bvalid,s_axi_bready,s_axi_araddr,s_axi_arprot,s_axi_arvalid,s_axi_arready,s_axi_rdata,s_axi_rresp,s_axi_rvalid,s_axi_rready,bram_rst_a,bram_clk_a,bram_en_a,bram_we_a,bram_addr_a,bram_wrdata_a,bram_rddata_a)
+module design_1_axi_bram_ctrl_0_2 (s_axi_aclk,s_axi_aresetn,s_axi_awaddr,s_axi_awlen,s_axi_awsize,s_axi_awburst,s_axi_awlock,s_axi_awcache,s_axi_awprot,s_axi_awvalid,s_axi_awready,s_axi_wdata,s_axi_wstrb,s_axi_wlast,s_axi_wvalid,s_axi_wready,s_axi_bresp,s_axi_bvalid,s_axi_bready,s_axi_araddr,s_axi_arlen,s_axi_arsize,s_axi_arburst,s_axi_arlock,s_axi_arcache,s_axi_arprot,s_axi_arvalid,s_axi_arready,s_axi_rdata,s_axi_rresp,s_axi_rlast,s_axi_rvalid,s_axi_rready,bram_rst_a,bram_clk_a,bram_en_a,bram_we_a,bram_addr_a,bram_wrdata_a,bram_rddata_a)
 (* integer foreign = "SystemC";
 *);
   input bit s_axi_aclk;
   input bit s_axi_aresetn;
   input bit [14 : 0] s_axi_awaddr;
+  input bit [7 : 0] s_axi_awlen;
+  input bit [2 : 0] s_axi_awsize;
+  input bit [1 : 0] s_axi_awburst;
+  input bit s_axi_awlock;
+  input bit [3 : 0] s_axi_awcache;
   input bit [2 : 0] s_axi_awprot;
   input bit s_axi_awvalid;
   output wire s_axi_awready;
   input bit [31 : 0] s_axi_wdata;
   input bit [3 : 0] s_axi_wstrb;
+  input bit s_axi_wlast;
   input bit s_axi_wvalid;
   output wire s_axi_wready;
   output wire [1 : 0] s_axi_bresp;
   output wire s_axi_bvalid;
   input bit s_axi_bready;
   input bit [14 : 0] s_axi_araddr;
+  input bit [7 : 0] s_axi_arlen;
+  input bit [2 : 0] s_axi_arsize;
+  input bit [1 : 0] s_axi_arburst;
+  input bit s_axi_arlock;
+  input bit [3 : 0] s_axi_arcache;
   input bit [2 : 0] s_axi_arprot;
   input bit s_axi_arvalid;
   output wire s_axi_arready;
   output wire [31 : 0] s_axi_rdata;
   output wire [1 : 0] s_axi_rresp;
+  output wire s_axi_rlast;
   output wire s_axi_rvalid;
   input bit s_axi_rready;
   output wire bram_rst_a;

@@ -77,7 +77,7 @@ design_1_axi_bram_ctrl_0_2_sc::design_1_axi_bram_ctrl_0_2_sc(const sc_core::sc_m
     model_param_props.addLong("C_FAULT_INJECT", "0");
     model_param_props.addLong("C_ECC_ONOFF_RESET_VALUE", "0");
     model_param_props.addString("C_BRAM_INST_MODE", "EXTERNAL");
-    model_param_props.addString("C_S_AXI_PROTOCOL", "AXI4LITE");
+    model_param_props.addString("C_S_AXI_PROTOCOL", "AXI4");
     model_param_props.addString("C_FAMILY", "zynq");
     model_param_props.addString("COMPONENT_NAME", "design_1_axi_bram_ctrl_0_2");
 

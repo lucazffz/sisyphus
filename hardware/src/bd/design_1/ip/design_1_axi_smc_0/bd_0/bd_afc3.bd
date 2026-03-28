@@ -1,7 +1,7 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0xC4F4213B09E5218",
+      "boundary_crc": "0x9D87733695DA5C20",
       "design_src": "SBD",
       "device": "xc7z020clg484-1",
       "name": "bd_afc3",
@@ -17,23 +17,11 @@
         "psr_aclk": ""
       },
       "switchboards": {
-        "ar_la_in_swbd": "",
-        "r_la_in_swbd": "",
-        "aw_la_in_swbd": "",
-        "w_la_in_swbd": "",
-        "b_la_in_swbd": "",
-        "ar_la_out_swbd": "",
-        "r_la_out_swbd": "",
-        "aw_la_out_swbd": "",
-        "w_la_out_swbd": "",
-        "b_la_out_swbd": "",
-        "i_nodes": {
-          "i_ar_node": "",
-          "i_r_node": "",
-          "i_aw_node": "",
-          "i_w_node": "",
-          "i_b_node": ""
-        }
+        "ar_switchboard": "",
+        "r_switchboard": "",
+        "aw_switchboard": "",
+        "w_switchboard": "",
+        "b_switchboard": ""
       },
       "s00_entry_pipeline": {
         "s00_mmu": "",
@@ -102,7 +90,7 @@
             "value_src": "auto_prop"
           },
           "FREQ_HZ": {
-            "value": "100000000",
+            "value": "1e+08",
             "value_src": "user_prop"
           },
           "HAS_BRESP": {
@@ -249,7 +237,7 @@
             "value_src": "default"
           },
           "FREQ_HZ": {
-            "value": "100000000",
+            "value": "1e+08",
             "value_src": "user_prop"
           },
           "HAS_BRESP": {
@@ -257,24 +245,24 @@
             "value_src": "default"
           },
           "HAS_BURST": {
-            "value": "0",
-            "value_src": "ip"
+            "value": "1",
+            "value_src": "default"
           },
           "HAS_CACHE": {
-            "value": "0",
-            "value_src": "ip"
+            "value": "1",
+            "value_src": "default"
           },
           "HAS_LOCK": {
-            "value": "0",
-            "value_src": "ip"
+            "value": "1",
+            "value_src": "default"
           },
           "HAS_PROT": {
             "value": "1",
             "value_src": "default"
           },
           "HAS_QOS": {
-            "value": "0",
-            "value_src": "ip"
+            "value": "1",
+            "value_src": "default_prop"
           },
           "HAS_REGION": {
             "value": "0",
@@ -316,8 +304,8 @@
             "value_src": "default"
           },
           "PROTOCOL": {
-            "value": "AXI4LITE",
-            "value_src": "ip"
+            "value": "AXI4",
+            "value_src": "default"
           },
           "READ_WRITE_MODE": {
             "value": "READ_WRITE",
@@ -379,7 +367,7 @@
             "value_src": "default"
           },
           "FREQ_HZ": {
-            "value": "100000000",
+            "value": "1e+08",
             "value_src": "user_prop"
           },
           "HAS_BRESP": {
@@ -387,24 +375,24 @@
             "value_src": "default"
           },
           "HAS_BURST": {
-            "value": "0",
-            "value_src": "ip"
+            "value": "1",
+            "value_src": "default"
           },
           "HAS_CACHE": {
-            "value": "0",
-            "value_src": "ip"
+            "value": "1",
+            "value_src": "default"
           },
           "HAS_LOCK": {
-            "value": "0",
-            "value_src": "ip"
+            "value": "1",
+            "value_src": "default"
           },
           "HAS_PROT": {
             "value": "1",
             "value_src": "default"
           },
           "HAS_QOS": {
-            "value": "0",
-            "value_src": "ip"
+            "value": "1",
+            "value_src": "default_prop"
           },
           "HAS_REGION": {
             "value": "0",
@@ -446,8 +434,8 @@
             "value_src": "default"
           },
           "PROTOCOL": {
-            "value": "AXI4LITE",
-            "value_src": "ip"
+            "value": "AXI4",
+            "value_src": "default"
           },
           "READ_WRITE_MODE": {
             "value": "READ_WRITE",
@@ -489,7 +477,7 @@
             "value": "M00_AXI:M01_AXI:S00_AXI"
           },
           "ASSOCIATED_CLKEN": {
-            "value": "s_sc_aclken",
+            "value": "m_sc_aclken",
             "value_src": "constant"
           },
           "CLK_DOMAIN": {
@@ -497,7 +485,7 @@
             "value_src": "default_prop"
           },
           "FREQ_HZ": {
-            "value": "100000000",
+            "value": "1e+08",
             "value_src": "user_prop"
           },
           "FREQ_TOLERANCE_HZ": {
@@ -652,50 +640,6 @@
               }
             }
           },
-          "S00_SC_AW": {
-            "mode": "Slave",
-            "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
-            "vlnv": "xilinx.com:interface:sc_rtl:1.0",
-            "hdl_attributes": {
-              "LOCKED": {
-                "value": "FALSE",
-                "value_src": "default"
-              }
-            }
-          },
-          "M00_SC_B": {
-            "mode": "Master",
-            "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
-            "vlnv": "xilinx.com:interface:sc_rtl:1.0",
-            "hdl_attributes": {
-              "LOCKED": {
-                "value": "FALSE",
-                "value_src": "default"
-              }
-            }
-          },
-          "M00_SC_R": {
-            "mode": "Master",
-            "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
-            "vlnv": "xilinx.com:interface:sc_rtl:1.0",
-            "hdl_attributes": {
-              "LOCKED": {
-                "value": "FALSE",
-                "value_src": "default"
-              }
-            }
-          },
-          "S00_SC_W": {
-            "mode": "Slave",
-            "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
-            "vlnv": "xilinx.com:interface:sc_rtl:1.0",
-            "hdl_attributes": {
-              "LOCKED": {
-                "value": "FALSE",
-                "value_src": "default"
-              }
-            }
-          },
           "M00_SC_AR": {
             "mode": "Master",
             "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
@@ -718,6 +662,50 @@
               }
             }
           },
+          "S00_SC_R": {
+            "mode": "Slave",
+            "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
+            "vlnv": "xilinx.com:interface:sc_rtl:1.0",
+            "hdl_attributes": {
+              "LOCKED": {
+                "value": "FALSE",
+                "value_src": "default"
+              }
+            }
+          },
+          "S01_SC_R": {
+            "mode": "Slave",
+            "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
+            "vlnv": "xilinx.com:interface:sc_rtl:1.0",
+            "hdl_attributes": {
+              "LOCKED": {
+                "value": "FALSE",
+                "value_src": "default"
+              }
+            }
+          },
+          "M00_SC_R": {
+            "mode": "Master",
+            "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
+            "vlnv": "xilinx.com:interface:sc_rtl:1.0",
+            "hdl_attributes": {
+              "LOCKED": {
+                "value": "FALSE",
+                "value_src": "default"
+              }
+            }
+          },
+          "S00_SC_AW": {
+            "mode": "Slave",
+            "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
+            "vlnv": "xilinx.com:interface:sc_rtl:1.0",
+            "hdl_attributes": {
+              "LOCKED": {
+                "value": "FALSE",
+                "value_src": "default"
+              }
+            }
+          },
           "M00_SC_AW": {
             "mode": "Master",
             "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
@@ -730,6 +718,39 @@
             }
           },
           "M01_SC_AW": {
+            "mode": "Master",
+            "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
+            "vlnv": "xilinx.com:interface:sc_rtl:1.0",
+            "hdl_attributes": {
+              "LOCKED": {
+                "value": "FALSE",
+                "value_src": "default"
+              }
+            }
+          },
+          "S00_SC_W": {
+            "mode": "Slave",
+            "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
+            "vlnv": "xilinx.com:interface:sc_rtl:1.0",
+            "hdl_attributes": {
+              "LOCKED": {
+                "value": "FALSE",
+                "value_src": "default"
+              }
+            }
+          },
+          "M00_SC_W": {
+            "mode": "Master",
+            "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
+            "vlnv": "xilinx.com:interface:sc_rtl:1.0",
+            "hdl_attributes": {
+              "LOCKED": {
+                "value": "FALSE",
+                "value_src": "default"
+              }
+            }
+          },
+          "M01_SC_W": {
             "mode": "Master",
             "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
             "vlnv": "xilinx.com:interface:sc_rtl:1.0",
@@ -762,40 +783,7 @@
               }
             }
           },
-          "S00_SC_R": {
-            "mode": "Slave",
-            "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
-            "vlnv": "xilinx.com:interface:sc_rtl:1.0",
-            "hdl_attributes": {
-              "LOCKED": {
-                "value": "FALSE",
-                "value_src": "default"
-              }
-            }
-          },
-          "S01_SC_R": {
-            "mode": "Slave",
-            "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
-            "vlnv": "xilinx.com:interface:sc_rtl:1.0",
-            "hdl_attributes": {
-              "LOCKED": {
-                "value": "FALSE",
-                "value_src": "default"
-              }
-            }
-          },
-          "M00_SC_W": {
-            "mode": "Master",
-            "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
-            "vlnv": "xilinx.com:interface:sc_rtl:1.0",
-            "hdl_attributes": {
-              "LOCKED": {
-                "value": "FALSE",
-                "value_src": "default"
-              }
-            }
-          },
-          "M01_SC_W": {
+          "M00_SC_B": {
             "mode": "Master",
             "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
             "vlnv": "xilinx.com:interface:sc_rtl:1.0",
@@ -808,262 +796,33 @@
           }
         },
         "ports": {
-          "s_sc_aclk": {
+          "aclk": {
             "type": "clk",
             "direction": "I"
           },
-          "m_sc_aclk": {
-            "type": "clk",
-            "direction": "I"
-          },
-          "s_sc_aresetn": {
-            "type": "rst",
-            "direction": "I"
-          },
-          "m_sc_aresetn": {
+          "aresetn": {
             "type": "rst",
             "direction": "I"
           }
         },
         "components": {
-          "ar_la_in_swbd": {
+          "ar_switchboard": {
             "vlnv": "xilinx.com:ip:sc_switchboard:1.0",
             "ip_revision": "9",
-            "xci_name": "bd_afc3_arinsw_0",
-            "xci_path": "ip/ip_2/bd_afc3_arinsw_0.xci",
-            "inst_hier_path": "switchboards/ar_la_in_swbd",
+            "xci_name": "bd_afc3_arsw_0",
+            "xci_path": "ip/ip_2/bd_afc3_arsw_0.xci",
+            "inst_hier_path": "switchboards/ar_switchboard",
             "has_run_ip_tcl": "true",
             "parameters": {
-              "NUM_MI": {
+              "M00_S00_CONNECTIVITY": {
                 "value": "1"
               },
-              "NUM_SI": {
+              "M01_S00_CONNECTIVITY": {
                 "value": "1"
               },
-              "PAYLD_WIDTH": {
-                "value": "145"
-              }
-            },
-            "interface_ports": {
-              "S00_SC": {
-                "bd_attributes": {
-                  "BRIDGES": {
-                    "value": "M00_SC",
-                    "value_src": "auto"
-                  },
-                  "TYPE": {
-                    "value": "interior",
-                    "value_src": "default"
-                  }
-                },
-                "vlnv": "xilinx.com:interface:sc_rtl:1.0",
-                "mode": "Slave",
-                "bridges": [
-                  "M00_SC"
-                ]
-              },
-              "M00_SC": {
-                "bd_attributes": {
-                  "TYPE": {
-                    "value": "interior",
-                    "value_src": "default"
-                  }
-                }
-              }
-            }
-          },
-          "r_la_in_swbd": {
-            "vlnv": "xilinx.com:ip:sc_switchboard:1.0",
-            "ip_revision": "9",
-            "xci_name": "bd_afc3_rinsw_0",
-            "xci_path": "ip/ip_3/bd_afc3_rinsw_0.xci",
-            "inst_hier_path": "switchboards/r_la_in_swbd",
-            "has_run_ip_tcl": "true",
-            "parameters": {
-              "NUM_MI": {
+              "M_PIPELINES": {
                 "value": "1"
               },
-              "NUM_SI": {
-                "value": "1"
-              },
-              "PAYLD_WIDTH": {
-                "value": "55"
-              }
-            },
-            "interface_ports": {
-              "S00_SC": {
-                "bd_attributes": {
-                  "BRIDGES": {
-                    "value": "M00_SC",
-                    "value_src": "auto"
-                  },
-                  "TYPE": {
-                    "value": "interior",
-                    "value_src": "default"
-                  }
-                },
-                "vlnv": "xilinx.com:interface:sc_rtl:1.0",
-                "mode": "Slave",
-                "bridges": [
-                  "M00_SC"
-                ]
-              },
-              "M00_SC": {
-                "bd_attributes": {
-                  "TYPE": {
-                    "value": "interior",
-                    "value_src": "default"
-                  }
-                }
-              }
-            }
-          },
-          "aw_la_in_swbd": {
-            "vlnv": "xilinx.com:ip:sc_switchboard:1.0",
-            "ip_revision": "9",
-            "xci_name": "bd_afc3_awinsw_0",
-            "xci_path": "ip/ip_4/bd_afc3_awinsw_0.xci",
-            "inst_hier_path": "switchboards/aw_la_in_swbd",
-            "has_run_ip_tcl": "true",
-            "parameters": {
-              "NUM_MI": {
-                "value": "1"
-              },
-              "NUM_SI": {
-                "value": "1"
-              },
-              "PAYLD_WIDTH": {
-                "value": "145"
-              }
-            },
-            "interface_ports": {
-              "S00_SC": {
-                "bd_attributes": {
-                  "BRIDGES": {
-                    "value": "M00_SC",
-                    "value_src": "auto"
-                  },
-                  "TYPE": {
-                    "value": "interior",
-                    "value_src": "default"
-                  }
-                },
-                "vlnv": "xilinx.com:interface:sc_rtl:1.0",
-                "mode": "Slave",
-                "bridges": [
-                  "M00_SC"
-                ]
-              },
-              "M00_SC": {
-                "bd_attributes": {
-                  "TYPE": {
-                    "value": "interior",
-                    "value_src": "default"
-                  }
-                }
-              }
-            }
-          },
-          "w_la_in_swbd": {
-            "vlnv": "xilinx.com:ip:sc_switchboard:1.0",
-            "ip_revision": "9",
-            "xci_name": "bd_afc3_winsw_0",
-            "xci_path": "ip/ip_5/bd_afc3_winsw_0.xci",
-            "inst_hier_path": "switchboards/w_la_in_swbd",
-            "has_run_ip_tcl": "true",
-            "parameters": {
-              "NUM_MI": {
-                "value": "1"
-              },
-              "NUM_SI": {
-                "value": "1"
-              },
-              "PAYLD_WIDTH": {
-                "value": "55"
-              }
-            },
-            "interface_ports": {
-              "S00_SC": {
-                "bd_attributes": {
-                  "BRIDGES": {
-                    "value": "M00_SC",
-                    "value_src": "auto"
-                  },
-                  "TYPE": {
-                    "value": "interior",
-                    "value_src": "default"
-                  }
-                },
-                "vlnv": "xilinx.com:interface:sc_rtl:1.0",
-                "mode": "Slave",
-                "bridges": [
-                  "M00_SC"
-                ]
-              },
-              "M00_SC": {
-                "bd_attributes": {
-                  "TYPE": {
-                    "value": "interior",
-                    "value_src": "default"
-                  }
-                }
-              }
-            }
-          },
-          "b_la_in_swbd": {
-            "vlnv": "xilinx.com:ip:sc_switchboard:1.0",
-            "ip_revision": "9",
-            "xci_name": "bd_afc3_binsw_0",
-            "xci_path": "ip/ip_6/bd_afc3_binsw_0.xci",
-            "inst_hier_path": "switchboards/b_la_in_swbd",
-            "has_run_ip_tcl": "true",
-            "parameters": {
-              "NUM_MI": {
-                "value": "1"
-              },
-              "NUM_SI": {
-                "value": "1"
-              },
-              "PAYLD_WIDTH": {
-                "value": "9"
-              }
-            },
-            "interface_ports": {
-              "S00_SC": {
-                "bd_attributes": {
-                  "BRIDGES": {
-                    "value": "M00_SC",
-                    "value_src": "auto"
-                  },
-                  "TYPE": {
-                    "value": "interior",
-                    "value_src": "default"
-                  }
-                },
-                "vlnv": "xilinx.com:interface:sc_rtl:1.0",
-                "mode": "Slave",
-                "bridges": [
-                  "M00_SC"
-                ]
-              },
-              "M00_SC": {
-                "bd_attributes": {
-                  "TYPE": {
-                    "value": "interior",
-                    "value_src": "default"
-                  }
-                }
-              }
-            }
-          },
-          "ar_la_out_swbd": {
-            "vlnv": "xilinx.com:ip:sc_switchboard:1.0",
-            "ip_revision": "9",
-            "xci_name": "bd_afc3_aroutsw_0",
-            "xci_path": "ip/ip_7/bd_afc3_aroutsw_0.xci",
-            "inst_hier_path": "switchboards/ar_la_out_swbd",
-            "has_run_ip_tcl": "true",
-            "parameters": {
               "NUM_MI": {
                 "value": "2"
               },
@@ -1071,7 +830,13 @@
                 "value": "1"
               },
               "PAYLD_WIDTH": {
-                "value": "145"
+                "value": "143"
+              },
+              "S_LATENCY": {
+                "value": "0"
+              },
+              "S_PIPELINES": {
+                "value": "0"
               }
             },
             "interface_ports": {
@@ -1111,14 +876,23 @@
               }
             }
           },
-          "r_la_out_swbd": {
+          "r_switchboard": {
             "vlnv": "xilinx.com:ip:sc_switchboard:1.0",
             "ip_revision": "9",
-            "xci_name": "bd_afc3_routsw_0",
-            "xci_path": "ip/ip_8/bd_afc3_routsw_0.xci",
-            "inst_hier_path": "switchboards/r_la_out_swbd",
+            "xci_name": "bd_afc3_rsw_0",
+            "xci_path": "ip/ip_3/bd_afc3_rsw_0.xci",
+            "inst_hier_path": "switchboards/r_switchboard",
             "has_run_ip_tcl": "true",
             "parameters": {
+              "M00_S00_CONNECTIVITY": {
+                "value": "1"
+              },
+              "M00_S01_CONNECTIVITY": {
+                "value": "1"
+              },
+              "M_PIPELINES": {
+                "value": "1"
+              },
               "NUM_MI": {
                 "value": "1"
               },
@@ -1126,7 +900,13 @@
                 "value": "2"
               },
               "PAYLD_WIDTH": {
-                "value": "55"
+                "value": "53"
+              },
+              "S_LATENCY": {
+                "value": "0"
+              },
+              "S_PIPELINES": {
+                "value": "0"
               }
             },
             "interface_ports": {
@@ -1174,14 +954,23 @@
               }
             }
           },
-          "aw_la_out_swbd": {
+          "aw_switchboard": {
             "vlnv": "xilinx.com:ip:sc_switchboard:1.0",
             "ip_revision": "9",
-            "xci_name": "bd_afc3_awoutsw_0",
-            "xci_path": "ip/ip_9/bd_afc3_awoutsw_0.xci",
-            "inst_hier_path": "switchboards/aw_la_out_swbd",
+            "xci_name": "bd_afc3_awsw_0",
+            "xci_path": "ip/ip_4/bd_afc3_awsw_0.xci",
+            "inst_hier_path": "switchboards/aw_switchboard",
             "has_run_ip_tcl": "true",
             "parameters": {
+              "M00_S00_CONNECTIVITY": {
+                "value": "1"
+              },
+              "M01_S00_CONNECTIVITY": {
+                "value": "1"
+              },
+              "M_PIPELINES": {
+                "value": "1"
+              },
               "NUM_MI": {
                 "value": "2"
               },
@@ -1189,7 +978,13 @@
                 "value": "1"
               },
               "PAYLD_WIDTH": {
-                "value": "145"
+                "value": "143"
+              },
+              "S_LATENCY": {
+                "value": "0"
+              },
+              "S_PIPELINES": {
+                "value": "0"
               }
             },
             "interface_ports": {
@@ -1229,14 +1024,23 @@
               }
             }
           },
-          "w_la_out_swbd": {
+          "w_switchboard": {
             "vlnv": "xilinx.com:ip:sc_switchboard:1.0",
             "ip_revision": "9",
-            "xci_name": "bd_afc3_woutsw_0",
-            "xci_path": "ip/ip_10/bd_afc3_woutsw_0.xci",
-            "inst_hier_path": "switchboards/w_la_out_swbd",
+            "xci_name": "bd_afc3_wsw_0",
+            "xci_path": "ip/ip_5/bd_afc3_wsw_0.xci",
+            "inst_hier_path": "switchboards/w_switchboard",
             "has_run_ip_tcl": "true",
             "parameters": {
+              "M00_S00_CONNECTIVITY": {
+                "value": "1"
+              },
+              "M01_S00_CONNECTIVITY": {
+                "value": "1"
+              },
+              "M_PIPELINES": {
+                "value": "1"
+              },
               "NUM_MI": {
                 "value": "2"
               },
@@ -1244,7 +1048,13 @@
                 "value": "1"
               },
               "PAYLD_WIDTH": {
-                "value": "55"
+                "value": "53"
+              },
+              "S_LATENCY": {
+                "value": "0"
+              },
+              "S_PIPELINES": {
+                "value": "0"
               }
             },
             "interface_ports": {
@@ -1284,14 +1094,23 @@
               }
             }
           },
-          "b_la_out_swbd": {
+          "b_switchboard": {
             "vlnv": "xilinx.com:ip:sc_switchboard:1.0",
             "ip_revision": "9",
-            "xci_name": "bd_afc3_boutsw_0",
-            "xci_path": "ip/ip_11/bd_afc3_boutsw_0.xci",
-            "inst_hier_path": "switchboards/b_la_out_swbd",
+            "xci_name": "bd_afc3_bsw_0",
+            "xci_path": "ip/ip_6/bd_afc3_bsw_0.xci",
+            "inst_hier_path": "switchboards/b_switchboard",
             "has_run_ip_tcl": "true",
             "parameters": {
+              "M00_S00_CONNECTIVITY": {
+                "value": "1"
+              },
+              "M00_S01_CONNECTIVITY": {
+                "value": "1"
+              },
+              "M_PIPELINES": {
+                "value": "1"
+              },
               "NUM_MI": {
                 "value": "1"
               },
@@ -1299,7 +1118,13 @@
                 "value": "2"
               },
               "PAYLD_WIDTH": {
-                "value": "9"
+                "value": "7"
+              },
+              "S_LATENCY": {
+                "value": "0"
+              },
+              "S_PIPELINES": {
+                "value": "0"
               }
             },
             "interface_ports": {
@@ -1343,1134 +1168,6 @@
                 "mode": "Slave",
                 "bridges": [
                   "M00_SC"
-                ]
-              }
-            }
-          },
-          "i_nodes": {
-            "interface_ports": {
-              "M_SC_AR": {
-                "mode": "Master",
-                "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
-                "vlnv": "xilinx.com:interface:sc_rtl:1.0",
-                "hdl_attributes": {
-                  "LOCKED": {
-                    "value": "FALSE",
-                    "value_src": "default"
-                  }
-                }
-              },
-              "S_SC_AR": {
-                "mode": "Slave",
-                "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
-                "vlnv": "xilinx.com:interface:sc_rtl:1.0",
-                "hdl_attributes": {
-                  "LOCKED": {
-                    "value": "FALSE",
-                    "value_src": "default"
-                  }
-                }
-              },
-              "M_SC_R": {
-                "mode": "Master",
-                "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
-                "vlnv": "xilinx.com:interface:sc_rtl:1.0",
-                "hdl_attributes": {
-                  "LOCKED": {
-                    "value": "FALSE",
-                    "value_src": "default"
-                  }
-                }
-              },
-              "S_SC_R": {
-                "mode": "Slave",
-                "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
-                "vlnv": "xilinx.com:interface:sc_rtl:1.0",
-                "hdl_attributes": {
-                  "LOCKED": {
-                    "value": "FALSE",
-                    "value_src": "default"
-                  }
-                }
-              },
-              "M_SC_AW": {
-                "mode": "Master",
-                "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
-                "vlnv": "xilinx.com:interface:sc_rtl:1.0",
-                "hdl_attributes": {
-                  "LOCKED": {
-                    "value": "FALSE",
-                    "value_src": "default"
-                  }
-                }
-              },
-              "S_SC_AW": {
-                "mode": "Slave",
-                "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
-                "vlnv": "xilinx.com:interface:sc_rtl:1.0",
-                "hdl_attributes": {
-                  "LOCKED": {
-                    "value": "FALSE",
-                    "value_src": "default"
-                  }
-                }
-              },
-              "M_SC_W": {
-                "mode": "Master",
-                "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
-                "vlnv": "xilinx.com:interface:sc_rtl:1.0",
-                "hdl_attributes": {
-                  "LOCKED": {
-                    "value": "FALSE",
-                    "value_src": "default"
-                  }
-                }
-              },
-              "S_SC_W": {
-                "mode": "Slave",
-                "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
-                "vlnv": "xilinx.com:interface:sc_rtl:1.0",
-                "hdl_attributes": {
-                  "LOCKED": {
-                    "value": "FALSE",
-                    "value_src": "default"
-                  }
-                }
-              },
-              "M_SC_B": {
-                "mode": "Master",
-                "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
-                "vlnv": "xilinx.com:interface:sc_rtl:1.0",
-                "hdl_attributes": {
-                  "LOCKED": {
-                    "value": "FALSE",
-                    "value_src": "default"
-                  }
-                }
-              },
-              "S_SC_B": {
-                "mode": "Slave",
-                "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
-                "vlnv": "xilinx.com:interface:sc_rtl:1.0",
-                "hdl_attributes": {
-                  "LOCKED": {
-                    "value": "FALSE",
-                    "value_src": "default"
-                  }
-                }
-              }
-            },
-            "ports": {
-              "s_sc_aclk": {
-                "type": "clk",
-                "direction": "I"
-              },
-              "m_sc_aclk": {
-                "type": "clk",
-                "direction": "I"
-              },
-              "s_sc_aresetn": {
-                "type": "rst",
-                "direction": "I"
-              },
-              "m_sc_aresetn": {
-                "type": "rst",
-                "direction": "I"
-              }
-            },
-            "components": {
-              "i_ar_node": {
-                "vlnv": "xilinx.com:ip:sc_node:1.0",
-                "ip_revision": "19",
-                "xci_name": "bd_afc3_arni_0",
-                "xci_path": "ip/ip_12/bd_afc3_arni_0.xci",
-                "inst_hier_path": "switchboards/i_nodes/i_ar_node",
-                "has_run_ip_tcl": "true",
-                "parameters": {
-                  "ACLKEN_CONVERSION": {
-                    "value": "0"
-                  },
-                  "ACLK_RELATIONSHIP": {
-                    "value": "1"
-                  },
-                  "ADDR_WIDTH": {
-                    "value": "32"
-                  },
-                  "CHANNEL": {
-                    "value": "2"
-                  },
-                  "FIFO_SIZE": {
-                    "value": "0"
-                  },
-                  "FIFO_TYPE": {
-                    "value": "0"
-                  },
-                  "ID_WIDTH": {
-                    "value": "1"
-                  },
-                  "M00_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M01_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M02_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M03_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M04_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M05_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M06_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M07_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M08_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M09_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M10_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M11_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M12_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M13_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M14_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M15_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "MAX_PAYLD_BYTES": {
-                    "value": "4"
-                  },
-                  "M_SEND_PIPELINE": {
-                    "value": "0"
-                  },
-                  "NUM_MI": {
-                    "value": "2"
-                  },
-                  "NUM_OUTSTANDING": {
-                    "value": "8"
-                  },
-                  "NUM_SI": {
-                    "value": "1"
-                  },
-                  "PAYLD_WIDTH": {
-                    "value": "145"
-                  },
-                  "S00_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S01_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S02_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S03_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S04_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S05_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S06_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S07_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S08_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S09_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S10_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S11_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S12_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S13_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S14_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S15_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "SC_ROUTE_WIDTH": {
-                    "value": "4"
-                  },
-                  "USER_WIDTH": {
-                    "value": "0"
-                  }
-                },
-                "interface_ports": {
-                  "S_SC": {
-                    "bd_attributes": {
-                      "BRIDGES": {
-                        "value": "M_SC",
-                        "value_src": "auto"
-                      },
-                      "TYPE": {
-                        "value": "interior",
-                        "value_src": "default"
-                      }
-                    },
-                    "vlnv": "xilinx.com:interface:sc_rtl:1.0",
-                    "mode": "Slave",
-                    "bridges": [
-                      "M_SC"
-                    ]
-                  },
-                  "M_SC": {
-                    "bd_attributes": {
-                      "TYPE": {
-                        "value": "interior",
-                        "value_src": "default"
-                      }
-                    }
-                  }
-                }
-              },
-              "i_r_node": {
-                "vlnv": "xilinx.com:ip:sc_node:1.0",
-                "ip_revision": "19",
-                "xci_name": "bd_afc3_rni_0",
-                "xci_path": "ip/ip_13/bd_afc3_rni_0.xci",
-                "inst_hier_path": "switchboards/i_nodes/i_r_node",
-                "has_run_ip_tcl": "true",
-                "parameters": {
-                  "ACLKEN_CONVERSION": {
-                    "value": "0"
-                  },
-                  "ACLK_RELATIONSHIP": {
-                    "value": "1"
-                  },
-                  "ADDR_WIDTH": {
-                    "value": "32"
-                  },
-                  "CHANNEL": {
-                    "value": "0"
-                  },
-                  "FIFO_SIZE": {
-                    "value": "0"
-                  },
-                  "FIFO_TYPE": {
-                    "value": "0"
-                  },
-                  "ID_WIDTH": {
-                    "value": "1"
-                  },
-                  "M00_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M01_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M02_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M03_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M04_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M05_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M06_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M07_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M08_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M09_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M10_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M11_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M12_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M13_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M14_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M15_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "MAX_PAYLD_BYTES": {
-                    "value": "4"
-                  },
-                  "M_SEND_PIPELINE": {
-                    "value": "0"
-                  },
-                  "NUM_MI": {
-                    "value": "1"
-                  },
-                  "NUM_OUTSTANDING": {
-                    "value": "8"
-                  },
-                  "NUM_SI": {
-                    "value": "2"
-                  },
-                  "PAYLD_WIDTH": {
-                    "value": "55"
-                  },
-                  "S00_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S01_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S02_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S03_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S04_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S05_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S06_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S07_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S08_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S09_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S10_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S11_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S12_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S13_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S14_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S15_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "SC_ROUTE_WIDTH": {
-                    "value": "3"
-                  },
-                  "USER_BITS_PER_BYTE": {
-                    "value": "0"
-                  }
-                },
-                "interface_ports": {
-                  "S_SC": {
-                    "bd_attributes": {
-                      "BRIDGES": {
-                        "value": "M_SC",
-                        "value_src": "auto"
-                      },
-                      "TYPE": {
-                        "value": "interior",
-                        "value_src": "default"
-                      }
-                    },
-                    "vlnv": "xilinx.com:interface:sc_rtl:1.0",
-                    "mode": "Slave",
-                    "bridges": [
-                      "M_SC"
-                    ]
-                  },
-                  "M_SC": {
-                    "bd_attributes": {
-                      "TYPE": {
-                        "value": "interior",
-                        "value_src": "default"
-                      }
-                    }
-                  }
-                }
-              },
-              "i_aw_node": {
-                "vlnv": "xilinx.com:ip:sc_node:1.0",
-                "ip_revision": "19",
-                "xci_name": "bd_afc3_awni_0",
-                "xci_path": "ip/ip_14/bd_afc3_awni_0.xci",
-                "inst_hier_path": "switchboards/i_nodes/i_aw_node",
-                "has_run_ip_tcl": "true",
-                "parameters": {
-                  "ACLKEN_CONVERSION": {
-                    "value": "0"
-                  },
-                  "ACLK_RELATIONSHIP": {
-                    "value": "1"
-                  },
-                  "ADDR_WIDTH": {
-                    "value": "32"
-                  },
-                  "CHANNEL": {
-                    "value": "3"
-                  },
-                  "FIFO_SIZE": {
-                    "value": "0"
-                  },
-                  "FIFO_TYPE": {
-                    "value": "0"
-                  },
-                  "ID_WIDTH": {
-                    "value": "1"
-                  },
-                  "M00_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M01_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M02_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M03_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M04_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M05_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M06_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M07_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M08_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M09_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M10_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M11_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M12_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M13_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M14_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M15_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "MAX_PAYLD_BYTES": {
-                    "value": "4"
-                  },
-                  "M_SEND_PIPELINE": {
-                    "value": "0"
-                  },
-                  "NUM_MI": {
-                    "value": "2"
-                  },
-                  "NUM_OUTSTANDING": {
-                    "value": "8"
-                  },
-                  "NUM_SI": {
-                    "value": "1"
-                  },
-                  "PAYLD_WIDTH": {
-                    "value": "145"
-                  },
-                  "S00_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S01_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S02_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S03_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S04_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S05_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S06_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S07_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S08_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S09_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S10_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S11_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S12_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S13_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S14_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S15_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "SC_ROUTE_WIDTH": {
-                    "value": "4"
-                  },
-                  "USER_WIDTH": {
-                    "value": "0"
-                  }
-                },
-                "interface_ports": {
-                  "S_SC": {
-                    "bd_attributes": {
-                      "BRIDGES": {
-                        "value": "M_SC",
-                        "value_src": "auto"
-                      },
-                      "TYPE": {
-                        "value": "interior",
-                        "value_src": "default"
-                      }
-                    },
-                    "vlnv": "xilinx.com:interface:sc_rtl:1.0",
-                    "mode": "Slave",
-                    "bridges": [
-                      "M_SC"
-                    ]
-                  },
-                  "M_SC": {
-                    "bd_attributes": {
-                      "TYPE": {
-                        "value": "interior",
-                        "value_src": "default"
-                      }
-                    }
-                  }
-                }
-              },
-              "i_w_node": {
-                "vlnv": "xilinx.com:ip:sc_node:1.0",
-                "ip_revision": "19",
-                "xci_name": "bd_afc3_wni_0",
-                "xci_path": "ip/ip_15/bd_afc3_wni_0.xci",
-                "inst_hier_path": "switchboards/i_nodes/i_w_node",
-                "has_run_ip_tcl": "true",
-                "parameters": {
-                  "ACLKEN_CONVERSION": {
-                    "value": "0"
-                  },
-                  "ACLK_RELATIONSHIP": {
-                    "value": "1"
-                  },
-                  "ADDR_WIDTH": {
-                    "value": "32"
-                  },
-                  "CHANNEL": {
-                    "value": "1"
-                  },
-                  "FIFO_SIZE": {
-                    "value": "0"
-                  },
-                  "FIFO_TYPE": {
-                    "value": "0"
-                  },
-                  "ID_WIDTH": {
-                    "value": "1"
-                  },
-                  "M00_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M01_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M02_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M03_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M04_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M05_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M06_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M07_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M08_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M09_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M10_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M11_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M12_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M13_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M14_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M15_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "MAX_PAYLD_BYTES": {
-                    "value": "4"
-                  },
-                  "M_SEND_PIPELINE": {
-                    "value": "0"
-                  },
-                  "NUM_MI": {
-                    "value": "2"
-                  },
-                  "NUM_OUTSTANDING": {
-                    "value": "8"
-                  },
-                  "NUM_SI": {
-                    "value": "1"
-                  },
-                  "PAYLD_WIDTH": {
-                    "value": "55"
-                  },
-                  "S00_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S01_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S02_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S03_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S04_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S05_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S06_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S07_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S08_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S09_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S10_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S11_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S12_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S13_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S14_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S15_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "SC_ROUTE_WIDTH": {
-                    "value": "4"
-                  },
-                  "USER_BITS_PER_BYTE": {
-                    "value": "0"
-                  }
-                },
-                "interface_ports": {
-                  "S_SC": {
-                    "bd_attributes": {
-                      "BRIDGES": {
-                        "value": "M_SC",
-                        "value_src": "auto"
-                      },
-                      "TYPE": {
-                        "value": "interior",
-                        "value_src": "default"
-                      }
-                    },
-                    "vlnv": "xilinx.com:interface:sc_rtl:1.0",
-                    "mode": "Slave",
-                    "bridges": [
-                      "M_SC"
-                    ]
-                  },
-                  "M_SC": {
-                    "bd_attributes": {
-                      "TYPE": {
-                        "value": "interior",
-                        "value_src": "default"
-                      }
-                    }
-                  }
-                }
-              },
-              "i_b_node": {
-                "vlnv": "xilinx.com:ip:sc_node:1.0",
-                "ip_revision": "19",
-                "xci_name": "bd_afc3_bni_0",
-                "xci_path": "ip/ip_16/bd_afc3_bni_0.xci",
-                "inst_hier_path": "switchboards/i_nodes/i_b_node",
-                "has_run_ip_tcl": "true",
-                "parameters": {
-                  "ACLKEN_CONVERSION": {
-                    "value": "0"
-                  },
-                  "ACLK_RELATIONSHIP": {
-                    "value": "1"
-                  },
-                  "ADDR_WIDTH": {
-                    "value": "32"
-                  },
-                  "CHANNEL": {
-                    "value": "4"
-                  },
-                  "FIFO_SIZE": {
-                    "value": "0"
-                  },
-                  "FIFO_TYPE": {
-                    "value": "0"
-                  },
-                  "ID_WIDTH": {
-                    "value": "1"
-                  },
-                  "M00_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M01_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M02_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M03_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M04_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M05_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M06_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M07_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M08_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M09_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M10_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M11_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M12_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M13_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M14_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "M15_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "MAX_PAYLD_BYTES": {
-                    "value": "4"
-                  },
-                  "M_SEND_PIPELINE": {
-                    "value": "0"
-                  },
-                  "NUM_MI": {
-                    "value": "1"
-                  },
-                  "NUM_OUTSTANDING": {
-                    "value": "8"
-                  },
-                  "NUM_SI": {
-                    "value": "2"
-                  },
-                  "PAYLD_WIDTH": {
-                    "value": "9"
-                  },
-                  "S00_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S01_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S02_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S03_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S04_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S05_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S06_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S07_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S08_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S09_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S10_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S11_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S12_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S13_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S14_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "S15_NUM_BYTES": {
-                    "value": "4"
-                  },
-                  "SC_ROUTE_WIDTH": {
-                    "value": "3"
-                  },
-                  "USER_WIDTH": {
-                    "value": "0"
-                  }
-                },
-                "interface_ports": {
-                  "S_SC": {
-                    "bd_attributes": {
-                      "BRIDGES": {
-                        "value": "M_SC",
-                        "value_src": "auto"
-                      },
-                      "TYPE": {
-                        "value": "interior",
-                        "value_src": "default"
-                      }
-                    },
-                    "vlnv": "xilinx.com:interface:sc_rtl:1.0",
-                    "mode": "Slave",
-                    "bridges": [
-                      "M_SC"
-                    ]
-                  },
-                  "M_SC": {
-                    "bd_attributes": {
-                      "TYPE": {
-                        "value": "interior",
-                        "value_src": "default"
-                      }
-                    }
-                  }
-                }
-              }
-            },
-            "interface_nets": {
-              "S_SC_AR_1": {
-                "interface_ports": [
-                  "S_SC_AR",
-                  "i_ar_node/S_SC"
-                ]
-              },
-              "S_SC_AW_1": {
-                "interface_ports": [
-                  "S_SC_AW",
-                  "i_aw_node/S_SC"
-                ]
-              },
-              "S_SC_B_1": {
-                "interface_ports": [
-                  "S_SC_B",
-                  "i_b_node/S_SC"
-                ]
-              },
-              "S_SC_R_1": {
-                "interface_ports": [
-                  "S_SC_R",
-                  "i_r_node/S_SC"
-                ]
-              },
-              "S_SC_W_1": {
-                "interface_ports": [
-                  "S_SC_W",
-                  "i_w_node/S_SC"
-                ]
-              },
-              "i_ar_node_M_SC": {
-                "interface_ports": [
-                  "M_SC_AR",
-                  "i_ar_node/M_SC"
-                ]
-              },
-              "i_aw_node_M_SC": {
-                "interface_ports": [
-                  "M_SC_AW",
-                  "i_aw_node/M_SC"
-                ]
-              },
-              "i_b_node_M_SC": {
-                "interface_ports": [
-                  "M_SC_B",
-                  "i_b_node/M_SC"
-                ]
-              },
-              "i_r_node_M_SC": {
-                "interface_ports": [
-                  "M_SC_R",
-                  "i_r_node/M_SC"
-                ]
-              },
-              "i_w_node_M_SC": {
-                "interface_ports": [
-                  "M_SC_W",
-                  "i_w_node/M_SC"
-                ]
-              }
-            },
-            "nets": {
-              "m_sc_aclk_1": {
-                "ports": [
-                  "m_sc_aclk",
-                  "i_aw_node/m_sc_aclk",
-                  "i_ar_node/m_sc_aclk",
-                  "i_w_node/m_sc_aclk",
-                  "i_r_node/s_sc_aclk",
-                  "i_b_node/s_sc_aclk"
-                ]
-              },
-              "m_sc_aresetn_1": {
-                "ports": [
-                  "m_sc_aresetn",
-                  "i_aw_node/m_sc_aresetn",
-                  "i_ar_node/m_sc_aresetn",
-                  "i_w_node/m_sc_aresetn",
-                  "i_r_node/s_sc_aresetn",
-                  "i_b_node/s_sc_aresetn"
-                ]
-              },
-              "s_sc_aclk_1": {
-                "ports": [
-                  "s_sc_aclk",
-                  "i_aw_node/s_sc_aclk",
-                  "i_w_node/s_sc_aclk",
-                  "i_ar_node/s_sc_aclk",
-                  "i_r_node/m_sc_aclk",
-                  "i_b_node/m_sc_aclk"
-                ]
-              },
-              "s_sc_aresetn_1": {
-                "ports": [
-                  "s_sc_aresetn",
-                  "i_aw_node/s_sc_aresetn",
-                  "i_w_node/s_sc_aresetn",
-                  "i_ar_node/s_sc_aresetn",
-                  "i_r_node/m_sc_aresetn",
-                  "i_b_node/m_sc_aresetn"
                 ]
               }
             }
@@ -2480,187 +1177,103 @@
           "S00_SC_AR_1": {
             "interface_ports": [
               "S00_SC_AR",
-              "ar_la_in_swbd/S00_SC"
+              "ar_switchboard/S00_SC"
             ]
           },
           "S00_SC_AW_1": {
             "interface_ports": [
               "S00_SC_AW",
-              "aw_la_in_swbd/S00_SC"
+              "aw_switchboard/S00_SC"
             ]
           },
           "S00_SC_B_1": {
             "interface_ports": [
               "S00_SC_B",
-              "b_la_out_swbd/S00_SC"
+              "b_switchboard/S00_SC"
             ]
           },
           "S00_SC_R_1": {
             "interface_ports": [
               "S00_SC_R",
-              "r_la_out_swbd/S00_SC"
+              "r_switchboard/S00_SC"
             ]
           },
           "S00_SC_W_1": {
             "interface_ports": [
               "S00_SC_W",
-              "w_la_in_swbd/S00_SC"
+              "w_switchboard/S00_SC"
             ]
           },
           "S01_SC_B_1": {
             "interface_ports": [
               "S01_SC_B",
-              "b_la_out_swbd/S01_SC"
+              "b_switchboard/S01_SC"
             ]
           },
           "S01_SC_R_1": {
             "interface_ports": [
               "S01_SC_R",
-              "r_la_out_swbd/S01_SC"
+              "r_switchboard/S01_SC"
             ]
           },
-          "ar_la_in_swbd_M00_SC": {
-            "interface_ports": [
-              "ar_la_in_swbd/M00_SC",
-              "i_nodes/S_SC_AR"
-            ]
-          },
-          "ar_la_out_swbd_M00_SC": {
+          "ar_switchboard_M00_SC": {
             "interface_ports": [
               "M00_SC_AR",
-              "ar_la_out_swbd/M00_SC"
+              "ar_switchboard/M00_SC"
             ]
           },
-          "ar_la_out_swbd_M01_SC": {
+          "ar_switchboard_M01_SC": {
             "interface_ports": [
               "M01_SC_AR",
-              "ar_la_out_swbd/M01_SC"
+              "ar_switchboard/M01_SC"
             ]
           },
-          "aw_la_in_swbd_M00_SC": {
-            "interface_ports": [
-              "aw_la_in_swbd/M00_SC",
-              "i_nodes/S_SC_AW"
-            ]
-          },
-          "aw_la_out_swbd_M00_SC": {
+          "aw_switchboard_M00_SC": {
             "interface_ports": [
               "M00_SC_AW",
-              "aw_la_out_swbd/M00_SC"
+              "aw_switchboard/M00_SC"
             ]
           },
-          "aw_la_out_swbd_M01_SC": {
+          "aw_switchboard_M01_SC": {
             "interface_ports": [
               "M01_SC_AW",
-              "aw_la_out_swbd/M01_SC"
+              "aw_switchboard/M01_SC"
             ]
           },
-          "b_la_in_swbd_M00_SC": {
+          "b_switchboard_M00_SC": {
             "interface_ports": [
               "M00_SC_B",
-              "b_la_in_swbd/M00_SC"
+              "b_switchboard/M00_SC"
             ]
           },
-          "b_la_out_swbd_M00_SC": {
-            "interface_ports": [
-              "b_la_out_swbd/M00_SC",
-              "i_nodes/S_SC_B"
-            ]
-          },
-          "i_nodes_M_SC_AR": {
-            "interface_ports": [
-              "ar_la_out_swbd/S00_SC",
-              "i_nodes/M_SC_AR"
-            ]
-          },
-          "i_nodes_M_SC_AW": {
-            "interface_ports": [
-              "aw_la_out_swbd/S00_SC",
-              "i_nodes/M_SC_AW"
-            ]
-          },
-          "i_nodes_M_SC_B": {
-            "interface_ports": [
-              "b_la_in_swbd/S00_SC",
-              "i_nodes/M_SC_B"
-            ]
-          },
-          "i_nodes_M_SC_R": {
-            "interface_ports": [
-              "r_la_in_swbd/S00_SC",
-              "i_nodes/M_SC_R"
-            ]
-          },
-          "i_nodes_M_SC_W": {
-            "interface_ports": [
-              "w_la_out_swbd/S00_SC",
-              "i_nodes/M_SC_W"
-            ]
-          },
-          "r_la_in_swbd_M00_SC": {
+          "r_switchboard_M00_SC": {
             "interface_ports": [
               "M00_SC_R",
-              "r_la_in_swbd/M00_SC"
+              "r_switchboard/M00_SC"
             ]
           },
-          "r_la_out_swbd_M00_SC": {
-            "interface_ports": [
-              "r_la_out_swbd/M00_SC",
-              "i_nodes/S_SC_R"
-            ]
-          },
-          "w_la_in_swbd_M00_SC": {
-            "interface_ports": [
-              "w_la_in_swbd/M00_SC",
-              "i_nodes/S_SC_W"
-            ]
-          },
-          "w_la_out_swbd_M00_SC": {
+          "w_switchboard_M00_SC": {
             "interface_ports": [
               "M00_SC_W",
-              "w_la_out_swbd/M00_SC"
+              "w_switchboard/M00_SC"
             ]
           },
-          "w_la_out_swbd_M01_SC": {
+          "w_switchboard_M01_SC": {
             "interface_ports": [
               "M01_SC_W",
-              "w_la_out_swbd/M01_SC"
+              "w_switchboard/M01_SC"
             ]
           }
         },
         "nets": {
-          "m_sc_aclk_1": {
+          "aclk_1": {
             "ports": [
-              "m_sc_aclk",
-              "i_nodes/m_sc_aclk",
-              "ar_la_out_swbd/aclk",
-              "aw_la_out_swbd/aclk",
-              "b_la_out_swbd/aclk",
-              "r_la_out_swbd/aclk",
-              "w_la_out_swbd/aclk"
-            ]
-          },
-          "m_sc_aresetn_1": {
-            "ports": [
-              "m_sc_aresetn",
-              "i_nodes/m_sc_aresetn"
-            ]
-          },
-          "s_sc_aclk_1": {
-            "ports": [
-              "s_sc_aclk",
-              "i_nodes/s_sc_aclk",
-              "ar_la_in_swbd/aclk",
-              "aw_la_in_swbd/aclk",
-              "b_la_in_swbd/aclk",
-              "r_la_in_swbd/aclk",
-              "w_la_in_swbd/aclk"
-            ]
-          },
-          "s_sc_aresetn_1": {
-            "ports": [
-              "s_sc_aresetn",
-              "i_nodes/s_sc_aresetn"
+              "aclk",
+              "ar_switchboard/aclk",
+              "aw_switchboard/aclk",
+              "b_switchboard/aclk",
+              "r_switchboard/aclk",
+              "w_switchboard/aclk"
             ]
           }
         }
@@ -2705,15 +1318,12 @@
             "vlnv": "xilinx.com:ip:sc_mmu:1.0",
             "ip_revision": "16",
             "xci_name": "bd_afc3_s00mmu_0",
-            "xci_path": "ip/ip_17/bd_afc3_s00mmu_0.xci",
+            "xci_path": "ip/ip_7/bd_afc3_s00mmu_0.xci",
             "inst_hier_path": "s00_entry_pipeline/s00_mmu",
             "has_run_ip_tcl": "true",
             "parameters": {
               "ADDR_WIDTH": {
                 "value": "32"
-              },
-              "ENABLE_PIPELINING": {
-                "value": "0"
               },
               "ID_WIDTH": {
                 "value": "12"
@@ -2722,13 +1332,13 @@
                 "value": "0"
               },
               "MSC000_ROUTE": {
-                "value": "0b1011"
+                "value": "0b01"
               },
               "MSC001_ROUTE": {
-                "value": "0b1101"
+                "value": "0b10"
               },
               "MSC_ROUTE_WIDTH": {
-                "value": "4"
+                "value": "2"
               },
               "NUM_MSC": {
                 "value": "2"
@@ -2790,9 +1400,6 @@
               "SEG001_SUPPORTS_WRITE": {
                 "value": "1"
               },
-              "SINGLE_ISSUING": {
-                "value": "1"
-              },
               "SUPPORTS_NARROW": {
                 "value": "0"
               },
@@ -2850,7 +1457,7 @@
             "vlnv": "xilinx.com:ip:sc_transaction_regulator:1.0",
             "ip_revision": "12",
             "xci_name": "bd_afc3_s00tr_0",
-            "xci_path": "ip/ip_18/bd_afc3_s00tr_0.xci",
+            "xci_path": "ip/ip_8/bd_afc3_s00tr_0.xci",
             "inst_hier_path": "s00_entry_pipeline/s00_transaction_regulator",
             "has_run_ip_tcl": "true",
             "parameters": {
@@ -2870,13 +1477,13 @@
                 "value": "8"
               },
               "NUM_READ_THREADS": {
-                "value": "1"
+                "value": "4"
               },
               "NUM_WRITE_OUTSTANDING": {
                 "value": "8"
               },
               "NUM_WRITE_THREADS": {
-                "value": "1"
+                "value": "4"
               },
               "RDATA_WIDTH": {
                 "value": "32"
@@ -2887,14 +1494,11 @@
               "SEP_ROUTE_WIDTH": {
                 "value": "1"
               },
-              "SINGLE_ISSUING": {
+              "SUPPORTS_READ_DEADLOCK": {
                 "value": "1"
               },
-              "SUPPORTS_READ_DEADLOCK": {
-                "value": "0"
-              },
               "SUPPORTS_WRITE_DEADLOCK": {
-                "value": "0"
+                "value": "1"
               },
               "S_ID_WIDTH": {
                 "value": "12"
@@ -2935,21 +1539,18 @@
             "vlnv": "xilinx.com:ip:sc_si_converter:1.0",
             "ip_revision": "16",
             "xci_name": "bd_afc3_s00sic_0",
-            "xci_path": "ip/ip_19/bd_afc3_s00sic_0.xci",
+            "xci_path": "ip/ip_9/bd_afc3_s00sic_0.xci",
             "inst_hier_path": "s00_entry_pipeline/s00_si_converter",
             "has_run_ip_tcl": "true",
             "parameters": {
               "ADDR_WIDTH": {
                 "value": "32"
               },
-              "AXILITE_CONV": {
-                "value": "1"
-              },
               "HAS_BURST": {
                 "value": "1"
               },
               "ID_WIDTH": {
-                "value": "1"
+                "value": "3"
               },
               "IS_CASCADED": {
                 "value": "0"
@@ -2988,7 +1589,7 @@
                 "value": "8"
               },
               "NUM_READ_THREADS": {
-                "value": "1"
+                "value": "4"
               },
               "NUM_SEG": {
                 "value": "2"
@@ -2997,19 +1598,16 @@
                 "value": "8"
               },
               "NUM_WRITE_THREADS": {
-                "value": "1"
+                "value": "4"
               },
               "RDATA_WIDTH": {
                 "value": "32"
-              },
-              "READ_WATERMARK": {
-                "value": "0"
               },
               "READ_WRITE_MODE": {
                 "value": "READ_WRITE"
               },
               "SEP000_PROTOCOL": {
-                "value": "AXI4LITE"
+                "value": "AXI4"
               },
               "SEP000_RDATA_WIDTH": {
                 "value": "32"
@@ -3018,7 +1616,7 @@
                 "value": "32"
               },
               "SEP001_PROTOCOL": {
-                "value": "AXI4LITE"
+                "value": "AXI4"
               },
               "SEP001_RDATA_WIDTH": {
                 "value": "32"
@@ -3026,7 +1624,7 @@
               "SEP001_WDATA_WIDTH": {
                 "value": "32"
               },
-              "SINGLE_ISSUING": {
+              "SPLIT_WRAP_NARROW": {
                 "value": "1"
               },
               "SUPPORTS_NARROW": {
@@ -3040,9 +1638,6 @@
               },
               "WDATA_WIDTH": {
                 "value": "32"
-              },
-              "WRITE_WATERMARK": {
-                "value": "0"
               }
             },
             "interface_ports": {
@@ -3123,7 +1718,7 @@
         "vlnv": "xilinx.com:ip:sc_axi2sc:1.0",
         "ip_revision": "11",
         "xci_name": "bd_afc3_s00a2s_0",
-        "xci_path": "ip/ip_20/bd_afc3_s00a2s_0.xci",
+        "xci_path": "ip/ip_10/bd_afc3_s00a2s_0.xci",
         "inst_hier_path": "s00_axi2sc",
         "has_run_ip_tcl": "true",
         "parameters": {
@@ -3131,7 +1726,7 @@
             "value": "32"
           },
           "AXI_ID_WIDTH": {
-            "value": "1"
+            "value": "3"
           },
           "AXI_RDATA_WIDTH": {
             "value": "32"
@@ -3140,7 +1735,7 @@
             "value": "32"
           },
           "MSC_ROUTE_WIDTH": {
-            "value": "4"
+            "value": "2"
           },
           "READ_WRITE_MODE": {
             "value": "READ_WRITE"
@@ -3158,7 +1753,7 @@
             "value": "0"
           },
           "SC_ID_WIDTH": {
-            "value": "1"
+            "value": "3"
           },
           "SC_RDATA_WIDTH": {
             "value": "32"
@@ -3173,7 +1768,7 @@
             "value": "0"
           },
           "SSC_ROUTE_WIDTH": {
-            "value": "3"
+            "value": "1"
           }
         },
         "interface_ports": {
@@ -3373,7 +1968,7 @@
             "vlnv": "xilinx.com:ip:sc_node:1.0",
             "ip_revision": "19",
             "xci_name": "bd_afc3_sarn_0",
-            "xci_path": "ip/ip_21/bd_afc3_sarn_0.xci",
+            "xci_path": "ip/ip_11/bd_afc3_sarn_0.xci",
             "inst_hier_path": "s00_nodes/s00_ar_node",
             "has_run_ip_tcl": "true",
             "parameters": {
@@ -3389,11 +1984,8 @@
               "CHANNEL": {
                 "value": "2"
               },
-              "FIFO_TYPE": {
-                "value": "2"
-              },
               "ID_WIDTH": {
-                "value": "1"
+                "value": "3"
               },
               "M00_NUM_BYTES": {
                 "value": "4"
@@ -3446,8 +2038,11 @@
               "MAX_PAYLD_BYTES": {
                 "value": "4"
               },
+              "M_PIPELINE": {
+                "value": "0"
+              },
               "NUM_MI": {
-                "value": "1"
+                "value": "2"
               },
               "NUM_OUTSTANDING": {
                 "value": "8"
@@ -3456,7 +2051,7 @@
                 "value": "1"
               },
               "PAYLD_WIDTH": {
-                "value": "145"
+                "value": "143"
               },
               "S00_NUM_BYTES": {
                 "value": "4"
@@ -3507,7 +2102,7 @@
                 "value": "4"
               },
               "SC_ROUTE_WIDTH": {
-                "value": "4"
+                "value": "2"
               },
               "USER_WIDTH": {
                 "value": "0"
@@ -3545,7 +2140,7 @@
             "vlnv": "xilinx.com:ip:sc_node:1.0",
             "ip_revision": "19",
             "xci_name": "bd_afc3_srn_0",
-            "xci_path": "ip/ip_22/bd_afc3_srn_0.xci",
+            "xci_path": "ip/ip_12/bd_afc3_srn_0.xci",
             "inst_hier_path": "s00_nodes/s00_r_node",
             "has_run_ip_tcl": "true",
             "parameters": {
@@ -3561,11 +2156,8 @@
               "CHANNEL": {
                 "value": "0"
               },
-              "FIFO_TYPE": {
-                "value": "2"
-              },
               "ID_WIDTH": {
-                "value": "1"
+                "value": "3"
               },
               "M00_NUM_BYTES": {
                 "value": "4"
@@ -3628,10 +2220,10 @@
                 "value": "8"
               },
               "NUM_SI": {
-                "value": "1"
+                "value": "2"
               },
               "PAYLD_WIDTH": {
-                "value": "55"
+                "value": "53"
               },
               "S00_NUM_BYTES": {
                 "value": "4"
@@ -3682,7 +2274,10 @@
                 "value": "4"
               },
               "SC_ROUTE_WIDTH": {
-                "value": "3"
+                "value": "1"
+              },
+              "S_LATENCY": {
+                "value": "1"
               },
               "USER_BITS_PER_BYTE": {
                 "value": "0"
@@ -3720,7 +2315,7 @@
             "vlnv": "xilinx.com:ip:sc_node:1.0",
             "ip_revision": "19",
             "xci_name": "bd_afc3_sawn_0",
-            "xci_path": "ip/ip_23/bd_afc3_sawn_0.xci",
+            "xci_path": "ip/ip_13/bd_afc3_sawn_0.xci",
             "inst_hier_path": "s00_nodes/s00_aw_node",
             "has_run_ip_tcl": "true",
             "parameters": {
@@ -3736,11 +2331,8 @@
               "CHANNEL": {
                 "value": "3"
               },
-              "FIFO_TYPE": {
-                "value": "2"
-              },
               "ID_WIDTH": {
-                "value": "1"
+                "value": "3"
               },
               "M00_NUM_BYTES": {
                 "value": "4"
@@ -3793,8 +2385,11 @@
               "MAX_PAYLD_BYTES": {
                 "value": "4"
               },
+              "M_PIPELINE": {
+                "value": "0"
+              },
               "NUM_MI": {
-                "value": "1"
+                "value": "2"
               },
               "NUM_OUTSTANDING": {
                 "value": "8"
@@ -3803,7 +2398,7 @@
                 "value": "1"
               },
               "PAYLD_WIDTH": {
-                "value": "145"
+                "value": "143"
               },
               "S00_NUM_BYTES": {
                 "value": "4"
@@ -3854,7 +2449,7 @@
                 "value": "4"
               },
               "SC_ROUTE_WIDTH": {
-                "value": "4"
+                "value": "2"
               },
               "USER_WIDTH": {
                 "value": "0"
@@ -3892,7 +2487,7 @@
             "vlnv": "xilinx.com:ip:sc_node:1.0",
             "ip_revision": "19",
             "xci_name": "bd_afc3_swn_0",
-            "xci_path": "ip/ip_24/bd_afc3_swn_0.xci",
+            "xci_path": "ip/ip_14/bd_afc3_swn_0.xci",
             "inst_hier_path": "s00_nodes/s00_w_node",
             "has_run_ip_tcl": "true",
             "parameters": {
@@ -3908,11 +2503,8 @@
               "CHANNEL": {
                 "value": "1"
               },
-              "FIFO_TYPE": {
-                "value": "2"
-              },
               "ID_WIDTH": {
-                "value": "1"
+                "value": "3"
               },
               "M00_NUM_BYTES": {
                 "value": "4"
@@ -3965,8 +2557,11 @@
               "MAX_PAYLD_BYTES": {
                 "value": "4"
               },
+              "M_PIPELINE": {
+                "value": "0"
+              },
               "NUM_MI": {
-                "value": "1"
+                "value": "2"
               },
               "NUM_OUTSTANDING": {
                 "value": "8"
@@ -3975,7 +2570,7 @@
                 "value": "1"
               },
               "PAYLD_WIDTH": {
-                "value": "55"
+                "value": "53"
               },
               "S00_NUM_BYTES": {
                 "value": "4"
@@ -4026,7 +2621,7 @@
                 "value": "4"
               },
               "SC_ROUTE_WIDTH": {
-                "value": "4"
+                "value": "2"
               },
               "USER_BITS_PER_BYTE": {
                 "value": "0"
@@ -4064,7 +2659,7 @@
             "vlnv": "xilinx.com:ip:sc_node:1.0",
             "ip_revision": "19",
             "xci_name": "bd_afc3_sbn_0",
-            "xci_path": "ip/ip_25/bd_afc3_sbn_0.xci",
+            "xci_path": "ip/ip_15/bd_afc3_sbn_0.xci",
             "inst_hier_path": "s00_nodes/s00_b_node",
             "has_run_ip_tcl": "true",
             "parameters": {
@@ -4080,11 +2675,8 @@
               "CHANNEL": {
                 "value": "4"
               },
-              "FIFO_TYPE": {
-                "value": "2"
-              },
               "ID_WIDTH": {
-                "value": "1"
+                "value": "3"
               },
               "M00_NUM_BYTES": {
                 "value": "4"
@@ -4147,10 +2739,10 @@
                 "value": "8"
               },
               "NUM_SI": {
-                "value": "1"
+                "value": "2"
               },
               "PAYLD_WIDTH": {
-                "value": "9"
+                "value": "7"
               },
               "S00_NUM_BYTES": {
                 "value": "4"
@@ -4201,7 +2793,10 @@
                 "value": "4"
               },
               "SC_ROUTE_WIDTH": {
-                "value": "3"
+                "value": "1"
+              },
+              "S_LATENCY": {
+                "value": "1"
               },
               "USER_WIDTH": {
                 "value": "0"
@@ -4345,7 +2940,7 @@
         "vlnv": "xilinx.com:ip:sc_sc2axi:1.0",
         "ip_revision": "11",
         "xci_name": "bd_afc3_m00s2a_0",
-        "xci_path": "ip/ip_26/bd_afc3_m00s2a_0.xci",
+        "xci_path": "ip/ip_16/bd_afc3_m00s2a_0.xci",
         "inst_hier_path": "m00_sc2axi",
         "has_run_ip_tcl": "true",
         "parameters": {
@@ -4353,7 +2948,7 @@
             "value": "15"
           },
           "AXI_ID_WIDTH": {
-            "value": "1"
+            "value": "3"
           },
           "AXI_RDATA_WIDTH": {
             "value": "32"
@@ -4362,7 +2957,7 @@
             "value": "32"
           },
           "MSC_ROUTE_WIDTH": {
-            "value": "4"
+            "value": "2"
           },
           "READ_WRITE_MODE": {
             "value": "READ_WRITE"
@@ -4380,7 +2975,7 @@
             "value": "0"
           },
           "SC_ID_WIDTH": {
-            "value": "1"
+            "value": "3"
           },
           "SC_RDATA_WIDTH": {
             "value": "32"
@@ -4395,7 +2990,7 @@
             "value": "0"
           },
           "SSC_ROUTE_WIDTH": {
-            "value": "3"
+            "value": "1"
           }
         },
         "interface_ports": {
@@ -4594,7 +3189,7 @@
             "vlnv": "xilinx.com:ip:sc_node:1.0",
             "ip_revision": "19",
             "xci_name": "bd_afc3_m00arn_0",
-            "xci_path": "ip/ip_27/bd_afc3_m00arn_0.xci",
+            "xci_path": "ip/ip_17/bd_afc3_m00arn_0.xci",
             "inst_hier_path": "m00_nodes/m00_ar_node",
             "has_run_ip_tcl": "true",
             "parameters": {
@@ -4607,11 +3202,8 @@
               "CHANNEL": {
                 "value": "2"
               },
-              "FIFO_TYPE": {
-                "value": "2"
-              },
               "ID_WIDTH": {
-                "value": "1"
+                "value": "3"
               },
               "M00_NUM_BYTES": {
                 "value": "4"
@@ -4677,7 +3269,7 @@
                 "value": "1"
               },
               "PAYLD_WIDTH": {
-                "value": "145"
+                "value": "143"
               },
               "S00_NUM_BYTES": {
                 "value": "4"
@@ -4728,7 +3320,10 @@
                 "value": "4"
               },
               "SC_ROUTE_WIDTH": {
-                "value": "4"
+                "value": "2"
+              },
+              "S_LATENCY": {
+                "value": "1"
               },
               "USER_WIDTH": {
                 "value": "0"
@@ -4766,7 +3361,7 @@
             "vlnv": "xilinx.com:ip:sc_node:1.0",
             "ip_revision": "19",
             "xci_name": "bd_afc3_m00rn_0",
-            "xci_path": "ip/ip_28/bd_afc3_m00rn_0.xci",
+            "xci_path": "ip/ip_18/bd_afc3_m00rn_0.xci",
             "inst_hier_path": "m00_nodes/m00_r_node",
             "has_run_ip_tcl": "true",
             "parameters": {
@@ -4779,11 +3374,8 @@
               "CHANNEL": {
                 "value": "0"
               },
-              "FIFO_TYPE": {
-                "value": "2"
-              },
               "ID_WIDTH": {
-                "value": "1"
+                "value": "3"
               },
               "M00_NUM_BYTES": {
                 "value": "4"
@@ -4836,6 +3428,9 @@
               "MAX_PAYLD_BYTES": {
                 "value": "4"
               },
+              "M_PIPELINE": {
+                "value": "0"
+              },
               "NUM_MI": {
                 "value": "1"
               },
@@ -4846,7 +3441,7 @@
                 "value": "1"
               },
               "PAYLD_WIDTH": {
-                "value": "55"
+                "value": "53"
               },
               "S00_NUM_BYTES": {
                 "value": "4"
@@ -4897,7 +3492,7 @@
                 "value": "4"
               },
               "SC_ROUTE_WIDTH": {
-                "value": "3"
+                "value": "1"
               },
               "USER_BITS_PER_BYTE": {
                 "value": "0"
@@ -4938,7 +3533,7 @@
             "vlnv": "xilinx.com:ip:sc_node:1.0",
             "ip_revision": "19",
             "xci_name": "bd_afc3_m00awn_0",
-            "xci_path": "ip/ip_29/bd_afc3_m00awn_0.xci",
+            "xci_path": "ip/ip_19/bd_afc3_m00awn_0.xci",
             "inst_hier_path": "m00_nodes/m00_aw_node",
             "has_run_ip_tcl": "true",
             "parameters": {
@@ -4951,11 +3546,8 @@
               "CHANNEL": {
                 "value": "3"
               },
-              "FIFO_TYPE": {
-                "value": "2"
-              },
               "ID_WIDTH": {
-                "value": "1"
+                "value": "3"
               },
               "M00_NUM_BYTES": {
                 "value": "4"
@@ -5021,7 +3613,7 @@
                 "value": "1"
               },
               "PAYLD_WIDTH": {
-                "value": "145"
+                "value": "143"
               },
               "S00_NUM_BYTES": {
                 "value": "4"
@@ -5072,7 +3664,10 @@
                 "value": "4"
               },
               "SC_ROUTE_WIDTH": {
-                "value": "4"
+                "value": "2"
+              },
+              "S_LATENCY": {
+                "value": "1"
               },
               "USER_WIDTH": {
                 "value": "0"
@@ -5110,7 +3705,7 @@
             "vlnv": "xilinx.com:ip:sc_node:1.0",
             "ip_revision": "19",
             "xci_name": "bd_afc3_m00wn_0",
-            "xci_path": "ip/ip_30/bd_afc3_m00wn_0.xci",
+            "xci_path": "ip/ip_20/bd_afc3_m00wn_0.xci",
             "inst_hier_path": "m00_nodes/m00_w_node",
             "has_run_ip_tcl": "true",
             "parameters": {
@@ -5123,11 +3718,8 @@
               "CHANNEL": {
                 "value": "1"
               },
-              "FIFO_TYPE": {
-                "value": "2"
-              },
               "ID_WIDTH": {
-                "value": "1"
+                "value": "3"
               },
               "M00_NUM_BYTES": {
                 "value": "4"
@@ -5193,7 +3785,7 @@
                 "value": "1"
               },
               "PAYLD_WIDTH": {
-                "value": "55"
+                "value": "53"
               },
               "S00_NUM_BYTES": {
                 "value": "4"
@@ -5244,7 +3836,10 @@
                 "value": "4"
               },
               "SC_ROUTE_WIDTH": {
-                "value": "4"
+                "value": "2"
+              },
+              "S_LATENCY": {
+                "value": "1"
               },
               "USER_BITS_PER_BYTE": {
                 "value": "0"
@@ -5285,7 +3880,7 @@
             "vlnv": "xilinx.com:ip:sc_node:1.0",
             "ip_revision": "19",
             "xci_name": "bd_afc3_m00bn_0",
-            "xci_path": "ip/ip_31/bd_afc3_m00bn_0.xci",
+            "xci_path": "ip/ip_21/bd_afc3_m00bn_0.xci",
             "inst_hier_path": "m00_nodes/m00_b_node",
             "has_run_ip_tcl": "true",
             "parameters": {
@@ -5298,11 +3893,8 @@
               "CHANNEL": {
                 "value": "4"
               },
-              "FIFO_TYPE": {
-                "value": "2"
-              },
               "ID_WIDTH": {
-                "value": "1"
+                "value": "3"
               },
               "M00_NUM_BYTES": {
                 "value": "4"
@@ -5355,6 +3947,9 @@
               "MAX_PAYLD_BYTES": {
                 "value": "4"
               },
+              "M_PIPELINE": {
+                "value": "0"
+              },
               "NUM_MI": {
                 "value": "1"
               },
@@ -5365,7 +3960,7 @@
                 "value": "1"
               },
               "PAYLD_WIDTH": {
-                "value": "9"
+                "value": "7"
               },
               "S00_NUM_BYTES": {
                 "value": "4"
@@ -5416,7 +4011,7 @@
                 "value": "4"
               },
               "SC_ROUTE_WIDTH": {
-                "value": "3"
+                "value": "1"
               },
               "USER_WIDTH": {
                 "value": "0"
@@ -5596,30 +4191,60 @@
             "vlnv": "xilinx.com:ip:sc_exit:1.0",
             "ip_revision": "18",
             "xci_name": "bd_afc3_m00e_0",
-            "xci_path": "ip/ip_32/bd_afc3_m00e_0.xci",
+            "xci_path": "ip/ip_22/bd_afc3_m00e_0.xci",
             "inst_hier_path": "m00_exit_pipeline/m00_exit",
             "has_run_ip_tcl": "true",
             "parameters": {
               "ADDR_WIDTH": {
                 "value": "15"
               },
-              "ENABLE_PIPELINING": {
-                "value": "0"
-              },
               "HAS_BURST": {
+                "value": "1"
+              },
+              "HAS_LOCK": {
                 "value": "0"
               },
               "IS_CASCADED": {
                 "value": "0"
               },
+              "MAX_RUSER_BITS_PER_BYTE": {
+                "value": "0"
+              },
+              "MAX_WUSER_BITS_PER_BYTE": {
+                "value": "0"
+              },
               "MEP_IDENTIFIER_WIDTH": {
                 "value": "1"
               },
-              "M_MAX_BURST_LENGTH": {
+              "M_ARUSER_WIDTH": {
                 "value": "0"
               },
+              "M_AWUSER_WIDTH": {
+                "value": "0"
+              },
+              "M_BUSER_WIDTH": {
+                "value": "0"
+              },
+              "M_ID_WIDTH": {
+                "value": "0"
+              },
+              "M_MAX_BURST_LENGTH": {
+                "value": "16"
+              },
               "M_PROTOCOL": {
-                "value": "AXI4LITE"
+                "value": "AXI4"
+              },
+              "M_RUSER_BITS_PER_BYTE": {
+                "value": "0"
+              },
+              "M_RUSER_WIDTH": {
+                "value": "0"
+              },
+              "M_WUSER_BITS_PER_BYTE": {
+                "value": "0"
+              },
+              "M_WUSER_WIDTH": {
+                "value": "0"
               },
               "NUM_MSC": {
                 "value": "2"
@@ -5636,20 +4261,17 @@
               "READ_WRITE_MODE": {
                 "value": "READ_WRITE"
               },
-              "SINGLE_ISSUING": {
-                "value": "1"
-              },
               "SSC000_ROUTE": {
-                "value": "0b101"
+                "value": "0b0"
               },
               "SSC001_ROUTE": {
-                "value": "0b111"
+                "value": "0b1"
               },
               "SSC_ROUTE_WIDTH": {
-                "value": "3"
+                "value": "1"
               },
               "S_ID_WIDTH": {
-                "value": "1"
+                "value": "3"
               },
               "WDATA_WIDTH": {
                 "value": "32"
@@ -5717,7 +4339,7 @@
         "vlnv": "xilinx.com:ip:sc_sc2axi:1.0",
         "ip_revision": "11",
         "xci_name": "bd_afc3_m01s2a_0",
-        "xci_path": "ip/ip_33/bd_afc3_m01s2a_0.xci",
+        "xci_path": "ip/ip_23/bd_afc3_m01s2a_0.xci",
         "inst_hier_path": "m01_sc2axi",
         "has_run_ip_tcl": "true",
         "parameters": {
@@ -5725,7 +4347,7 @@
             "value": "15"
           },
           "AXI_ID_WIDTH": {
-            "value": "1"
+            "value": "3"
           },
           "AXI_RDATA_WIDTH": {
             "value": "32"
@@ -5734,7 +4356,7 @@
             "value": "32"
           },
           "MSC_ROUTE_WIDTH": {
-            "value": "4"
+            "value": "2"
           },
           "READ_WRITE_MODE": {
             "value": "READ_WRITE"
@@ -5752,7 +4374,7 @@
             "value": "0"
           },
           "SC_ID_WIDTH": {
-            "value": "1"
+            "value": "3"
           },
           "SC_RDATA_WIDTH": {
             "value": "32"
@@ -5767,7 +4389,7 @@
             "value": "0"
           },
           "SSC_ROUTE_WIDTH": {
-            "value": "3"
+            "value": "1"
           }
         },
         "interface_ports": {
@@ -5966,7 +4588,7 @@
             "vlnv": "xilinx.com:ip:sc_node:1.0",
             "ip_revision": "19",
             "xci_name": "bd_afc3_m01arn_0",
-            "xci_path": "ip/ip_34/bd_afc3_m01arn_0.xci",
+            "xci_path": "ip/ip_24/bd_afc3_m01arn_0.xci",
             "inst_hier_path": "m01_nodes/m01_ar_node",
             "has_run_ip_tcl": "true",
             "parameters": {
@@ -5979,11 +4601,8 @@
               "CHANNEL": {
                 "value": "2"
               },
-              "FIFO_TYPE": {
-                "value": "2"
-              },
               "ID_WIDTH": {
-                "value": "1"
+                "value": "3"
               },
               "M00_NUM_BYTES": {
                 "value": "4"
@@ -6049,7 +4668,7 @@
                 "value": "1"
               },
               "PAYLD_WIDTH": {
-                "value": "145"
+                "value": "143"
               },
               "S00_NUM_BYTES": {
                 "value": "4"
@@ -6100,7 +4719,10 @@
                 "value": "4"
               },
               "SC_ROUTE_WIDTH": {
-                "value": "4"
+                "value": "2"
+              },
+              "S_LATENCY": {
+                "value": "1"
               },
               "USER_WIDTH": {
                 "value": "0"
@@ -6138,7 +4760,7 @@
             "vlnv": "xilinx.com:ip:sc_node:1.0",
             "ip_revision": "19",
             "xci_name": "bd_afc3_m01rn_0",
-            "xci_path": "ip/ip_35/bd_afc3_m01rn_0.xci",
+            "xci_path": "ip/ip_25/bd_afc3_m01rn_0.xci",
             "inst_hier_path": "m01_nodes/m01_r_node",
             "has_run_ip_tcl": "true",
             "parameters": {
@@ -6151,11 +4773,8 @@
               "CHANNEL": {
                 "value": "0"
               },
-              "FIFO_TYPE": {
-                "value": "2"
-              },
               "ID_WIDTH": {
-                "value": "1"
+                "value": "3"
               },
               "M00_NUM_BYTES": {
                 "value": "4"
@@ -6208,6 +4827,9 @@
               "MAX_PAYLD_BYTES": {
                 "value": "4"
               },
+              "M_PIPELINE": {
+                "value": "0"
+              },
               "NUM_MI": {
                 "value": "1"
               },
@@ -6218,7 +4840,7 @@
                 "value": "1"
               },
               "PAYLD_WIDTH": {
-                "value": "55"
+                "value": "53"
               },
               "S00_NUM_BYTES": {
                 "value": "4"
@@ -6269,7 +4891,7 @@
                 "value": "4"
               },
               "SC_ROUTE_WIDTH": {
-                "value": "3"
+                "value": "1"
               },
               "USER_BITS_PER_BYTE": {
                 "value": "0"
@@ -6310,7 +4932,7 @@
             "vlnv": "xilinx.com:ip:sc_node:1.0",
             "ip_revision": "19",
             "xci_name": "bd_afc3_m01awn_0",
-            "xci_path": "ip/ip_36/bd_afc3_m01awn_0.xci",
+            "xci_path": "ip/ip_26/bd_afc3_m01awn_0.xci",
             "inst_hier_path": "m01_nodes/m01_aw_node",
             "has_run_ip_tcl": "true",
             "parameters": {
@@ -6323,11 +4945,8 @@
               "CHANNEL": {
                 "value": "3"
               },
-              "FIFO_TYPE": {
-                "value": "2"
-              },
               "ID_WIDTH": {
-                "value": "1"
+                "value": "3"
               },
               "M00_NUM_BYTES": {
                 "value": "4"
@@ -6393,7 +5012,7 @@
                 "value": "1"
               },
               "PAYLD_WIDTH": {
-                "value": "145"
+                "value": "143"
               },
               "S00_NUM_BYTES": {
                 "value": "4"
@@ -6444,7 +5063,10 @@
                 "value": "4"
               },
               "SC_ROUTE_WIDTH": {
-                "value": "4"
+                "value": "2"
+              },
+              "S_LATENCY": {
+                "value": "1"
               },
               "USER_WIDTH": {
                 "value": "0"
@@ -6482,7 +5104,7 @@
             "vlnv": "xilinx.com:ip:sc_node:1.0",
             "ip_revision": "19",
             "xci_name": "bd_afc3_m01wn_0",
-            "xci_path": "ip/ip_37/bd_afc3_m01wn_0.xci",
+            "xci_path": "ip/ip_27/bd_afc3_m01wn_0.xci",
             "inst_hier_path": "m01_nodes/m01_w_node",
             "has_run_ip_tcl": "true",
             "parameters": {
@@ -6495,11 +5117,8 @@
               "CHANNEL": {
                 "value": "1"
               },
-              "FIFO_TYPE": {
-                "value": "2"
-              },
               "ID_WIDTH": {
-                "value": "1"
+                "value": "3"
               },
               "M00_NUM_BYTES": {
                 "value": "4"
@@ -6565,7 +5184,7 @@
                 "value": "1"
               },
               "PAYLD_WIDTH": {
-                "value": "55"
+                "value": "53"
               },
               "S00_NUM_BYTES": {
                 "value": "4"
@@ -6616,7 +5235,10 @@
                 "value": "4"
               },
               "SC_ROUTE_WIDTH": {
-                "value": "4"
+                "value": "2"
+              },
+              "S_LATENCY": {
+                "value": "1"
               },
               "USER_BITS_PER_BYTE": {
                 "value": "0"
@@ -6657,7 +5279,7 @@
             "vlnv": "xilinx.com:ip:sc_node:1.0",
             "ip_revision": "19",
             "xci_name": "bd_afc3_m01bn_0",
-            "xci_path": "ip/ip_38/bd_afc3_m01bn_0.xci",
+            "xci_path": "ip/ip_28/bd_afc3_m01bn_0.xci",
             "inst_hier_path": "m01_nodes/m01_b_node",
             "has_run_ip_tcl": "true",
             "parameters": {
@@ -6670,11 +5292,8 @@
               "CHANNEL": {
                 "value": "4"
               },
-              "FIFO_TYPE": {
-                "value": "2"
-              },
               "ID_WIDTH": {
-                "value": "1"
+                "value": "3"
               },
               "M00_NUM_BYTES": {
                 "value": "4"
@@ -6727,6 +5346,9 @@
               "MAX_PAYLD_BYTES": {
                 "value": "4"
               },
+              "M_PIPELINE": {
+                "value": "0"
+              },
               "NUM_MI": {
                 "value": "1"
               },
@@ -6737,7 +5359,7 @@
                 "value": "1"
               },
               "PAYLD_WIDTH": {
-                "value": "9"
+                "value": "7"
               },
               "S00_NUM_BYTES": {
                 "value": "4"
@@ -6788,7 +5410,7 @@
                 "value": "4"
               },
               "SC_ROUTE_WIDTH": {
-                "value": "3"
+                "value": "1"
               },
               "USER_WIDTH": {
                 "value": "0"
@@ -6968,30 +5590,60 @@
             "vlnv": "xilinx.com:ip:sc_exit:1.0",
             "ip_revision": "18",
             "xci_name": "bd_afc3_m01e_0",
-            "xci_path": "ip/ip_39/bd_afc3_m01e_0.xci",
+            "xci_path": "ip/ip_29/bd_afc3_m01e_0.xci",
             "inst_hier_path": "m01_exit_pipeline/m01_exit",
             "has_run_ip_tcl": "true",
             "parameters": {
               "ADDR_WIDTH": {
                 "value": "15"
               },
-              "ENABLE_PIPELINING": {
-                "value": "0"
-              },
               "HAS_BURST": {
+                "value": "1"
+              },
+              "HAS_LOCK": {
                 "value": "0"
               },
               "IS_CASCADED": {
                 "value": "0"
               },
+              "MAX_RUSER_BITS_PER_BYTE": {
+                "value": "0"
+              },
+              "MAX_WUSER_BITS_PER_BYTE": {
+                "value": "0"
+              },
               "MEP_IDENTIFIER_WIDTH": {
                 "value": "1"
               },
-              "M_MAX_BURST_LENGTH": {
+              "M_ARUSER_WIDTH": {
                 "value": "0"
               },
+              "M_AWUSER_WIDTH": {
+                "value": "0"
+              },
+              "M_BUSER_WIDTH": {
+                "value": "0"
+              },
+              "M_ID_WIDTH": {
+                "value": "0"
+              },
+              "M_MAX_BURST_LENGTH": {
+                "value": "16"
+              },
               "M_PROTOCOL": {
-                "value": "AXI4LITE"
+                "value": "AXI4"
+              },
+              "M_RUSER_BITS_PER_BYTE": {
+                "value": "0"
+              },
+              "M_RUSER_WIDTH": {
+                "value": "0"
+              },
+              "M_WUSER_BITS_PER_BYTE": {
+                "value": "0"
+              },
+              "M_WUSER_WIDTH": {
+                "value": "0"
               },
               "NUM_MSC": {
                 "value": "2"
@@ -7008,20 +5660,17 @@
               "READ_WRITE_MODE": {
                 "value": "READ_WRITE"
               },
-              "SINGLE_ISSUING": {
-                "value": "1"
-              },
               "SSC000_ROUTE": {
-                "value": "0b101"
+                "value": "0b0"
               },
               "SSC001_ROUTE": {
-                "value": "0b111"
+                "value": "0b1"
               },
               "SSC_ROUTE_WIDTH": {
-                "value": "3"
+                "value": "1"
               },
               "S_ID_WIDTH": {
-                "value": "1"
+                "value": "3"
               },
               "WDATA_WIDTH": {
                 "value": "32"
@@ -7305,6 +5954,14 @@
       }
     },
     "nets": {
+      "aclk_1": {
+        "ports": [
+          "clk_map/S00_ACLK",
+          "s00_entry_pipeline/aclk",
+          "s00_axi2sc/aclk",
+          "s00_nodes/s_sc_clk"
+        ]
+      },
       "aclk_net": {
         "ports": [
           "aclk",
@@ -7317,6 +5974,13 @@
           "clk_map/aresetn"
         ]
       },
+      "aresetn_2": {
+        "ports": [
+          "clk_map/S00_ARESETN",
+          "s00_entry_pipeline/aresetn",
+          "s00_nodes/s_sc_resetn"
+        ]
+      },
       "aresetn_net": {
         "ports": [
           "clk_map/aresetn_out"
@@ -7325,22 +5989,9 @@
       "clk_map_M00_ACLK": {
         "ports": [
           "clk_map/M00_ACLK",
-          "switchboards/m_sc_aclk",
           "m00_sc2axi/aclk",
-          "m00_nodes/s_axi_aclk",
           "m00_nodes/m_axi_aclk",
-          "m00_exit_pipeline/aclk",
-          "m01_nodes/s_axi_aclk"
-        ]
-      },
-      "clk_map_M00_ARESETN": {
-        "ports": [
-          "clk_map/M00_ARESETN",
-          "switchboards/m_sc_aresetn",
-          "m00_nodes/s_axi_aresetn",
-          "m00_nodes/m_axi_aresetn",
-          "m00_exit_pipeline/aresetn",
-          "m01_nodes/s_axi_aresetn"
+          "m00_exit_pipeline/aclk"
         ]
       },
       "clk_map_M01_ACLK": {
@@ -7351,26 +6002,14 @@
           "m01_exit_pipeline/aclk"
         ]
       },
-      "clk_map_S00_ACLK": {
-        "ports": [
-          "clk_map/S00_ACLK",
-          "switchboards/s_sc_aclk",
-          "s00_entry_pipeline/aclk",
-          "s00_axi2sc/aclk",
-          "s00_nodes/s_sc_clk",
-          "s00_nodes/m_sc_clk"
-        ]
-      },
-      "clk_map_S00_ARESETN": {
-        "ports": [
-          "clk_map/S00_ARESETN",
-          "switchboards/s_sc_aresetn",
-          "s00_entry_pipeline/aresetn",
-          "s00_nodes/s_sc_resetn",
-          "s00_nodes/m_sc_resetn"
-        ]
-      },
       "m_axi_aresetn_1": {
+        "ports": [
+          "clk_map/M00_ARESETN",
+          "m00_nodes/m_axi_aresetn",
+          "m00_exit_pipeline/aresetn"
+        ]
+      },
+      "m_axi_aresetn_2": {
         "ports": [
           "clk_map/M01_ARESETN",
           "m01_nodes/m_axi_aresetn",
@@ -7379,12 +6018,20 @@
       },
       "swbd_aclk_net": {
         "ports": [
-          "clk_map/swbd_aclk"
+          "clk_map/swbd_aclk",
+          "switchboards/aclk",
+          "s00_nodes/m_sc_clk",
+          "m00_nodes/s_axi_aclk",
+          "m01_nodes/s_axi_aclk"
         ]
       },
       "swbd_aresetn_net": {
         "ports": [
-          "clk_map/swbd_aresetn"
+          "clk_map/swbd_aresetn",
+          "switchboards/aresetn",
+          "s00_nodes/m_sc_resetn",
+          "m00_nodes/s_axi_aresetn",
+          "m01_nodes/s_axi_aresetn"
         ]
       }
     },
