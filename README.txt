@@ -13,3 +13,13 @@ LD7-LD4 correspond to CHR mem.
 The demo utilizes a mapper design based on NROM, but with additional
 writing capabilities. However, writing data to BRAM from the mapper
 has not been tested.
+
+The .xsa file is provided under ./hardware. However, if you wish to generate
+it yourself, do:
+1. build Vivado project by running (from ./hardware):
+	vivado -mode batch -source create_project.tcl
+2. run "Generate Block Design" under the IP Integrator tab.
+3. generate bitstream
+4. export hardware (with bitstream)
+
+NOTE: no Vitis project or software is provided in this demo 

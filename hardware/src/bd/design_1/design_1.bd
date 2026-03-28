@@ -1908,34 +1908,6 @@
           }
         }
       }
-    },
-    "elf_association": {
-      "file": {
-        "name": "../../../vivado/sisyphus.srcs/sources_1/imports/build/hello_world.elf",
-        "type": "ELF",
-        "checksum": "2602981010",
-        "IsVisible": "1",
-        "ScopedToRef": "design_1",
-        "ScopedToCell": [
-          "processing_system7_0/inst"
-        ],
-        "UsedIn": [
-          "implementation"
-        ]
-      },
-      "file": {
-        "name": "../../../vivado/sisyphus.srcs/sim_1/imports/build/hello_world.elf",
-        "type": "ELF",
-        "checksum": "2602981010",
-        "IsVisible": "1",
-        "ScopedToRef": "design_1",
-        "ScopedToCell": [
-          "processing_system7_0/inst"
-        ],
-        "UsedIn": [
-          "simulation"
-        ]
-      }
     }
   }
 }

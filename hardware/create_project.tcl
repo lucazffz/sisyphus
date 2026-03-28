@@ -51,10 +51,13 @@ if {[llength $sim_files] > 0} {
     add_files -fileset [get_filesets sim_1] $sim_files
 }
 
-set_property top top [current_fileset]
-set_property target_constrs_file [get_files "$origin_dir/constr/constraints.xdc"] [current_fileset -constrset]
 # add ip repository
 set_property ip_repo_paths "$origin_dir/src/ip_repo" [current_project]
 update_ip_catalog
+
+# set bd ./src/bd/design_1/design_1.bd
+make_wrapper -files [get_files design_1.bd] -top -import
+
+set_property target_constrs_file [get_files "$origin_dir/constr/mem_test_led_sw.xdc"] [current_fileset -constrset]
 
 puts "Project $project_name created successfully in $build_dir"
