@@ -96,9 +96,37 @@ module design_1_sv (
   (* X_INTERFACE_IGNORE = "true" *)
   inout wire FIXED_IO_ps_porb,
   (* X_INTERFACE_IGNORE = "true" *)
-  output wire [7:0] led,
+  input wire S_CARTRIDGE_m2,
   (* X_INTERFACE_IGNORE = "true" *)
-  input wire [7:0] sw
+  inout wire [7:0] S_CARTRIDGE_ppu_data,
+  (* X_INTERFACE_IGNORE = "true" *)
+  output wire S_CARTRIDGE_ciram_a10,
+  (* X_INTERFACE_IGNORE = "true" *)
+  input wire S_CARTRIDGE_ppu_rd_n,
+  (* X_INTERFACE_IGNORE = "true" *)
+  output wire S_CARTRIDGE_irq_n,
+  (* X_INTERFACE_IGNORE = "true" *)
+  input wire S_CARTRIDGE_cpu_rw,
+  (* X_INTERFACE_IGNORE = "true" *)
+  input wire [14:0] S_CARTRIDGE_cpu_addr,
+  (* X_INTERFACE_IGNORE = "true" *)
+  input wire [12:0] S_CARTRIDGE_ppu_addr,
+  (* X_INTERFACE_IGNORE = "true" *)
+  input wire S_CARTRIDGE_ppu_a13_n,
+  (* X_INTERFACE_IGNORE = "true" *)
+  output wire S_CARTRIDGE_ciram_ce_n,
+  (* X_INTERFACE_IGNORE = "true" *)
+  input wire S_CARTRIDGE_ppu_wr_n,
+  (* X_INTERFACE_IGNORE = "true" *)
+  input wire S_CARTRIDGE_romsel_n,
+  (* X_INTERFACE_IGNORE = "true" *)
+  inout wire [7:0] S_CARTRIDGE_cpu_data,
+  (* X_INTERFACE_IGNORE = "true" *)
+  input wire S_CARTRIDGE_system_clk,
+  (* X_INTERFACE_IGNORE = "true" *)
+  output wire cpu_d_dir,
+  (* X_INTERFACE_IGNORE = "true" *)
+  output wire ppu_d_dir
 );
 
   design_1 inst (
@@ -123,8 +151,22 @@ module design_1_sv (
     .FIXED_IO_ps_srstb(FIXED_IO_ps_srstb),
     .FIXED_IO_ps_clk(FIXED_IO_ps_clk),
     .FIXED_IO_ps_porb(FIXED_IO_ps_porb),
-    .led(led),
-    .sw(sw)
+    .S_CARTRIDGE_m2(S_CARTRIDGE_m2),
+    .S_CARTRIDGE_ppu_data(S_CARTRIDGE_ppu_data),
+    .S_CARTRIDGE_ciram_a10(S_CARTRIDGE_ciram_a10),
+    .S_CARTRIDGE_ppu_rd_n(S_CARTRIDGE_ppu_rd_n),
+    .S_CARTRIDGE_irq_n(S_CARTRIDGE_irq_n),
+    .S_CARTRIDGE_cpu_rw(S_CARTRIDGE_cpu_rw),
+    .S_CARTRIDGE_cpu_addr(S_CARTRIDGE_cpu_addr),
+    .S_CARTRIDGE_ppu_addr(S_CARTRIDGE_ppu_addr),
+    .S_CARTRIDGE_ppu_a13_n(S_CARTRIDGE_ppu_a13_n),
+    .S_CARTRIDGE_ciram_ce_n(S_CARTRIDGE_ciram_ce_n),
+    .S_CARTRIDGE_ppu_wr_n(S_CARTRIDGE_ppu_wr_n),
+    .S_CARTRIDGE_romsel_n(S_CARTRIDGE_romsel_n),
+    .S_CARTRIDGE_cpu_data(S_CARTRIDGE_cpu_data),
+    .S_CARTRIDGE_system_clk(S_CARTRIDGE_system_clk),
+    .cpu_d_dir(cpu_d_dir),
+    .ppu_d_dir(ppu_d_dir)
   );
 
 endmodule

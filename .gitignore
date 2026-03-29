@@ -136,6 +136,7 @@ vivado/
 
 # Ignore all generated Block Design products
 **/bd/*/ip/
+**/bd/*/bd/
 **/bd/*/synth/
 **/bd/*/sim/
 **/bd/*/hdl/
