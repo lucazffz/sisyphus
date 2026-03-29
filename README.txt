@@ -18,6 +18,10 @@ The .xsa file is provided under ./hardware. However, if you wish to generate
 it yourself, do:
 1. build Vivado project by running (from ./hardware):
 	vivado -mode batch -source create_project.tcl
+	note for Windows:
+	 You will need to go into command prompt(not terminal).
+	 After that run:
+	 <place before Xilinx>\Xilinx\<version>\Vivado\settings64.bat
 2. run "Generate Block Design" under the IP Integrator tab.
 3. generate bitstream
 4. export hardware (with bitstream)
