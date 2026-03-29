@@ -131,17 +131,15 @@ fp-info-cache
 unisims
 
 ## dirs
-vivado/
 platform/
+vivado/
 
 # Ignore all generated Block Design products
 **/bd/*/ip/
 **/bd/*/synth/
 **/bd/*/sim/
 **/bd/*/hdl/
-**/bd/*/hw_handoff/
 **/bd/*/ui/
-**/bd/*/ipshared/
 **/bd/*/*.veo
 **/bd/*/*.vho
 **/bd/*/*.bda
@@ -162,6 +160,8 @@ hs_err_pid*
 xelab.*
 xsim.*
 xvlog.*
+ipshared/
+hw_handoff/
 *.cache
 *.sim
 *.runs
