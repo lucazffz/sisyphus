@@ -134,6 +134,15 @@ unisims
 vivado/
 platform/
 
+# Ignore all generated Block Design products
+**/bd/*/ip/
+**/bd/*/synth/
+**/bd/*/sim/
+**/bd/*/hdl/
+**/bd/*/hw_handoff/
+**/bd/*/ui/
+**/bd/*/ipshared/
+
 ###### for Xilinx Vivado|ISE
 .Xil/
 .rigel_lopper/

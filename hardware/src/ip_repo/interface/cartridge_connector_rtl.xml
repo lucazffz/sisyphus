@@ -140,7 +140,6 @@
           <spirit:width>15</spirit:width>
         </spirit:onMaster>
         <spirit:onSlave>
-          <spirit:presence>required</spirit:presence>
           <spirit:width>15</spirit:width>
           <spirit:direction>in</spirit:direction>
         </spirit:onSlave>
@@ -163,7 +162,6 @@
           <spirit:width>14</spirit:width>
         </spirit:onMaster>
         <spirit:onSlave>
-          <spirit:presence>required</spirit:presence>
           <spirit:width>14</spirit:width>
           <spirit:direction>in</spirit:direction>
         </spirit:onSlave>
