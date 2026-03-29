@@ -142,6 +142,11 @@ platform/
 **/bd/*/hw_handoff/
 **/bd/*/ui/
 **/bd/*/ipshared/
+**/bd/*/.veo
+**/bd/*/.vho
+**/bd/*/.bda
+**/bd/*/.bmm
+**/bd/*/.sveo
 
 ###### for Xilinx Vivado|ISE
 .Xil/
