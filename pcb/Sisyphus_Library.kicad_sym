@@ -1376,7 +1376,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(symbol "Samtec_ASP-134606-01"
+	(symbol "Samtec_ASP-134604-01"
 		(pin_names
 			(offset 0.002)
 		)
@@ -1391,7 +1391,7 @@
 				)
 			)
 		)
-		(property "Value" "Samtec_ASP-134606-01"
+		(property "Value" "Samtec_ASP-134604-01"
 			(at -3.556 -55.372 0)
 			(effects
 				(font
@@ -1400,7 +1400,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Connector_Samtec:Samtec_FMC_ASP-134604-01_4x40_Vertical"
 			(at 1.27 54.61 0)
 			(effects
 				(font
@@ -1409,7 +1409,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://suddendocs.samtec.com/prints/asp-134606-01-mkt.pdf"
+		(property "Datasheet" "https://suddendocs.samtec.com/prints/asp-134604-01-mkt.pdf"
 			(at -1.016 58.928 0)
 			(effects
 				(font
@@ -1453,7 +1453,7 @@
 				(hide yes)
 			)
 		)
-		(symbol "Samtec_ASP-134606-01_1_1"
+		(symbol "Samtec_ASP-134604-01_1_1"
 			(unit_name "J1A")
 			(rectangle
 				(start -16.51 50.8)
@@ -2907,7 +2907,7 @@
 				)
 			)
 		)
-		(symbol "Samtec_ASP-134606-01_2_1"
+		(symbol "Samtec_ASP-134604-01_2_1"
 			(unit_name "J1B")
 			(rectangle
 				(start -16.51 50.8)
