@@ -22,7 +22,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Sisyphus_Library:NES_Cartridge_Connector_72-pin"
 			(at 0 0 0)
 			(effects
 				(font
@@ -80,7 +80,7 @@
 			(pin power_out line
 				(at -15.24 40.64 0)
 				(length 2.54)
-				(name "VCC"
+				(name "5V"
 					(effects
 						(font
 							(size 1.27 1.27)
