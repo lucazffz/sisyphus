@@ -835,7 +835,7 @@
 			(pin input line
 				(at -15.24 5.08 0)
 				(length 2.54)
-				(name "CIRM_A10"
+				(name "CIRAM_A10"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -979,7 +979,7 @@
 			(pin output line
 				(at -15.24 -15.24 0)
 				(length 2.54)
-				(name "CPU_R/W"
+				(name "CPU_R/~{W}"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1501,7 +1501,7 @@
 			(pin input line
 				(at 15.24 2.54 180)
 				(length 2.54)
-				(name "~{CIRM_CE}"
+				(name "~{CIRAM_CE}"
 					(effects
 						(font
 							(size 1.27 1.27)
