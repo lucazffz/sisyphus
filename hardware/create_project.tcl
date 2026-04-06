@@ -1,6 +1,7 @@
 set project_name "sisyphus"
 set origin_dir [file normalize [file dirname [info script]]]
 set build_dir "$origin_dir/vivado"
+set rom_dir "$origin_dir/vivado"
 set part_number "xc7z020clg484-1" ;# Zync 7000
 set board_part "digilentinc.com:zedboard:part0:1.1" ;# Diligent Zedboard
 

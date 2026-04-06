@@ -1,3 +1,6 @@
+build/
+rom/
+
 # Prerequisites
 *.d
 
@@ -100,6 +103,7 @@ fp-info-cache
 # For Vivado and FPGA development
 
 ## log files
+logs/
 *.log
 *.jou
 *.rpt
