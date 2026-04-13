@@ -1,11 +1,16 @@
 # cc65 needs to be avaiable on path, see https://cc65.github.io/
 # vivado needs to be available on path
+
+# fail fast, fail hard
+SHELL := /bin/bash
+.SHELLFLAGS := -e -o pipefail -c
+
 .DEFAULT_GOAL := all
 
 rom_build_dir := rom
 
 .PHONY: all
-all: rom project
+all: clean rom project
 
 rom: test.s nrom.cfg
 	rm -rf ${rom_build_dir}
@@ -23,7 +28,8 @@ rom: test.s nrom.cfg
 project: rom
 	rm -rf logs
 	mkdir logs
-	vivado -mode batch -script create_project.tcl -log logs/vivado.log -journal logs/vivado.jou
+	vivado -mode batch -script create_vivado_project.tcl -log logs/vivado.log -journal logs/vivado.jou
+
 .PHONY: clean
 clean:
 	rm -rf ${rom_build_dir}

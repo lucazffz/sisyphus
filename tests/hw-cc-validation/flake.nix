@@ -1,5 +1,5 @@
 {
-  description = "A very basic flake";
+  description = "Development environment for the hw-cc-validation test";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
@@ -11,19 +11,14 @@
       pkgs = import nixpkgs { inherit system; };
     in
     {
-      # packages.x86_64-linux.hello = nixpkgs.legacyPackages.x86_64-linux.hello;
-      # packages.x86_64-linux.default = self.packages.x86_64-linux.hello;
-
       devShells.${system}.default = pkgs.mkShell {
         packages = with pkgs; [
           mesen
           cc65
-          
         ];
-      };
 
-      shellHook = ''
-          Entered development environment
-        '';
+        shellHook = ''
+          echo "Entered hw-cc-validation environment (cc65, mesen)"'';
+      };
     };
 }

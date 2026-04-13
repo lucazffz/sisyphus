@@ -1,0 +1,7 @@
+- test is independent except for gitignore which is inherited from root
+- made to test the physical connection between nes and zedboard to ensure
+that the nes can actually run a program by using the zedboard as a cartridge
+- use vivado integrated logic analyzer to monitor relevant pins (note that
+it is synchornized)
+- build using make
+- flake.nix included for needed programs (not vivado itself)
