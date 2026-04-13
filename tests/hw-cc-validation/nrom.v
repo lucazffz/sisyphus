@@ -2,21 +2,22 @@
 
 module nrom (
     input clk,
+    (* keep = "true", mark_debug = "true" *) input m2_buffered,
     input [7:0] ppu_data_in,
     output [7:0] ppu_data_out,
     input [13:0] ppu_addr,
     //input ppu_wr_n,
     input ppu_rd_n,
 
-    input [7:0] cpu_data_in,
-    output [7:0] cpu_data_out,
-    input [14:0] cpu_addr,
-    input cpu_rw,
+    (* mark_debug = "true" *) input [7:0] cpu_data_in,
+    (* mark_debug = "true" *) output [7:0] cpu_data_out,
+    (* mark_debug = "true" *) input [13:0] cpu_addr,
+    (* mark_debug = "true" *) input cpu_rw,
 
     //System pins, 
     //input m2,
     //input system_clk,
-    input romsel_n,
+    (* mark_debug = "true" *) input romsel_n,
 
     output irq_n,
     output ciram_ce_n,
@@ -48,7 +49,7 @@ module nrom (
       .INIT_FILE("test.mem")
   ) prg_mem (
       .clk_a(clk),
-      .addr_a(cpu_addr[13:0]),
+      .addr_a(cpu_addr),
       .data_in_a(cpu_data_in),
       .data_out_a(cpu_data_out),
       .wr_n_a(cpu_rw),
