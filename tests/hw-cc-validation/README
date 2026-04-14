@@ -5,3 +5,9 @@ that the nes can actually run a program by using the zedboard as a cartridge
 it is synchornized)
 - build using make
 - flake.nix included for needed programs (not vivado itself)
+
+
+- m2 allegedly high impedence during reset sequence, use pull-down resistor
+
+ISSUES
+- NES will overwrite program code during power-up/reset while signals are undefined
