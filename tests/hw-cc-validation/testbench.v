@@ -145,6 +145,9 @@ module testbench;
 
     #100;  // power-on stabilisation
 
+    // FIX: any assignment delays in between cpu_cycle_t invocations will
+    // fuck up the timing
+
     // ============================================================
     // Reset sequence (cycles 1–7)
     // R/W is 1 throughout (all reads, even cycles 3-5 are
