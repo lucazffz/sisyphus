@@ -14,7 +14,9 @@ module testbench;
   localparam GCLK_HALF_NS = 5;  // 100 MHz FPGA clock (10 ns period)
   localparam M2_HIGH_NS = 362;  // M2 high period  (~60% of 602 ns)
   localparam M2_LOW_NS = 240;  // M2 low period   (~40% of 602 ns)
-  localparam SETUP_NS = 20;  // Address/signal setup before M2 rises
+  localparam SETUP_NS = 225;  // Address/signal setup after m2 falls
+  localparam WRITE_DATA_HOLD_TIME_NS = 60;
+  localparam WRITE_DATA_SETUP_TIME_NS = 20;
 
   // ----------------------------------------------------------------
   // DUT ports
@@ -86,24 +88,33 @@ module testbench;
     input [7:0] wr_data;
     input should_check;
     input [7:0] exp;
-    begin
-      // Set up bus signals while M2 is still low.
-      // ROMSEL = NAND(A15, M2), so romsel_n is deasserted (1) here.
-      cpu_addr     = addr[13:0];
-      cpu_rw       = rw;
-      romsel_n     = 1'b1;
+    begin : cpu_cycle_block
+      // === M2 negative edge of previous cycle ===
+      real neg_edge_t_ref, pos_edge_t_ref;
+      neg_edge_t_ref = $time;
+      m2 = 0;
+      #10 romsel_n = 1;
+
+      #(neg_edge_t_ref + WRITE_DATA_HOLD_TIME_NS - $time);
+      cpu_data_drv = 8'hzz;
+
+      #(neg_edge_t_ref + SETUP_NS - $time);
+      cpu_addr = addr[13:0];
+      cpu_rw   = rw;
+
+      // === M2 positive edge of current cycle ===
+      #(neg_edge_t_ref + M2_LOW_NS - $time);
+      pos_edge_t_ref = $time;
+      m2 = 1;
+      #10 romsel_n = ~addr[15];
+
+      #(pos_edge_t_ref + M2_HIGH_NS - WRITE_DATA_SETUP_TIME_NS - $time);
       cpu_data_drv = (rw == 1'b0) ? wr_data : 8'hzz;
 
-      #SETUP_NS;
-
-      // M2 and ROMSEL assert together: ROMSEL = NAND(A15, M2)
-      m2       = 1;
-      romsel_n = ~addr[15];
-      #M2_HIGH_NS;
-
-      // M2 falling edge — DATA is guaranteed stable here.
-      // ROMSEL deasserts together with M2.
+      // === M2 negative edge of current cycle ===
+      #(pos_edge_t_ref + M2_HIGH_NS - $time);
       m2 = 0;
+
       if (should_check) begin
         if (cpu_data === exp)
           $display(
@@ -122,11 +133,6 @@ module testbench;
         $display("      cyc %02d | addr=%04h rw=%b | data=%02h  (no check)", cyc, addr, rw,
                  cpu_data);
       end
-
-      #10 romsel_n = 1'b1;
-
-
-      #(M2_LOW_NS - SETUP_NS - 10);
     end
   endtask
 
@@ -160,33 +166,29 @@ module testbench;
     // ============================================================
     // LDA #$00  (cycles 8-9)
     // ============================================================
-    $display("--- LDA #$00 ---");
+    $display("--- LDA #$55 ---");
     cpu_cycle_t(8, 16'h8000, 1, 8'hxx, 1, 8'ha9);  // opcode fetch
-    cpu_cycle_t(9, 16'h8001, 1, 8'hxx, 1, 8'h00);  // immediate operand
+    cpu_cycle_t(9, 16'h8001, 1, 8'hxx, 1, 8'h55);  // immediate operand
 
     // ============================================================
     // STA $8007  (cycles 10-13)
     // ============================================================
-    $display("--- STA $8007 ---");
+    $display("--- STA $8008 ---");
     cpu_cycle_t(10, 16'h8002, 1, 8'hxx, 1, 8'h8d);  // opcode fetch
-    cpu_cycle_t(11, 16'h8003, 1, 8'hxx, 1, 8'h07);  // addr low
+    cpu_cycle_t(11, 16'h8003, 1, 8'hxx, 1, 8'h08);  // addr low
     cpu_cycle_t(12, 16'h8004, 1, 8'hxx, 1, 8'h80);  // addr high
-    // Cycle 13: write $00 to $8007, cpu_rw=0
-    cpu_cycle_t(13, 16'h8007, 0, 8'h00, 0, 8'hxx);
+    // Cycle 13: write $55 to $8008, cpu_rw=0
+    cpu_cycle_t(13, 16'h8008, 0, 8'h55, 0, 8'hxx);
 
     // Check LED output reflects the write
-    #30;
-    if (led === 8'h00) $display("PASS  led=%02h after write", led);
-    else $display("FAIL  led=%02h after write (expected 00)", led);
+    if (led === 8'h55) $display("PASS  led=%02h after write", led);
+    else $display("FAIL  led=%02h after write (expected 55)", led);
 
-    // BVC start_address  (cycles 14-16)
-    // V flag is always 0 (no SEV), branch always taken.
-    // Offset: $8000 - $8007 = -7 = $F9
-    $display("--- BVC start_address ---");
-    cpu_cycle_t(14, 16'h8005, 1, 8'hxx, 1, 8'h50);  // opcode
-    cpu_cycle_t(15, 16'h8006, 1, 8'hxx, 1, 8'hf9);  // branch offset
-    // Cycle 16: idle read from $8007 — $CD initially, $00 after write
-    cpu_cycle_t(16, 16'h8007, 1, 8'hxx, 1, 8'h00);
+    // JMP $8000  (cycles 14-16)
+    $display("--- JMP start_address ---");
+    cpu_cycle_t(14, 16'h8005, 1, 8'hxx, 1, 8'h4c);  // opcode
+    cpu_cycle_t(15, 16'h8006, 1, 8'hxx, 1, 8'h00);  // addr low
+    cpu_cycle_t(16, 16'h8007, 1, 8'hxx, 1, 8'h80);  // addr high
 
     #500;
     $display("=== simulation complete ===");

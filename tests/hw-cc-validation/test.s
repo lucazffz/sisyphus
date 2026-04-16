@@ -7,9 +7,9 @@
 ; (address $8000 to $3FFF) is meant to be used.
 ; The iNES header is directly included in the binary.
 ;
-; The test program will write $00 to $8008 and then loop back. $8008 is
-; meant to be connected to an led. The led will stop shining
-; if the test is successful.
+; The test program will write $55 (01010101) to $8008 and then loop back.
+; $8008, which is initialized to $aa (b10101010), is meant to
+; be connected to 8 leds. The leds will all toggle if the test is successful.
 ;
 ; The values of relevant CPU signals are shown below cycle by cycle. However,
 ; note that R/W and ADDR only are guaranteed to be stable while M2 is high
@@ -17,9 +17,9 @@
 ;
 ; program execution cycle by cycle:
 ; - 1..7: reset sequence
-; - 8..9: LDA #$00
+; - 8..9: LDA #$55
 ;   -  8: R/W = 1, ROMSEL = 0, DATA = $A9, ADDR = $8000    [Opcode]
-;   -  9: R/W = 1, ROMSEL = 0, DATA = $00, ADDR = $8001    [Operand]
+;   -  9: R/W = 1, ROMSEL = 0, DATA = $55, ADDR = $8001    [Operand]
 ; - 10..13: STA $8007 (led)
 ;   - 10: R/W = 1, ROMSEL = 0, DATA = $8D, ADDR = $8002    [Opcode]
 ;   - 11: R/W = 1, ROMSEL = 0, DATA = $07, ADDR = $8003    [Addr low]
@@ -43,13 +43,13 @@
 
 .segment "TEXT"
 start_address:
-    lda #$00             ; op: A9, bytes: 2, cycles: 2
+    lda #$55             ; op: A9, bytes: 2, cycles: 2
     sta led              ; op: 8D, bytes: 3, cycles: 4
     jmp start_address    ; op: 4C, bytes: 3, cycles: 3
 
 .segment "DATA"
 led:
-    .byte $cd
+    .byte $aa
 
 
 
