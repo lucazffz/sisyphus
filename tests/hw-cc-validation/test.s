@@ -22,9 +22,9 @@
 ;   -  9: R/W = 1, ROMSEL = 0, DATA = $55, ADDR = $8001    [Operand]
 ; - 10..13: STA $8007 (led)
 ;   - 10: R/W = 1, ROMSEL = 0, DATA = $8D, ADDR = $8002    [Opcode]
-;   - 11: R/W = 1, ROMSEL = 0, DATA = $07, ADDR = $8003    [Addr low]
+;   - 11: R/W = 1, ROMSEL = 0, DATA = $08, ADDR = $8003    [Addr low]
 ;   - 12: R/W = 1, ROMSEL = 0, DATA = $80, ADDR = $8004    [Addr high]
-;   - 13: R/W = 0, ROMSEL = 0, DATA = $00, ADDR = $8008    [Write]
+;   - 13: R/W = 0, ROMSEL = 0, DATA = $55, ADDR = $8008    [Write]
 ; - 14..16: JMP $8000 (start_address)
 ;   - 14: R/W = 1, ROMSEL = 0, DATA = $4C, ADDR = $8005    [Opcode]
 ;   - 15: R/W = 1, ROMSEL = 0, DATA = $00, ADDR = $8006    [Addr low]

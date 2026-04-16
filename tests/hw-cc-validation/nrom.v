@@ -74,10 +74,10 @@ module nrom (
   end
 
   // FIX: not using latched signals
-  assign cpu_d_tx_en = ~romsel_n & cpu_rw; 
+  assign cpu_d_tx_en = ~romsel_n_lat & cpu_rw_lat;
 
   // possible to write to LED_DATA_ADDR only
-  wire wr_n_a = (cpu_addr_lat == LED_DATA_ADDR ? 0 : 1) & cpu_rw_lat;
+  wire wr_n_a = (cpu_addr_lat == LED_DATA_ADDR ? 0 : 1) | cpu_rw_lat;
 
   // memory mapping
   mem #(
