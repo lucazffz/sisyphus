@@ -14,3 +14,11 @@ during reset as to not interfere with cartridge memory
 
 ISSUES
 - NES will overwrite program code during power-up/reset while signals are undefined
+- must filter m2
+- why is it that even when tying r/w to power, the program code still get overwritten
+  when able to write to memory? cant see r/w going low on multimeter or oscilloscope
+
+
+TODO
+- check how long data bus is stable after negedge of m2.
+  seems to be super short. 2ff method might not work

@@ -15,6 +15,8 @@
         packages = with pkgs; [
           mesen
           cc65
+          verible
+          veridian
         ];
 
         shellHook = ''

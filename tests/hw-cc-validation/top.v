@@ -8,11 +8,11 @@ module top (
     input ppu_wr_n,
     input ppu_rd_n,
 
-    inout [7:0] cpu_data,
+    (* mark_debug = "true" *) inout [7:0] cpu_data,
     input [13:0] cpu_addr,
     input cpu_rw,
 
-    (* dont_touch = "true" *) input m2,
+    input m2,
     input system_clk,
     input romsel_n,
 
