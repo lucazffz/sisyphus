@@ -29,11 +29,11 @@ module testbench;
   reg  [ 7:0] cpu_data_drv = 8'hzz;
 
   wire [ 7:0] cpu_data;
-  wire [ 7:0] ppu_data;
-  reg  [13:0] ppu_addr = 0;
-  reg         ppu_wr_n = 1;
-  reg         ppu_rd_n = 1;
-  reg         system_clk = 0;
+  // wire [ 7:0] ppu_data;
+  // reg  [13:0] ppu_addr = 0;
+  // reg         ppu_wr_n = 1;
+  // reg         ppu_rd_n = 1;
+  // reg         system_clk = 0;
 
   wire irq_n, ciram_ce_n, ciram_a10;
   wire cpu_data_dir, ppu_data_dir;
@@ -41,21 +41,21 @@ module testbench;
 
   // CPU drives data bus only during write cycles (cpu_rw=0)
   assign cpu_data = (cpu_rw == 1'b0) ? cpu_data_drv : 8'hzz;
-  assign ppu_data = 8'hzz;
+  // assign ppu_data = 8'hzz;
 
   always #GCLK_HALF_NS gclk = ~gclk;
 
-  top dut (
+  nrom dut (
       .gclk        (gclk),
-      .ppu_data    (ppu_data),
-      .ppu_addr    (ppu_addr),
-      .ppu_wr_n    (ppu_wr_n),
-      .ppu_rd_n    (ppu_rd_n),
+      // .ppu_data    (ppu_data),
+      // .ppu_addr    (ppu_addr),
+      // .ppu_wr_n    (ppu_wr_n),
+      // .ppu_rd_n    (ppu_rd_n),
       .cpu_data    (cpu_data),
       .cpu_addr    (cpu_addr),
       .cpu_rw      (cpu_rw),
       .m2          (m2),
-      .system_clk  (system_clk),
+      // .system_clk  (system_clk),
       .romsel_n    (romsel_n),
       .irq_n       (irq_n),
       .ciram_ce_n  (ciram_ce_n),

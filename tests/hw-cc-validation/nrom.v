@@ -1,53 +1,43 @@
 `timescale 1ns / 1ps
 
 module nrom (
-    input clk,
-    input [7:0] ppu_data_in,
-    output [7:0] ppu_data_out,
-    input [13:0] ppu_addr,
-    input ppu_wr_n,
-    input ppu_rd_n,
-
+    input gclk,
+    inout [7:0] cpu_data,
     (* mark_debug = "true" *) input m2,
-    (* mark_debug = "true" *) input [7:0] cpu_data_in,
-    (* mark_debug = "true" *) output [7:0] cpu_data_out,
     (* mark_debug = "true" *) input [13:0] cpu_addr,
     (* mark_debug = "true" *) input cpu_rw,
     (* mark_debug = "true" *) input romsel_n,
-    (* mark_debug = "true"*) output cpu_d_tx_en,
+    (* mark_debug = "true" *) output [7:0] led,
 
-    //System pins, 
-    //input m2,
-    //input system_clk,
+    // for deciding level shifters dir
+    output cpu_data_dir,
+    output ppu_data_dir,
 
     output irq_n,
     output ciram_ce_n,
-    output ciram_a10,
-
-    output ppu_d_tx_en,
-
-    (* mark_debug = "true" *) output [7:0] led
+    output ciram_a10
 );
-
   localparam LED_DATA_ADDR = 14'h0008;
 
-  wire ppu_a13_n;
+  wire [7:0] cpu_data_out;
+  wire cpu_d_tx_en;
+  (* mark_debug = "true" *) wire [7:0] cpu_data_in;
 
-  assign ppu_a13_n = ~ppu_addr[13];
+  assign cpu_data = cpu_d_tx_en ? cpu_data_out : 8'hzz;
+  assign cpu_data_in = !cpu_d_tx_en ? cpu_data : 8'h00;
+  assign cpu_data_dir = ~cpu_d_tx_en;
 
   assign irq_n = 1;
-  assign ciram_ce_n = ppu_a13_n;
-  assign ciram_a10 = ppu_addr[11];  // horizontal mirroring
-
-  // handle data busses tri-state logic
-  assign ppu_d_tx_en = ~ppu_rd_n & ppu_a13_n;
+  assign ciram_ce_n = 1;
+  assign ciram_a10 = 0;
+  assign ppu_data_dir= 1;
 
   // Synchronize m2 into gclk domain and detect rising edge.
   // The 6502 address/control signals are stable before m2 rises and held
   // through the high phase, so latching on the synchronized rising edge
   // guarantees the BRAM never sees a transitioning (glitchy) address.
   reg m2_sync1, m2_sync2, m2_prev;
-  always @(posedge clk) begin
+  always @(posedge gclk) begin
     m2_sync1 <= m2;
     m2_sync2 <= m2_sync1;
     m2_prev  <= m2_sync2;
@@ -61,7 +51,7 @@ module nrom (
   (* mark_debug = "true" *) reg romsel_n_lat;
   (* mark_debug = "true" *) reg [7:0] cpu_data_in_lat;
 
-  always @(posedge clk) begin
+  always @(posedge gclk) begin
     if (m2_rising) begin
       cpu_addr_lat <= cpu_addr;
       cpu_rw_lat   <= cpu_rw;
@@ -73,7 +63,6 @@ module nrom (
     end
   end
 
-  // FIX: not using latched signals
   assign cpu_d_tx_en = ~romsel_n_lat & cpu_rw_lat;
 
   // possible to write to LED_DATA_ADDR only
@@ -84,14 +73,14 @@ module nrom (
       .MEM_DEPTH(16384),
       .INIT_FILE("test.mem")
   ) prg_mem (
-      .clk_a(clk),
+      .clk_a(gclk),
       .addr_a(cpu_addr_lat),
       .data_in_a(cpu_data_in_lat),
       .data_out_a(cpu_data_out),
       .wr_n_a(wr_n_a),
       .ce_a(1),
 
-      .clk_b(clk),
+      .clk_b(gclk),
       .addr_b(LED_DATA_ADDR),
       .data_in_b(8'h00),
       .data_out_b(led),
