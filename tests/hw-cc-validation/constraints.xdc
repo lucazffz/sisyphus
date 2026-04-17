@@ -376,32 +376,6 @@ set_property IOSTANDARD LVCMOS33 [get_ports -of_objects [get_iobanks 13]]
 
 
 
-
-
-#connect_debug_port u_ila_0/probe3 [get_nets [list mapper/cpu_rw]]
-
-
-
-
-
-
-connect_debug_port u_ila_0/probe10 [get_nets [list mapper/m2_buffered]]
-
-connect_debug_port u_ila_0/probe0 [get_nets [list {mapper/cpu_data_in[0]} {mapper/cpu_data_in[1]} {mapper/cpu_data_in[2]} {mapper/cpu_data_in[3]} {mapper/cpu_data_in[4]} {mapper/cpu_data_in[5]} {mapper/cpu_data_in[6]} {mapper/cpu_data_in[7]}]]
-connect_debug_port u_ila_0/probe1 [get_nets [list {mapper/cpu_data_out[0]} {mapper/cpu_data_out[1]} {mapper/cpu_data_out[2]} {mapper/cpu_data_out[3]} {mapper/cpu_data_out[4]} {mapper/cpu_data_out[5]} {mapper/cpu_data_out[6]} {mapper/cpu_data_out[7]}]]
-connect_debug_port u_ila_0/probe3 [get_nets [list {mapper/cpu_data_in_lat[0]} {mapper/cpu_data_in_lat[1]} {mapper/cpu_data_in_lat[2]} {mapper/cpu_data_in_lat[3]} {mapper/cpu_data_in_lat[4]} {mapper/cpu_data_in_lat[5]} {mapper/cpu_data_in_lat[6]} {mapper/cpu_data_in_lat[7]}]]
-connect_debug_port u_ila_0/probe4 [get_nets [list {mapper/cpu_addr_lat[0]} {mapper/cpu_addr_lat[1]} {mapper/cpu_addr_lat[2]} {mapper/cpu_addr_lat[3]} {mapper/cpu_addr_lat[4]} {mapper/cpu_addr_lat[5]} {mapper/cpu_addr_lat[6]} {mapper/cpu_addr_lat[7]} {mapper/cpu_addr_lat[8]} {mapper/cpu_addr_lat[9]} {mapper/cpu_addr_lat[10]} {mapper/cpu_addr_lat[11]} {mapper/cpu_addr_lat[12]} {mapper/cpu_addr_lat[13]}]]
-connect_debug_port u_ila_0/probe5 [get_nets [list {mapper/cpu_addr[0]} {mapper/cpu_addr[1]} {mapper/cpu_addr[2]} {mapper/cpu_addr[3]} {mapper/cpu_addr[4]} {mapper/cpu_addr[5]} {mapper/cpu_addr[6]} {mapper/cpu_addr[7]} {mapper/cpu_addr[8]} {mapper/cpu_addr[9]} {mapper/cpu_addr[10]} {mapper/cpu_addr[11]} {mapper/cpu_addr[12]} {mapper/cpu_addr[13]}]]
-connect_debug_port u_ila_0/probe6 [get_nets [list {mapper/led[0]} {mapper/led[1]} {mapper/led[2]} {mapper/led[3]} {mapper/led[4]} {mapper/led[5]} {mapper/led[6]} {mapper/led[7]}]]
-connect_debug_port u_ila_0/probe7 [get_nets [list mapper/cpu_d_tx_en]]
-connect_debug_port u_ila_0/probe8 [get_nets [list mapper/cpu_rw]]
-connect_debug_port u_ila_0/probe9 [get_nets [list mapper/cpu_rw_lat]]
-connect_debug_port u_ila_0/probe10 [get_nets [list mapper/m2]]
-connect_debug_port u_ila_0/probe11 [get_nets [list mapper/m2_falling]]
-connect_debug_port u_ila_0/probe12 [get_nets [list mapper/m2_rising]]
-connect_debug_port u_ila_0/probe13 [get_nets [list mapper/romsel_n]]
-connect_debug_port u_ila_0/probe14 [get_nets [list mapper/romsel_n_lat]]
-
 create_debug_core u_ila_0 ila
 set_property ALL_PROBE_SAME_MU true [get_debug_cores u_ila_0]
 set_property ALL_PROBE_SAME_MU_CNT 1 [get_debug_cores u_ila_0]
@@ -414,28 +388,28 @@ set_property C_TRIGOUT_EN false [get_debug_cores u_ila_0]
 set_property port_width 1 [get_debug_ports u_ila_0/clk]
 connect_debug_port u_ila_0/clk [get_nets [list gclk_IBUF_BUFG]]
 set_property PROBE_TYPE DATA_AND_TRIGGER [get_debug_ports u_ila_0/probe0]
-set_property port_width 8 [get_debug_ports u_ila_0/probe0]
-connect_debug_port u_ila_0/probe0 [get_nets [list {cpu_data_OBUF[0]} {cpu_data_OBUF[1]} {cpu_data_OBUF[2]} {cpu_data_OBUF[3]} {cpu_data_OBUF[4]} {cpu_data_OBUF[5]} {cpu_data_OBUF[6]} {cpu_data_OBUF[7]}]]
+set_property port_width 14 [get_debug_ports u_ila_0/probe0]
+connect_debug_port u_ila_0/probe0 [get_nets [list {cpu_addr_IBUF[0]} {cpu_addr_IBUF[1]} {cpu_addr_IBUF[2]} {cpu_addr_IBUF[3]} {cpu_addr_IBUF[4]} {cpu_addr_IBUF[5]} {cpu_addr_IBUF[6]} {cpu_addr_IBUF[7]} {cpu_addr_IBUF[8]} {cpu_addr_IBUF[9]} {cpu_addr_IBUF[10]} {cpu_addr_IBUF[11]} {cpu_addr_IBUF[12]} {cpu_addr_IBUF[13]}]]
 create_debug_port u_ila_0 probe
 set_property PROBE_TYPE DATA_AND_TRIGGER [get_debug_ports u_ila_0/probe1]
-set_property port_width 8 [get_debug_ports u_ila_0/probe1]
-connect_debug_port u_ila_0/probe1 [get_nets [list {cpu_data_in_lat[0]} {cpu_data_in_lat[1]} {cpu_data_in_lat[2]} {cpu_data_in_lat[3]} {cpu_data_in_lat[4]} {cpu_data_in_lat[5]} {cpu_data_in_lat[6]} {cpu_data_in_lat[7]}]]
+set_property port_width 14 [get_debug_ports u_ila_0/probe1]
+connect_debug_port u_ila_0/probe1 [get_nets [list {cpu_addr_lat[0]} {cpu_addr_lat[1]} {cpu_addr_lat[2]} {cpu_addr_lat[3]} {cpu_addr_lat[4]} {cpu_addr_lat[5]} {cpu_addr_lat[6]} {cpu_addr_lat[7]} {cpu_addr_lat[8]} {cpu_addr_lat[9]} {cpu_addr_lat[10]} {cpu_addr_lat[11]} {cpu_addr_lat[12]} {cpu_addr_lat[13]}]]
 create_debug_port u_ila_0 probe
 set_property PROBE_TYPE DATA_AND_TRIGGER [get_debug_ports u_ila_0/probe2]
 set_property port_width 8 [get_debug_ports u_ila_0/probe2]
 connect_debug_port u_ila_0/probe2 [get_nets [list {cpu_data_in[0]} {cpu_data_in[1]} {cpu_data_in[2]} {cpu_data_in[3]} {cpu_data_in[4]} {cpu_data_in[5]} {cpu_data_in[6]} {cpu_data_in[7]}]]
 create_debug_port u_ila_0 probe
 set_property PROBE_TYPE DATA_AND_TRIGGER [get_debug_ports u_ila_0/probe3]
-set_property port_width 14 [get_debug_ports u_ila_0/probe3]
-connect_debug_port u_ila_0/probe3 [get_nets [list {cpu_addr_IBUF[0]} {cpu_addr_IBUF[1]} {cpu_addr_IBUF[2]} {cpu_addr_IBUF[3]} {cpu_addr_IBUF[4]} {cpu_addr_IBUF[5]} {cpu_addr_IBUF[6]} {cpu_addr_IBUF[7]} {cpu_addr_IBUF[8]} {cpu_addr_IBUF[9]} {cpu_addr_IBUF[10]} {cpu_addr_IBUF[11]} {cpu_addr_IBUF[12]} {cpu_addr_IBUF[13]}]]
+set_property port_width 8 [get_debug_ports u_ila_0/probe3]
+connect_debug_port u_ila_0/probe3 [get_nets [list {led_OBUF[0]} {led_OBUF[1]} {led_OBUF[2]} {led_OBUF[3]} {led_OBUF[4]} {led_OBUF[5]} {led_OBUF[6]} {led_OBUF[7]}]]
 create_debug_port u_ila_0 probe
 set_property PROBE_TYPE DATA_AND_TRIGGER [get_debug_ports u_ila_0/probe4]
 set_property port_width 8 [get_debug_ports u_ila_0/probe4]
-connect_debug_port u_ila_0/probe4 [get_nets [list {led_OBUF[0]} {led_OBUF[1]} {led_OBUF[2]} {led_OBUF[3]} {led_OBUF[4]} {led_OBUF[5]} {led_OBUF[6]} {led_OBUF[7]}]]
+connect_debug_port u_ila_0/probe4 [get_nets [list {cpu_data_in_lat[0]} {cpu_data_in_lat[1]} {cpu_data_in_lat[2]} {cpu_data_in_lat[3]} {cpu_data_in_lat[4]} {cpu_data_in_lat[5]} {cpu_data_in_lat[6]} {cpu_data_in_lat[7]}]]
 create_debug_port u_ila_0 probe
 set_property PROBE_TYPE DATA_AND_TRIGGER [get_debug_ports u_ila_0/probe5]
-set_property port_width 14 [get_debug_ports u_ila_0/probe5]
-connect_debug_port u_ila_0/probe5 [get_nets [list {cpu_addr_lat[0]} {cpu_addr_lat[1]} {cpu_addr_lat[2]} {cpu_addr_lat[3]} {cpu_addr_lat[4]} {cpu_addr_lat[5]} {cpu_addr_lat[6]} {cpu_addr_lat[7]} {cpu_addr_lat[8]} {cpu_addr_lat[9]} {cpu_addr_lat[10]} {cpu_addr_lat[11]} {cpu_addr_lat[12]} {cpu_addr_lat[13]}]]
+set_property port_width 1 [get_debug_ports u_ila_0/probe5]
+connect_debug_port u_ila_0/probe5 [get_nets [list cpu_d_tx_en]]
 create_debug_port u_ila_0 probe
 set_property PROBE_TYPE DATA_AND_TRIGGER [get_debug_ports u_ila_0/probe6]
 set_property port_width 1 [get_debug_ports u_ila_0/probe6]

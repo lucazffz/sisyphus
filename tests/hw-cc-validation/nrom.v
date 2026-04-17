@@ -17,10 +17,10 @@ module nrom (
     output ciram_ce_n,
     output ciram_a10
 );
-  localparam LED_DATA_ADDR = 14'h0008;
+  localparam LED_DATA_ADDR = 14'h0000;
 
   wire [7:0] cpu_data_out;
-  wire cpu_d_tx_en;
+  (* mark_debug = "true" *) wire cpu_d_tx_en;
   (* mark_debug = "true" *) wire [7:0] cpu_data_in;
 
   assign cpu_data = cpu_d_tx_en ? cpu_data_out : 8'hzz;
@@ -30,26 +30,55 @@ module nrom (
   assign irq_n = 1;
   assign ciram_ce_n = 1;
   assign ciram_a10 = 0;
-  assign ppu_data_dir= 1;
+  assign ppu_data_dir = 1;
 
-  // Synchronize m2 into gclk domain and detect rising edge.
-  // The 6502 address/control signals are stable before m2 rises and held
-  // through the high phase, so latching on the synchronized rising edge
-  // guarantees the BRAM never sees a transitioning (glitchy) address.
-  reg m2_sync1, m2_sync2, m2_prev;
+  // 3-stage synchronizer for reduced metastability probability.
+  // m2_sync and m2_sync_prev represents the "current" value of m2 but
+  // synchronized to clk. Their values will be updated 3 and 4 clk cycles
+  // after m2 respectively.
+  reg m2_tmp1, m2_tmp2;
+  reg m2_sync, m2_sync_prev;
   always @(posedge gclk) begin
-    m2_sync1 <= m2;
-    m2_sync2 <= m2_sync1;
-    m2_prev  <= m2_sync2;
+    m2_tmp1 <= m2;
+    m2_tmp2 <= m2_tmp1;
+    m2_sync <= m2_tmp2;
+    m2_sync_prev <= m2_sync;
   end
 
-  (* mark_debug = "true" *) wire m2_rising = m2_sync2 & ~m2_prev;
-  (* mark_debug = "true" *) wire m2_falling = m2_prev & ~m2_sync2;
+  // m2 must be held high for GLITCH_FILTER (16) consecutive clk cycles
+  // before the transition is accepted. Addresses are held for the entire
+  // m2 high phase (~301 ns at PAL), so a 160 ns filter delay has ample margin.
+  // 
+  // The falling edge uses the raw sync signal (m2_sync) for timing accuracy —
+  // 6502 write data hold time after m2 falls is minimum 60 ns so we cannot
+  // afford extra delay. The gate on m2_filter ensures we only latch if m2 was
+  // genuinely high (i.e. not a glitch that never cleared the filter).
+  localparam GLITCH_FILTER = 16;  // 160 ns at 100 MHz
+  reg [4:0] m2_count = 0;
+  (* mark_debug = "true" *) reg m2_filter = 0;
+  reg m2_filter_prev = 0;
 
-  (* mark_debug = "true" *) reg [13:0] cpu_addr_lat;
-  (* mark_debug = "true" *) reg cpu_rw_lat;
-  (* mark_debug = "true" *) reg romsel_n_lat;
-  (* mark_debug = "true" *) reg [7:0] cpu_data_in_lat;
+  always @(posedge gclk) begin
+    m2_filter_prev <= m2_filter;
+    if (m2_sync == m2_filter) begin
+      m2_count <= 0;
+    end else begin
+      if (m2_count == GLITCH_FILTER - 1) begin
+        m2_filter <= m2_sync;
+        m2_count  <= 0;
+      end else begin
+        m2_count <= m2_count + 1;
+      end
+    end
+  end
+
+  (* mark_debug = "true" *) wire m2_falling = m2_filter & m2_sync_prev & ~m2_sync;
+  (* mark_debug = "true" *) wire m2_rising = m2_filter & ~m2_filter_prev;
+
+  (* mark_debug = "true" *) reg [7:0] cpu_data_in_lat = 0;
+  (* mark_debug = "true" *) reg [13:0] cpu_addr_lat = 0;
+  (* mark_debug = "true" *) reg romsel_n_lat = 1;
+  (* mark_debug = "true" *) reg cpu_rw_lat = 1;
 
   always @(posedge gclk) begin
     if (m2_rising) begin
@@ -71,7 +100,7 @@ module nrom (
   // memory mapping
   mem #(
       .MEM_DEPTH(16384),
-      .INIT_FILE("test.mem")
+      .INIT_FILE("advanced-store.mem")
   ) prg_mem (
       .clk_a(gclk),
       .addr_a(cpu_addr_lat),

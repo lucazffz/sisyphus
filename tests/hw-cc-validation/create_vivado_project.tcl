@@ -14,7 +14,7 @@ file mkdir $build_dir
 
 create_project $project_name $build_dir -part $part_number -force
 
-add_files nrom.v mem.v $rom_dir/test.mem -fileset [get_filesets sources_1]
+add_files nrom.v mem.v $rom_dir/simple-store.mem $rom_dir/advanced-store.mem -fileset [get_filesets sources_1]
 add_files testbench.v testbench_behav_waveform.wcfg -fileset [get_filesets sim_1]
 add_files constraints.xdc -fileset [get_filesets constrs_1]
 

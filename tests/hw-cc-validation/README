@@ -8,9 +8,11 @@ it is synchornized)
 
 
 IMPORTANT
-all CPU pins (except pins 2, AD2) are high impedence during reset sequence.
-this means that we can use pull-down/pull-up resistors to get stable values
-during reset as to not interfere with cartridge memory
+- all CPU pins (except pins 2, AD2) are high impedence during reset sequence.
+  this means that we can use pull-down/pull-up resistors to get stable values
+  during reset as to not interfere with cartridge memory
+- ensure that cartridge connector has good contact with NES (press down)
+
 
 ISSUES
 - NES will overwrite program code during power-up/reset while signals are undefined
