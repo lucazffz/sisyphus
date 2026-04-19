@@ -7,8 +7,8 @@
 ; (address $8000 to $3FFF) is meant to be used.
 ; The iNES header is directly included in the binary.
 ;
-; The test program will write $55 (01010101) to $8008 and then loop back.
-; $8008, which is initialized to $aa (b10101010), is meant to
+; The test program will write $55 (01010101) to $8000.
+; $8000, which is initialized to $aa (b10101010), is meant to
 ; be connected to 8 leds. The leds will all toggle if the test is successful.
 ;
 ; The values of relevant CPU signals are shown below cycle by cycle. However,
@@ -18,17 +18,17 @@
 ; program execution cycle by cycle:
 ; - 1..7: reset sequence
 ; - 8..9: LDA #$55
-;   -  8: R/W = 1, ROMSEL = 0, DATA = $A9, ADDR = $8000    [Opcode]
-;   -  9: R/W = 1, ROMSEL = 0, DATA = $55, ADDR = $8001    [Operand]
-; - 10..13: STA $8007 (led)
-;   - 10: R/W = 1, ROMSEL = 0, DATA = $8D, ADDR = $8002    [Opcode]
-;   - 11: R/W = 1, ROMSEL = 0, DATA = $07, ADDR = $8003    [Addr low]
-;   - 12: R/W = 1, ROMSEL = 0, DATA = $80, ADDR = $8004    [Addr high]
-;   - 13: R/W = 0, ROMSEL = 0, DATA = $00, ADDR = $8008    [Write]
-; - 14..16: JMP $8000 (start_address)
-;   - 14: R/W = 1, ROMSEL = 0, DATA = $4C, ADDR = $8005    [Opcode]
-;   - 15: R/W = 1, ROMSEL = 0, DATA = $00, ADDR = $8006    [Addr low]
-;   - 16: R/W = 1, ROMSEL = 0, DATA = $80, ADDR = $8007    [Addr high]
+;   -  8: R/W = 1, ROMSEL = 0, DATA = $A9, ADDR = $8001    [Opcode]
+;   -  9: R/W = 1, ROMSEL = 0, DATA = $55, ADDR = $8002    [Operand]
+; - 10..13: STA $8000 (led)
+;   - 10: R/W = 1, ROMSEL = 0, DATA = $8D, ADDR = $8003    [Opcode]
+;   - 11: R/W = 1, ROMSEL = 0, DATA = $00, ADDR = $8004    [Addr low]
+;   - 12: R/W = 1, ROMSEL = 0, DATA = $80, ADDR = $8005    [Addr high]
+;   - 13: R/W = 0, ROMSEL = 0, DATA = $55, ADDR = $8000    [Write]
+; - 14..16: JMP $8001 (start_address)
+;   - 14: R/W = 1, ROMSEL = 0, DATA = $4C, ADDR = $8006    [Opcode]
+;   - 15: R/W = 1, ROMSEL = 0, DATA = $06, ADDR = $8007    [Addr low]
+;   - 16: R/W = 1, ROMSEL = 0, DATA = $80, ADDR = $8008    [Addr high]
 .segment "HEADER"
     .byte "NES", $1a     ; identification
     .byte $01            ; 16 KiB PRG ROM
@@ -41,15 +41,17 @@
     .word start_address  ; $FFFC - reset vector
     .word $ffff          ; $FFFE - unused
 
+.segment "DATA"
+led:
+    .byte $aa
+
 .segment "TEXT"
 start_address:
     lda #$55             ; op: A9, bytes: 2, cycles: 2
     sta led              ; op: 8D, bytes: 3, cycles: 4
-    jmp start_address    ; op: 4C, bytes: 3, cycles: 3
+loop:
+    jmp loop; op: 4C, bytes: 3, cycles: 3
 
-.segment "DATA"
-led:
-    .byte $aa
 
 
 
