@@ -19,12 +19,12 @@ module nrom (
 );
   localparam LED_DATA_ADDR = 14'h0000;
 
-  wire [7:0] cpu_data_out;
-  (* mark_debug = "true" *) wire cpu_d_tx_en;
+  (* mark_debug = "true" *) wire [7:0] cpu_data_out;
   (* mark_debug = "true" *) wire [7:0] cpu_data_in;
+  (* mark_debug = "true" *) wire cpu_d_tx_en;
 
   assign cpu_data = cpu_d_tx_en ? cpu_data_out : 8'hzz;
-  assign cpu_data_in = !cpu_d_tx_en ? cpu_data : 8'h00;
+  assign cpu_data_in = !cpu_d_tx_en ? cpu_data : 8'hcd;
   assign cpu_data_dir = ~cpu_d_tx_en;
 
   assign irq_n = 1;
