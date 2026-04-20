@@ -113,7 +113,7 @@ module nrom (
       .addr_b(LED_DATA_ADDR),
       .data_in_b(8'h00),
       .data_out_b(led),
-      .wr_n_b(1),
+      .wr_n_b(wr_n_a),
       .ce_b(1)
   );
 endmodule
