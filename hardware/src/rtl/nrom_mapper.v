@@ -22,7 +22,7 @@ module nrom_mapper #(
     (* X_INTERFACE_INFO = "user:user:cartridge_rtl:1.1 CARTRIDGE CIRAM_A10"  *) output cartridge_ciram_a10,
 
     // bram_rtl_v_1_0 (master)
-    (* X_INTERFACE_INFO = "xilinx.com:interface:bram_rtl:1.0 BRAM_PRG_ROM ADDR" *) output reg [$clog2(BRAM_PRG_ROM_DEPTH)-1:0] bram_prg_rom_addr,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:bram_rtl:1.0 BRAM_PRG_ROM ADDR" *) output [$clog2(BRAM_PRG_ROM_DEPTH)-1:0] bram_prg_rom_addr,
     (* X_INTERFACE_INFO = "xilinx.com:interface:bram_rtl:1.0 BRAM_PRG_ROM DIN"  *) output [31:0] bram_prg_rom_din,
     (* X_INTERFACE_INFO = "xilinx.com:interface:bram_rtl:1.0 BRAM_PRG_ROM DOUT" *) input  [31:0] bram_prg_rom_dout,
     (* X_INTERFACE_INFO = "xilinx.com:interface:bram_rtl:1.0 BRAM_PRG_ROM CLK"  *) output bram_prg_rom_clk,

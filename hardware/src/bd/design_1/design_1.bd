@@ -1261,8 +1261,8 @@
       "axi_smc": {
         "vlnv": "xilinx.com:ip:smartconnect:1.0",
         "ip_revision": "28",
-        "xci_name": "design_1_axi_smc_1",
-        "xci_path": "ip/design_1_axi_smc_1/design_1_axi_smc_1.xci",
+        "xci_name": "design_1_axi_smc_0",
+        "xci_path": "ip/design_1_axi_smc_0/design_1_axi_smc_0.xci",
         "inst_hier_path": "axi_smc",
         "has_run_ip_tcl": "true",
         "parameters": {
@@ -1512,7 +1512,7 @@
                 "value_src": "strong"
               },
               "FREQ_HZ": {
-                "value": "1e+08",
+                "value": "100000000",
                 "value_src": "strong"
               },
               "HAS_BRESP": {
@@ -1615,7 +1615,7 @@
             "bd_attributes": {
               "TYPE": {
                 "value": "END_POINT",
-                "value_src": "default"
+                "value_src": "auto"
               }
             },
             "hdl_attributes": {
@@ -1815,7 +1815,7 @@
                 "value_src": "strong"
               },
               "FREQ_HZ": {
-                "value": "1e+08",
+                "value": "100000000",
                 "value_src": "strong"
               },
               "HAS_BRESP": {
@@ -1918,7 +1918,7 @@
             "bd_attributes": {
               "TYPE": {
                 "value": "END_POINT",
-                "value_src": "default"
+                "value_src": "auto"
               }
             },
             "hdl_attributes": {
@@ -2195,7 +2195,7 @@
                 "value_src": "strong"
               },
               "FREQ_HZ": {
-                "value": "1e+08",
+                "value": "100000000",
                 "value_src": "strong"
               },
               "HAS_BRESP": {
@@ -2298,7 +2298,7 @@
             "bd_attributes": {
               "TYPE": {
                 "value": "END_POINT",
-                "value_src": "default"
+                "value_src": "auto"
               }
             },
             "hdl_attributes": {
@@ -2315,7 +2315,7 @@
             "direction": "I",
             "parameters": {
               "ASSOCIATED_BUSIF": {
-                "value": "S_AXI_CHR_ROM:S_AXI_CTRL:S_AXI_PRG_ROM",
+                "value": "S_AXI_CHR_ROM:S_AXI_PRG_ROM:S_AXI_CTRL",
                 "value_src": "strong"
               },
               "ASSOCIATED_RESET": {
@@ -2327,7 +2327,7 @@
                 "value_src": "strong"
               },
               "FREQ_HZ": {
-                "value": "1e+08",
+                "value": "100000000",
                 "value_src": "strong"
               },
               "FREQ_TOLERANCE_HZ": {
@@ -2376,7 +2376,7 @@
         "variant_info": {
           "nrom.bd": {
             "scoped_diagram": "nrom_inst_3.bd",
-            "design_checksum": "0xA8A85C217E83B698",
+            "design_checksum": "0x186D3F597E83B698",
             "ref_name": "nrom",
             "ref_subinst_path": "design_1nrom_3",
             "ref_type": "Block Design",
