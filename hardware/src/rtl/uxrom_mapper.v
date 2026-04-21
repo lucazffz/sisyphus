@@ -74,7 +74,7 @@ module uxrom_mapper #(
   reg [7:0] bank_select;
 
   always @(negedge cartridge_m2) begin
-    if (cpu_d_tx_en) bank_select <= cpu_d_in;
+    if (~cartridge_romsel_n & ~cartridge_cpu_rw) bank_select <= cpu_d_in;
   end
 
   wire [3:0] fixed_bank    = bank_size ? 4'b0111 : 4'b1111;
