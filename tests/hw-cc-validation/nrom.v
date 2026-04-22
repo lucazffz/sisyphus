@@ -3,7 +3,7 @@
 module nrom #(
     parameter PRG_MEM_INIT_FILE = "",
     parameter CHR_MEM_INIT_FILE = "",
-    parameter LED_DATA_ADDR = 14'h0000,
+    parameter LED_DATA_ADDR = 15'h0000,
     parameter LED_DATA_WRITABLE = 1,
     parameter PRG_MEM_CAP = 0  // 0: 16KiB, 1: 32KiB (needed for mirroring)
 ) (
@@ -176,7 +176,7 @@ module nrom #(
   assign ppu_d_tx_en = ~ppu_rd_n_sync & ~ppu_addr_lat[13];
   // assign ciram_ce_n  = ~ppu_addr[13];
   // assign ciram_a10   = ppu_addr[10];  // vertical mirroring
-  assign ciram_ce_n  = 1;
+  assign ciram_ce_n  = 0;
   assign ciram_a10   = 0;
 
   (* mark_debug = "true" *) reg [7:0] cpu_data_in_lat = 0;

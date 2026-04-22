@@ -12,16 +12,16 @@
    </db_ref_list>
    <zoom_setting>
       <ZoomStartTime time="0.000 ns"></ZoomStartTime>
-      <ZoomEndTime time="706.508 ns"></ZoomEndTime>
-      <Cursor1Time time="94.000 ns"></Cursor1Time>
+      <ZoomEndTime time="1,538.974 ns"></ZoomEndTime>
+      <Cursor1Time time="664.000 ns"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
-      <NameColumnWidth column_width="179"></NameColumnWidth>
+      <NameColumnWidth column_width="175"></NameColumnWidth>
       <ValueColumnWidth column_width="61"></ValueColumnWidth>
    </column_width_setting>
    <WVObjectSize size="13" />
    <wave_markers>
-      <marker label="" time="282000" />
+      <marker label="" time="852000" />
    </wave_markers>
    <wvobject type="logic" fp_name="/testbench_ppu/dut/gclk">
       <obj_property name="ElementShortName">gclk</obj_property>
@@ -42,10 +42,6 @@
       <wvobject type="logic" fp_name="/testbench_ppu/dut/ppu_rd_assert">
          <obj_property name="ElementShortName">ppu_rd_assert</obj_property>
          <obj_property name="ObjectShortName">ppu_rd_assert</obj_property>
-      </wvobject>
-      <wvobject type="logic" fp_name="/testbench_ppu/dut/ppu_rd_deassert">
-         <obj_property name="ElementShortName">ppu_rd_deassert</obj_property>
-         <obj_property name="ObjectShortName">ppu_rd_deassert</obj_property>
       </wvobject>
       <wvobject type="array" fp_name="/testbench_ppu/dut/ppu_rd_n_count">
          <obj_property name="ElementShortName">ppu_rd_n_count[3:0]</obj_property>
@@ -86,10 +82,6 @@
       <wvobject type="logic" fp_name="/testbench_ppu/dut/ppu_wr_assert">
          <obj_property name="ElementShortName">ppu_wr_assert</obj_property>
          <obj_property name="ObjectShortName">ppu_wr_assert</obj_property>
-      </wvobject>
-      <wvobject type="logic" fp_name="/testbench_ppu/dut/ppu_wr_deassert">
-         <obj_property name="ElementShortName">ppu_wr_deassert</obj_property>
-         <obj_property name="ObjectShortName">ppu_wr_deassert</obj_property>
       </wvobject>
       <wvobject type="array" fp_name="/testbench_ppu/dut/ppu_wr_n_count">
          <obj_property name="ElementShortName">ppu_wr_n_count[3:0]</obj_property>
