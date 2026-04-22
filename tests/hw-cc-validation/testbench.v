@@ -121,7 +121,7 @@ module testbench;
 
     #100;  // power-on stabilization
 
-    // FIX: any assignment delays in between cpu_cycle_t invocations will
+    // NOTE: any assignment delays in between cpu_cycle_t invocations will
     // fuck up the timing
 
     $display("--- Reset sequence ---");
@@ -150,15 +150,15 @@ module testbench;
     // cycle 13: write $55 to $8000, cpu_rw=0
     cpu_cycle_t(13, 16'h8000, 0, 8'h55, 0, 8'hxx);
 
-    // check LED output reflects the write
-    if (led === 8'h55) $display("PASS  led=%02h after write", led);
-    else $display("FAIL  led=%02h after write (expected 55)", led);
-
     // JMP $8006 (loop)  (cycles 14-16)
     $display("--- JMP loop ---");
     cpu_cycle_t(14, 16'h8006, 1, 8'hxx, 1, 8'h4c);  // opcode
     cpu_cycle_t(15, 16'h8007, 1, 8'hxx, 1, 8'h06);  // addr low
     cpu_cycle_t(16, 16'h8008, 1, 8'hxx, 1, 8'h80);  // addr high
+
+    // check LED output reflects the write
+    if (led === 8'h55) $display("PASS  led=%02h after write", led);
+    else $display("FAIL  led=%02h after write (expected 55)", led);
 
     #500;
     $display("=== simulation complete ===");
