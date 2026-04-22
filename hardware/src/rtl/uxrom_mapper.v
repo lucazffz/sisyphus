@@ -65,26 +65,22 @@ module uxrom_mapper #(
   assign cpu_d_dir = ~cpu_d_tx_en;
   assign ppu_d_dir = ~ppu_d_tx_en;
 
-  // PRG ROM MEMORY
-  wire [ 1:0] prg_byte_offset = cartridge_cpu_a[1:0];
-  wire [ 7:0] prg_target_byte = bram_prg_rom_dout >> (prg_byte_offset * 8);
-
 //Banking
 
   reg [7:0] bank_select;
 
-  always @(negedge cartridge_m2) begin
+  always @(posedge cartridge_m2) begin
     if (~cartridge_romsel_n & ~cartridge_cpu_rw) bank_select <= cpu_d_in;
   end
 
   wire [3:0] fixed_bank    = bank_size ? 4'b0111 : 4'b1111;
   wire [3:0] selected_bank = cartridge_cpu_a[13] ? fixed_bank : bank_select[3:0];
-  wire [17:0] prg_word_addr = {selected_bank, cartridge_cpu_a[13:0]}; // 4 + 14 = 18
 
 //Offsets
   wire [1:0] prg_byte_offset = cartridge_cpu_a[1:0];
   wire [7:0] prg_target_byte = bram_prg_rom_dout >> (prg_byte_offset * 8);
 
+  assign bram_pgr_rom_addr = {selected_bank, cartridge_cpu_a[13:0]}; // 4 + 14 = 18
   assign bram_prg_rom_clk = aclk;
   assign bram_prg_rom_rst = 0;
   assign bram_prg_rom_en = en;
