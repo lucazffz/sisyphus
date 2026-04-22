@@ -1,11 +1,17 @@
 `timescale 1ns / 1ps
 
-module nrom (
+module nrom #(
+    parameter PRG_MEM_INIT_FILE = "",
+    parameter CHR_MEM_INIT_FILE = "",
+    parameter LED_DATA_ADDR = 14'h0000,
+    parameter LED_DATA_WRITABLE = 1,
+    parameter PRG_MEM_CAP = 0  // 0: 16KiB, 1: 32KiB (needed for mirroring)
+) (
     input gclk,
 
     inout [7:0] cpu_data,
     (* mark_debug = "true" *) input m2,
-    (* mark_debug = "true" *) input [13:0] cpu_addr,
+    (* mark_debug = "true" *) input [14:0] cpu_addr,
     (* mark_debug = "true" *) input cpu_rw,
     (* mark_debug = "true" *) input romsel_n,
 
@@ -24,7 +30,6 @@ module nrom (
     output ciram_ce_n,
     output ciram_a10
 );
-  localparam LED_DATA_ADDR = 14'h0000;
 
   (* mark_debug = "true" *) wire [7:0] cpu_data_out;
   (* mark_debug = "true" *) wire [7:0] cpu_data_in;
@@ -116,8 +121,8 @@ module nrom (
     end
   end
 
-  (* mark_debug = "true" *)wire ppu_wr_assert = ppu_wr_n_filter_prev & ~ppu_wr_n_filter;
-  (* mark_debug = "true" *)wire ppu_wr_deassert = ~ppu_wr_n_filter & ~ppu_wr_n_sync_prev & ppu_wr_n_sync;
+  (* mark_debug = "true" *) wire ppu_wr_assert = ppu_wr_n_filter_prev & ~ppu_wr_n_filter;
+  // (* mark_debug = "true" *)wire ppu_wr_deassert = ~ppu_wr_n_filter & ~ppu_wr_n_sync_prev & ppu_wr_n_sync;
 
   // ppu_rd_n 3-stage synchronizer
   reg ppu_rd_n_tmp1, ppu_rd_n_tmp2;
@@ -148,32 +153,34 @@ module nrom (
   end
 
   (* mark_debug = "true" *) wire ppu_rd_assert = ppu_rd_n_filter_prev & ~ppu_rd_n_filter;
-  (* mark_debug = "true" *) wire ppu_rd_deassert = ~ppu_rd_n_filter & ~ppu_rd_n_sync_prev & ppu_rd_n_sync;
+  // (* mark_debug = "true" *) wire ppu_rd_deassert = ~ppu_rd_n_filter & ~ppu_rd_n_sync_prev & ppu_rd_n_sync;
 
+  reg ppu_addr_latched = 0;
+  reg ppu_data_in_latched = 0;
   (* mark_debug = "true" *) reg [7:0] ppu_data_in_lat = 0;
   (* mark_debug = "true" *) reg [13:0] ppu_addr_lat = 0;
 
   always @(posedge gclk) begin
-    if (ppu_wr_assert) begin
+    if (ppu_wr_assert | ppu_rd_assert) begin
+      ppu_addr_latched <= 1;
       ppu_addr_lat <= ppu_addr;
     end
 
-    if (ppu_wr_deassert) begin
+    if (ppu_addr_latched) begin
+      ppu_addr_latched <= 0;
+      ppu_data_in_latched <= 1;
       ppu_data_in_lat <= ppu_data_in;
     end
-      
-    if (ppu_rd_assert) begin
-      ppu_addr_lat <= ppu_addr;
-    end
-
   end
 
-  assign ppu_d_tx_en = ~ppu_rd_n_filter & ~ppu_addr_lat[13];
-  assign ciram_ce_n  = ~ppu_addr[13];
-  assign ciram_a10   = ppu_addr[10];  // vertical mirroring
+  assign ppu_d_tx_en = ~ppu_rd_n_sync & ~ppu_addr_lat[13];
+  // assign ciram_ce_n  = ~ppu_addr[13];
+  // assign ciram_a10   = ppu_addr[10];  // vertical mirroring
+  assign ciram_ce_n  = 1;
+  assign ciram_a10   = 0;
 
   (* mark_debug = "true" *) reg [7:0] cpu_data_in_lat = 0;
-  (* mark_debug = "true" *) reg [13:0] cpu_addr_lat = 0;
+  (* mark_debug = "true" *) reg [14:0] cpu_addr_lat = 0;
   (* mark_debug = "true" *) reg romsel_n_lat = 1;
   (* mark_debug = "true" *) reg cpu_rw_lat = 1;
 
@@ -192,15 +199,15 @@ module nrom (
   assign cpu_d_tx_en = ~romsel_n_lat & cpu_rw_lat;
 
   // possible to write to LED_DATA_ADDR only
-  wire wr_n_a = (cpu_addr_lat == LED_DATA_ADDR ? 0 : 1) | cpu_rw_lat;
+  wire wr_n_a = ~(cpu_addr_lat[13:0] == LED_DATA_ADDR && LED_DATA_WRITABLE && !cpu_rw_lat);
 
   // memory mapping
   mem #(
-      .MEM_DEPTH(16384),
-      .INIT_FILE("advanced-store.mem")
+      .MEM_DEPTH(32768),
+      .INIT_FILE(PRG_MEM_INIT_FILE)
   ) prg_mem (
       .clk_a(gclk),
-      .addr_a(cpu_addr_lat),
+      .addr_a(PRG_MEM_CAP ? cpu_addr_lat : cpu_addr_lat[13:0]),
       .data_in_a(cpu_data_in_lat),
       .data_out_a(cpu_data_out),
       .wr_n_a(wr_n_a),
@@ -216,7 +223,7 @@ module nrom (
 
   mem #(
       .MEM_DEPTH(8192),
-      .INIT_FILE("")
+      .INIT_FILE(CHR_MEM_INIT_FILE)
   ) chr_mem (
       .clk_a(gclk),
       .addr_a(ppu_addr_lat),
