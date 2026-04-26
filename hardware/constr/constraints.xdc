@@ -78,12 +78,12 @@
 # ----------------------------------------------------------------------------
 # Clock Source - Bank 13
 # ----------------------------------------------------------------------------
-create_clock -period 10.000 -name gclk -waveform {0.000 5.000} [get_ports gclk]
-set_property PACKAGE_PIN Y9 [get_ports gclk]
+#create_clock -period 10.000 -name gclk -waveform {0.000 5.000} [get_ports gclk]
+#set_property PACKAGE_PIN Y9 [get_ports gclk]
 
 # ----------------------------------------------------------------------------
-# JA Pmod - Bank 13 
-# ---------------------------------------------------------------------------- 
+# JA Pmod - Bank 13
+# ----------------------------------------------------------------------------
 #set_property PACKAGE_PIN Y11  [get_ports {irq_n}];  # "JA1"
 #set_property PACKAGE_PIN AA11 [get_ports {ciram_ce_n}];  # "JA2"
 #set_property PACKAGE_PIN Y10  [get_ports {ciram_a10}];  # "JA3"
@@ -172,14 +172,14 @@ set_property PACKAGE_PIN Y9 [get_ports gclk]
 # ----------------------------------------------------------------------------
 # User LEDs - Bank 33
 # ----------------------------------------------------------------------------
-set_property PACKAGE_PIN T22 [get_ports {led[0]}]
-set_property PACKAGE_PIN T21 [get_ports {led[1]}]
-set_property PACKAGE_PIN U22 [get_ports {led[2]}]
-set_property PACKAGE_PIN U21 [get_ports {led[3]}]
-set_property PACKAGE_PIN V22 [get_ports {led[4]}]
-set_property PACKAGE_PIN W22 [get_ports {led[5]}]
-set_property PACKAGE_PIN U19 [get_ports {led[6]}]
 set_property PACKAGE_PIN U14 [get_ports {led[7]}]
+set_property PACKAGE_PIN U19 [get_ports {led[6]}]
+set_property PACKAGE_PIN W22 [get_ports {led[5]}]
+set_property PACKAGE_PIN V22 [get_ports {led[4]}]
+set_property PACKAGE_PIN U21 [get_ports {led[3]}]
+set_property PACKAGE_PIN U22 [get_ports {led[2]}]
+set_property PACKAGE_PIN T21 [get_ports {led[1]}]
+set_property PACKAGE_PIN T22 [get_ports {led[0]}]
 
 # ----------------------------------------------------------------------------
 # VGA Output - Bank 33
@@ -271,37 +271,37 @@ set_property PACKAGE_PIN U14 [get_ports {led[7]}]
 #set_property PACKAGE_PIN M19 [get_ports {FMC_LA00_CC_P}];  # "FMC-LA00_CC_P"
 #set_property PACKAGE_PIN N20 [get_ports {FMC_LA01_CC_N}];  # "FMC-LA01_CC_N"
 #set_property PACKAGE_PIN N19 [get_ports {FMC_LA01_CC_P}];  # "FMC-LA01_CC_P" - corrected 6/6/16 GE
-set_property PACKAGE_PIN P18 [get_ports {cpu_addr[0]}];  # "FMC-LA02_N"
-set_property PACKAGE_PIN P17 [get_ports {ppu_data_dir}];  # "FMC-LA02_P"
-set_property PACKAGE_PIN P22 [get_ports {cpu_addr[2]}];  # "FMC-LA03_N"
-set_property PACKAGE_PIN N22 [get_ports {cpu_addr[1]}];  # "FMC-LA03_P"
-set_property PACKAGE_PIN M22 [get_ports {cpu_addr[4]}];  # "FMC-LA04_N"
-set_property PACKAGE_PIN M21 [get_ports {cpu_addr[3]}];  # "FMC-LA04_P"
-set_property PACKAGE_PIN K18 [get_ports {cpu_addr[6]}];  # "FMC-LA05_N"
-set_property PACKAGE_PIN J18 [get_ports {cpu_addr[5]}];  # "FMC-LA05_P"
-set_property PACKAGE_PIN L22 [get_ports {cpu_addr[8]}];  # "FMC-LA06_N"
-set_property PACKAGE_PIN L21 [get_ports {cpu_addr[7]}];  # "FMC-LA06_P"
-set_property PACKAGE_PIN T17 [get_ports {cpu_addr[10]}];  # "FMC-LA07_N"
-set_property PACKAGE_PIN T16 [get_ports {cpu_addr[9]}];  # "FMC-LA07_P"
-set_property PACKAGE_PIN J22 [get_ports {cpu_addr[12]}];  # "FMC-LA08_N"
-set_property PACKAGE_PIN J21 [get_ports {cpu_addr[11]}];  # "FMC-LA08_P"
-set_property PACKAGE_PIN R21 [get_ports {cpu_addr[14]}];  # "FMC-LA09_N"
-set_property PACKAGE_PIN R20 [get_ports {cpu_addr[13]}];  # "FMC-LA09_P"
+set_property PACKAGE_PIN P18 [get_ports {S_CARTRIDGE_RAW_cpu_addr[0]}];  # "FMC-LA02_N"
+set_property PACKAGE_PIN P17 [get_ports ppu_d_dir]
+set_property PACKAGE_PIN P22 [get_ports {S_CARTRIDGE_RAW_cpu_addr[2]}]
+set_property PACKAGE_PIN N22 [get_ports {S_CARTRIDGE_RAW_cpu_addr[1]}]
+set_property PACKAGE_PIN M22 [get_ports {S_CARTRIDGE_RAW_cpu_addr[4]}]
+set_property PACKAGE_PIN M21 [get_ports {S_CARTRIDGE_RAW_cpu_addr[3]}]
+set_property PACKAGE_PIN K18 [get_ports {S_CARTRIDGE_RAW_cpu_addr[6]}]
+set_property PACKAGE_PIN J18 [get_ports {S_CARTRIDGE_RAW_cpu_addr[5]}]
+set_property PACKAGE_PIN L22 [get_ports {S_CARTRIDGE_RAW_cpu_addr[8]}]
+set_property PACKAGE_PIN L21 [get_ports {S_CARTRIDGE_RAW_cpu_addr[7]}]
+set_property PACKAGE_PIN T17 [get_ports {S_CARTRIDGE_RAW_cpu_addr[10]}]
+set_property PACKAGE_PIN T16 [get_ports {S_CARTRIDGE_RAW_cpu_addr[9]}]
+set_property PACKAGE_PIN J22 [get_ports {S_CARTRIDGE_RAW_cpu_addr[12]}]
+set_property PACKAGE_PIN J21 [get_ports {S_CARTRIDGE_RAW_cpu_addr[11]}]
+set_property PACKAGE_PIN R21 [get_ports {S_CARTRIDGE_RAW_cpu_addr[14]}]
+set_property PACKAGE_PIN R20 [get_ports {S_CARTRIDGE_RAW_cpu_addr[13]}]
 
-set_property PACKAGE_PIN T19 [get_ports {ppu_addr[12]}];  # "FMC-LA10_N"
-set_property PACKAGE_PIN R19 [get_ports {ppu_addr[13]}];  # "FMC-LA10_P"
-set_property PACKAGE_PIN N18 [get_ports {ppu_addr[10]}];  # "FMC-LA11_N"
-set_property PACKAGE_PIN N17 [get_ports {ppu_addr[11]}];  # "FMC-LA11_P"
-set_property PACKAGE_PIN P21 [get_ports {ppu_addr[8]}];  # "FMC-LA12_N"
-set_property PACKAGE_PIN P20 [get_ports {ppu_addr[9]}];  # "FMC-LA12_P"
-set_property PACKAGE_PIN M17 [get_ports {ppu_addr[6]}];  # "FMC-LA13_N"
-set_property PACKAGE_PIN L17 [get_ports {ppu_addr[7]}];  # "FMC-LA13_P"
-set_property PACKAGE_PIN K20 [get_ports {ppu_addr[4]}];  # "FMC-LA14_N"
-set_property PACKAGE_PIN K19 [get_ports {ppu_addr[5]}];  # "FMC-LA14_P"
-set_property PACKAGE_PIN J17 [get_ports {ppu_addr[2]}];  # "FMC-LA15_N"
-set_property PACKAGE_PIN J16 [get_ports {ppu_addr[3]}];  # "FMC-LA15_P"
-set_property PACKAGE_PIN K21 [get_ports {ppu_addr[0]}];  # "FMC-LA16_N"
-set_property PACKAGE_PIN J20 [get_ports {ppu_addr[1]}];  # "FMC-LA16_P"
+set_property PACKAGE_PIN T19 [get_ports {S_CARTRIDGE_RAW_ppu_addr[12]}]
+set_property PACKAGE_PIN R19 [get_ports {S_CARTRIDGE_RAW_ppu_addr[13]}];  # "FMC-LA10_P"
+set_property PACKAGE_PIN N18 [get_ports {S_CARTRIDGE_RAW_ppu_addr[10]}]
+set_property PACKAGE_PIN N17 [get_ports {S_CARTRIDGE_RAW_ppu_addr[11]}]
+set_property PACKAGE_PIN P21 [get_ports {S_CARTRIDGE_RAW_ppu_addr[8]}]
+set_property PACKAGE_PIN P20 [get_ports {S_CARTRIDGE_RAW_ppu_addr[9]}]
+set_property PACKAGE_PIN M17 [get_ports {S_CARTRIDGE_RAW_ppu_addr[6]}]
+set_property PACKAGE_PIN L17 [get_ports {S_CARTRIDGE_RAW_ppu_addr[7]}]
+set_property PACKAGE_PIN K20 [get_ports {S_CARTRIDGE_RAW_ppu_addr[4]}]
+set_property PACKAGE_PIN K19 [get_ports {S_CARTRIDGE_RAW_ppu_addr[5]}]
+set_property PACKAGE_PIN J17 [get_ports {S_CARTRIDGE_RAW_ppu_addr[2]}]
+set_property PACKAGE_PIN J16 [get_ports {S_CARTRIDGE_RAW_ppu_addr[3]}]
+set_property PACKAGE_PIN K21 [get_ports {S_CARTRIDGE_RAW_ppu_addr[0]}]
+set_property PACKAGE_PIN J20 [get_ports {S_CARTRIDGE_RAW_ppu_addr[1]}]
 
 ## ----------------------------------------------------------------------------
 ## FMC Expansion Connector - Bank 35
@@ -312,32 +312,32 @@ set_property PACKAGE_PIN J20 [get_ports {ppu_addr[1]}];  # "FMC-LA16_P"
 #set_property PACKAGE_PIN B19 [get_ports {FMC_LA17_CC_P}];  # "FMC-LA17_CC_P"
 #set_property PACKAGE_PIN C20 [get_ports {FMC_LA18_CC_N}];  # "FMC-LA18_CC_N"
 #set_property PACKAGE_PIN D20 [get_ports {FMC_LA18_CC_P}];  # "FMC-LA18_CC_P"
-set_property PACKAGE_PIN G16 [get_ports {irq_n}];  # "FMC-LA19_N"
-set_property PACKAGE_PIN G15 [get_ports {cpu_data_dir}];  # "FMC-LA19_P"
-set_property PACKAGE_PIN G21 [get_ports {cpu_data[1]}];  # "FMC-LA20_N"
-set_property PACKAGE_PIN G20 [get_ports {cpu_data[0]}];  # "FMC-LA20_P"
-set_property PACKAGE_PIN E20 [get_ports {cpu_data[3]}];  # "FMC-LA21_N"
-set_property PACKAGE_PIN E19 [get_ports {cpu_data[2]}];  # "FMC-LA21_P"
-set_property PACKAGE_PIN F19 [get_ports {cpu_data[5]}];  # "FMC-LA22_N"
-set_property PACKAGE_PIN G19 [get_ports {cpu_data[4]}];  # "FMC-LA22_P"
-set_property PACKAGE_PIN D15 [get_ports {cpu_data[7]}];  # "FMC-LA23_N"
-set_property PACKAGE_PIN E15 [get_ports {cpu_data[6]}];  # "FMC-LA23_P"
-set_property PACKAGE_PIN A19 [get_ports {ppu_data[1]}];  # "FMC-LA24_N"
-set_property PACKAGE_PIN A18 [get_ports {ppu_data[0]}];  # "FMC-LA24_P"
-set_property PACKAGE_PIN C22 [get_ports {ppu_data[3]}];  # "FMC-LA25_N"
-set_property PACKAGE_PIN D22 [get_ports {ppu_data[2]}];  # "FMC-LA25_P"
-set_property PACKAGE_PIN E18 [get_ports {ppu_data[5]}];  # "FMC-LA26_N"
-set_property PACKAGE_PIN F18 [get_ports {ppu_data[4]}];  # "FMC-LA26_P"
-set_property PACKAGE_PIN D21 [get_ports {ppu_data[7]}];  # "FMC-LA27_N"
-set_property PACKAGE_PIN E21 [get_ports {ppu_data[6]}];  # "FMC-LA27_P"
-set_property PACKAGE_PIN A17 [get_ports {ciram_ce_n}];  # "FMC-LA28_N"
-set_property PACKAGE_PIN A16 [get_ports {ciram_a10}];  # "FMC-LA28_P"
-set_property PACKAGE_PIN C18 [get_ports {system_clk}];  # "FMC-LA29_N"
-set_property PACKAGE_PIN C17 [get_ports {cpu_rw}];  # "FMC-LA29_P"
-set_property PACKAGE_PIN B15 [get_ports {ppu_wr_n}];  # "FMC-LA30_N"
-set_property PACKAGE_PIN C15 [get_ports {m2}];  # "FMC-LA30_P"
-set_property PACKAGE_PIN B17 [get_ports {ppu_rd_n}];  # "FMC-LA31_N"
-set_property PACKAGE_PIN B16 [get_ports {romsel_n}];  # "FMC-LA31_P"
+set_property PACKAGE_PIN G16 [get_ports S_CARTRIDGE_RAW_irq_n]
+set_property PACKAGE_PIN G15 [get_ports cpu_d_dir]
+set_property PACKAGE_PIN G21 [get_ports {S_CARTRIDGE_RAW_cpu_data[1]}]
+set_property PACKAGE_PIN G20 [get_ports {S_CARTRIDGE_RAW_cpu_data[0]}]
+set_property PACKAGE_PIN E20 [get_ports {S_CARTRIDGE_RAW_cpu_data[3]}]
+set_property PACKAGE_PIN E19 [get_ports {S_CARTRIDGE_RAW_cpu_data[2]}]
+set_property PACKAGE_PIN F19 [get_ports {S_CARTRIDGE_RAW_cpu_data[5]}]
+set_property PACKAGE_PIN G19 [get_ports {S_CARTRIDGE_RAW_cpu_data[4]}]
+set_property PACKAGE_PIN D15 [get_ports {S_CARTRIDGE_RAW_cpu_data[7]}]
+set_property PACKAGE_PIN E15 [get_ports {S_CARTRIDGE_RAW_cpu_data[6]}]
+set_property PACKAGE_PIN A19 [get_ports {S_CARTRIDGE_RAW_ppu_data[1]}]
+set_property PACKAGE_PIN A18 [get_ports {S_CARTRIDGE_RAW_ppu_data[0]}]
+set_property PACKAGE_PIN C22 [get_ports {S_CARTRIDGE_RAW_ppu_data[3]}]
+set_property PACKAGE_PIN D22 [get_ports {S_CARTRIDGE_RAW_ppu_data[2]}]
+set_property PACKAGE_PIN E18 [get_ports {S_CARTRIDGE_RAW_ppu_data[5]}]
+set_property PACKAGE_PIN F18 [get_ports {S_CARTRIDGE_RAW_ppu_data[4]}]
+set_property PACKAGE_PIN D21 [get_ports {S_CARTRIDGE_RAW_ppu_data[7]}]
+set_property PACKAGE_PIN E21 [get_ports {S_CARTRIDGE_RAW_ppu_data[6]}]
+set_property PACKAGE_PIN A17 [get_ports S_CARTRIDGE_RAW_ciram_ce_n]
+set_property PACKAGE_PIN A16 [get_ports S_CARTRIDGE_RAW_ciram_a10]
+set_property PACKAGE_PIN C18 [get_ports S_CARTRIDGE_RAW_system_clk]
+set_property PACKAGE_PIN C17 [get_ports S_CARTRIDGE_RAW_cpu_rw]
+set_property PACKAGE_PIN B15 [get_ports S_CARTRIDGE_RAW_ppu_wr_n]
+set_property PACKAGE_PIN C15 [get_ports S_CARTRIDGE_RAW_m2]
+set_property PACKAGE_PIN B17 [get_ports S_CARTRIDGE_RAW_ppu_rd_n]
+set_property PACKAGE_PIN B16 [get_ports S_CARTRIDGE_RAW_romsel_n]
 #set_property PACKAGE_PIN A22 [get_ports {FMC_LA32_N}];  # "FMC-LA32_N"
 #set_property PACKAGE_PIN A21 [get_ports {FMC_LA32_P}];  # "FMC-LA32_P"
 #set_property PACKAGE_PIN B22 [get_ports {FMC_LA33_N}];  # "FMC-LA33_N"
@@ -374,3 +374,6 @@ set_property IOSTANDARD LVCMOS33 [get_ports -of_objects [get_iobanks 35]]
 
 # Note that the bank voltage for IO Bank 13 is fixed to 3.3V on ZedBoard.
 set_property IOSTANDARD LVCMOS33 [get_ports -of_objects [get_iobanks 13]]
+
+
+

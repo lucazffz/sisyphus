@@ -47,43 +47,46 @@
 // DO NOT MODIFY THIS FILE.
 
 
-`ifndef cartridge_connector_v1_0
-`define cartridge_connector_v1_0
+`ifndef cartridge_raw_v1_0
+`define cartridge_raw_v1_0
 
-interface cartridge_connector_v1_0();
-  logic m2 = 0;                                         // 
-  logic [7:0] ppu_d = 0;                                // 
-  logic ciram_a10 = 0;                                  // 
-  logic ppu_rd_n = 1;                                   // 
-  logic irq_n = 1;                                      // 
-  logic cpu_rw = 1;                                     // 
-  logic [14:0] cpu_a = 0;                                // 
-  logic [13:0] ppu_a = 0;                                // 
-  logic ppu_a13_n = 1;                                  // 
-  logic ciram_ce_n = 1;                                 // 
-  logic ppu_wr_n = 1;                                   // 
-  logic romsel_n = 1;                                   // 
-  logic [7:0] cpu_d = 0;                                // 
-  logic system_clk = 0;                                 // 
-  logic cic_rst_n = 1;                                  // 
-  logic cic_toPak = 0;                                  // 
-  logic cic_toMb = 0;                                   // 
-  logic cic_clk = 0;                                    // 
+interface cartridge_raw_v1_0();
+  logic M2 = 0;                                         // 
+  logic [7:0] PPU_DATA = 0;                             // 
+  logic CIRAM_A10 = 0;                                  // 
+  logic PPU_RD_N = 1;                                   // 
+  logic IRQ_N = 1;                                      // 
+  logic CPU_RW = 1;                                     // 
+  logic [14:0] CPU_ADDR = 0;                             // 
+  logic [13:0] PPU_ADDR = 0;                             // 
+  logic PPU_A13_N = 1;                                  // 
+  logic CIRAM_CE_N = 1;                                 // 
+  logic PPU_WR_N = 1;                                   // 
+  logic ROMSEL_N = 1;                                   // 
+  logic [7:0] CPU_DATA = 0;                             // 
+  logic SYSTEM_CLK = 0;                                 // 
+  logic CIC_RST_N = 1;                                  // 
+  logic CIC_TOPAK = 0;                                  // 
+  logic CIC_TOMB = 0;                                   // 
+  logic CIC_CLK = 0;                                    // 
+  logic [9:0] EXP = 0;                                  // 
 
   modport MASTER (
-    input ciram_a10, irq_n, ciram_ce_n, cic_toMb, 
-    output m2, ppu_d, ppu_rd_n, cpu_rw, cpu_a, ppu_a, ppu_a13_n, ppu_wr_n, romsel_n, cpu_d, system_clk, cic_rst_n, cic_toPak, cic_clk
+    input CIRAM_A10, IRQ_N, CIRAM_CE_N, CIC_TOMB, EXP, 
+    output M2, PPU_RD_N, CPU_RW, CPU_ADDR, PPU_ADDR, PPU_A13_N, PPU_WR_N, ROMSEL_N, SYSTEM_CLK, CIC_RST_N, CIC_TOPAK, CIC_CLK, 
+    inout PPU_DATA, CPU_DATA
     );
 
   modport SLAVE (
-    input m2, ppu_d, ppu_rd_n, cpu_rw, cpu_a, ppu_a, ppu_a13_n, ppu_wr_n, romsel_n, cpu_d, system_clk, cic_rst_n, cic_toPak, cic_clk, 
-    output ciram_a10, irq_n, ciram_ce_n, cic_toMb
+    input M2, PPU_RD_N, CPU_RW, CPU_ADDR, PPU_ADDR, PPU_A13_N, PPU_WR_N, ROMSEL_N, SYSTEM_CLK, CIC_RST_N, CIC_TOPAK, CIC_CLK, 
+    output CIRAM_A10, IRQ_N, CIRAM_CE_N, CIC_TOMB, EXP, 
+    inout PPU_DATA, CPU_DATA
     );
 
   modport MONITOR (
-    input m2, ppu_d, ciram_a10, ppu_rd_n, irq_n, cpu_rw, cpu_a, ppu_a, ppu_a13_n, ciram_ce_n, ppu_wr_n, romsel_n, cpu_d, system_clk, cic_rst_n, cic_toPak, cic_toMb, cic_clk
+    input M2, PPU_DATA, CIRAM_A10, PPU_RD_N, IRQ_N, CPU_RW, CPU_ADDR, PPU_ADDR, PPU_A13_N, CIRAM_CE_N, PPU_WR_N, ROMSEL_N, CPU_DATA, SYSTEM_CLK, CIC_RST_N, CIC_TOPAK, CIC_TOMB, CIC_CLK, EXP
     );
 
-endinterface // cartridge_connector_v1_0
+endinterface // cartridge_raw_v1_0
 
 `endif

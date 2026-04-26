@@ -54,119 +54,119 @@
 
 module design_1_sv (
   (* X_INTERFACE_IGNORE = "true" *)
-  inout wire DDR_cas_n,
+  inout wire DDR_0_cas_n,
   (* X_INTERFACE_IGNORE = "true" *)
-  inout wire DDR_cke,
+  inout wire DDR_0_cke,
   (* X_INTERFACE_IGNORE = "true" *)
-  inout wire DDR_ck_n,
+  inout wire DDR_0_ck_n,
   (* X_INTERFACE_IGNORE = "true" *)
-  inout wire DDR_ck_p,
+  inout wire DDR_0_ck_p,
   (* X_INTERFACE_IGNORE = "true" *)
-  inout wire DDR_cs_n,
+  inout wire DDR_0_cs_n,
   (* X_INTERFACE_IGNORE = "true" *)
-  inout wire DDR_reset_n,
+  inout wire DDR_0_reset_n,
   (* X_INTERFACE_IGNORE = "true" *)
-  inout wire DDR_odt,
+  inout wire DDR_0_odt,
   (* X_INTERFACE_IGNORE = "true" *)
-  inout wire DDR_ras_n,
+  inout wire DDR_0_ras_n,
   (* X_INTERFACE_IGNORE = "true" *)
-  inout wire DDR_we_n,
+  inout wire DDR_0_we_n,
   (* X_INTERFACE_IGNORE = "true" *)
-  inout wire [2:0] DDR_ba,
+  inout wire [2:0] DDR_0_ba,
   (* X_INTERFACE_IGNORE = "true" *)
-  inout wire [14:0] DDR_addr,
+  inout wire [14:0] DDR_0_addr,
   (* X_INTERFACE_IGNORE = "true" *)
-  inout wire [3:0] DDR_dm,
+  inout wire [3:0] DDR_0_dm,
   (* X_INTERFACE_IGNORE = "true" *)
-  inout wire [31:0] DDR_dq,
+  inout wire [31:0] DDR_0_dq,
   (* X_INTERFACE_IGNORE = "true" *)
-  inout wire [3:0] DDR_dqs_n,
+  inout wire [3:0] DDR_0_dqs_n,
   (* X_INTERFACE_IGNORE = "true" *)
-  inout wire [3:0] DDR_dqs_p,
+  inout wire [3:0] DDR_0_dqs_p,
   (* X_INTERFACE_IGNORE = "true" *)
-  inout wire [53:0] FIXED_IO_mio,
+  inout wire [53:0] FIXED_IO_0_mio,
   (* X_INTERFACE_IGNORE = "true" *)
-  inout wire FIXED_IO_ddr_vrn,
+  inout wire FIXED_IO_0_ddr_vrn,
   (* X_INTERFACE_IGNORE = "true" *)
-  inout wire FIXED_IO_ddr_vrp,
+  inout wire FIXED_IO_0_ddr_vrp,
   (* X_INTERFACE_IGNORE = "true" *)
-  inout wire FIXED_IO_ps_srstb,
+  inout wire FIXED_IO_0_ps_srstb,
   (* X_INTERFACE_IGNORE = "true" *)
-  inout wire FIXED_IO_ps_clk,
+  inout wire FIXED_IO_0_ps_clk,
   (* X_INTERFACE_IGNORE = "true" *)
-  inout wire FIXED_IO_ps_porb,
+  inout wire FIXED_IO_0_ps_porb,
   (* X_INTERFACE_IGNORE = "true" *)
-  input wire S_CARTRIDGE_m2,
+  input wire S_CARTRIDGE_RAW_m2,
   (* X_INTERFACE_IGNORE = "true" *)
-  inout wire [7:0] S_CARTRIDGE_ppu_data,
+  inout wire [7:0] S_CARTRIDGE_RAW_ppu_data,
   (* X_INTERFACE_IGNORE = "true" *)
-  output wire S_CARTRIDGE_ciram_a10,
+  output wire S_CARTRIDGE_RAW_ciram_a10,
   (* X_INTERFACE_IGNORE = "true" *)
-  input wire S_CARTRIDGE_ppu_rd_n,
+  input wire S_CARTRIDGE_RAW_ppu_rd_n,
   (* X_INTERFACE_IGNORE = "true" *)
-  output wire S_CARTRIDGE_irq_n,
+  output wire S_CARTRIDGE_RAW_irq_n,
   (* X_INTERFACE_IGNORE = "true" *)
-  input wire S_CARTRIDGE_cpu_rw,
+  input wire S_CARTRIDGE_RAW_cpu_rw,
   (* X_INTERFACE_IGNORE = "true" *)
-  input wire [14:0] S_CARTRIDGE_cpu_addr,
+  input wire [14:0] S_CARTRIDGE_RAW_cpu_addr,
   (* X_INTERFACE_IGNORE = "true" *)
-  input wire [12:0] S_CARTRIDGE_ppu_addr,
+  input wire [13:0] S_CARTRIDGE_RAW_ppu_addr,
   (* X_INTERFACE_IGNORE = "true" *)
-  input wire S_CARTRIDGE_ppu_a13_n,
+  output wire S_CARTRIDGE_RAW_ciram_ce_n,
   (* X_INTERFACE_IGNORE = "true" *)
-  output wire S_CARTRIDGE_ciram_ce_n,
+  input wire S_CARTRIDGE_RAW_ppu_wr_n,
   (* X_INTERFACE_IGNORE = "true" *)
-  input wire S_CARTRIDGE_ppu_wr_n,
+  input wire S_CARTRIDGE_RAW_romsel_n,
   (* X_INTERFACE_IGNORE = "true" *)
-  input wire S_CARTRIDGE_romsel_n,
+  inout wire [7:0] S_CARTRIDGE_RAW_cpu_data,
   (* X_INTERFACE_IGNORE = "true" *)
-  inout wire [7:0] S_CARTRIDGE_cpu_data,
-  (* X_INTERFACE_IGNORE = "true" *)
-  input wire S_CARTRIDGE_system_clk,
+  input wire S_CARTRIDGE_RAW_system_clk,
   (* X_INTERFACE_IGNORE = "true" *)
   output wire cpu_d_dir,
   (* X_INTERFACE_IGNORE = "true" *)
-  output wire ppu_d_dir
+  output wire ppu_d_dir,
+  (* X_INTERFACE_IGNORE = "true" *)
+  output wire [7:0] led
 );
 
   design_1 inst (
-    .DDR_cas_n(DDR_cas_n),
-    .DDR_cke(DDR_cke),
-    .DDR_ck_n(DDR_ck_n),
-    .DDR_ck_p(DDR_ck_p),
-    .DDR_cs_n(DDR_cs_n),
-    .DDR_reset_n(DDR_reset_n),
-    .DDR_odt(DDR_odt),
-    .DDR_ras_n(DDR_ras_n),
-    .DDR_we_n(DDR_we_n),
-    .DDR_ba(DDR_ba),
-    .DDR_addr(DDR_addr),
-    .DDR_dm(DDR_dm),
-    .DDR_dq(DDR_dq),
-    .DDR_dqs_n(DDR_dqs_n),
-    .DDR_dqs_p(DDR_dqs_p),
-    .FIXED_IO_mio(FIXED_IO_mio),
-    .FIXED_IO_ddr_vrn(FIXED_IO_ddr_vrn),
-    .FIXED_IO_ddr_vrp(FIXED_IO_ddr_vrp),
-    .FIXED_IO_ps_srstb(FIXED_IO_ps_srstb),
-    .FIXED_IO_ps_clk(FIXED_IO_ps_clk),
-    .FIXED_IO_ps_porb(FIXED_IO_ps_porb),
-    .S_CARTRIDGE_m2(S_CARTRIDGE_m2),
-    .S_CARTRIDGE_ppu_data(S_CARTRIDGE_ppu_data),
-    .S_CARTRIDGE_ciram_a10(S_CARTRIDGE_ciram_a10),
-    .S_CARTRIDGE_ppu_rd_n(S_CARTRIDGE_ppu_rd_n),
-    .S_CARTRIDGE_irq_n(S_CARTRIDGE_irq_n),
-    .S_CARTRIDGE_cpu_rw(S_CARTRIDGE_cpu_rw),
-    .S_CARTRIDGE_cpu_addr(S_CARTRIDGE_cpu_addr),
-    .S_CARTRIDGE_ppu_addr(S_CARTRIDGE_ppu_addr),
-    .S_CARTRIDGE_ppu_a13_n(S_CARTRIDGE_ppu_a13_n),
-    .S_CARTRIDGE_ciram_ce_n(S_CARTRIDGE_ciram_ce_n),
-    .S_CARTRIDGE_ppu_wr_n(S_CARTRIDGE_ppu_wr_n),
-    .S_CARTRIDGE_romsel_n(S_CARTRIDGE_romsel_n),
-    .S_CARTRIDGE_cpu_data(S_CARTRIDGE_cpu_data),
-    .S_CARTRIDGE_system_clk(S_CARTRIDGE_system_clk),
+    .DDR_0_cas_n(DDR_0_cas_n),
+    .DDR_0_cke(DDR_0_cke),
+    .DDR_0_ck_n(DDR_0_ck_n),
+    .DDR_0_ck_p(DDR_0_ck_p),
+    .DDR_0_cs_n(DDR_0_cs_n),
+    .DDR_0_reset_n(DDR_0_reset_n),
+    .DDR_0_odt(DDR_0_odt),
+    .DDR_0_ras_n(DDR_0_ras_n),
+    .DDR_0_we_n(DDR_0_we_n),
+    .DDR_0_ba(DDR_0_ba),
+    .DDR_0_addr(DDR_0_addr),
+    .DDR_0_dm(DDR_0_dm),
+    .DDR_0_dq(DDR_0_dq),
+    .DDR_0_dqs_n(DDR_0_dqs_n),
+    .DDR_0_dqs_p(DDR_0_dqs_p),
+    .FIXED_IO_0_mio(FIXED_IO_0_mio),
+    .FIXED_IO_0_ddr_vrn(FIXED_IO_0_ddr_vrn),
+    .FIXED_IO_0_ddr_vrp(FIXED_IO_0_ddr_vrp),
+    .FIXED_IO_0_ps_srstb(FIXED_IO_0_ps_srstb),
+    .FIXED_IO_0_ps_clk(FIXED_IO_0_ps_clk),
+    .FIXED_IO_0_ps_porb(FIXED_IO_0_ps_porb),
+    .S_CARTRIDGE_RAW_m2(S_CARTRIDGE_RAW_m2),
+    .S_CARTRIDGE_RAW_ppu_data(S_CARTRIDGE_RAW_ppu_data),
+    .S_CARTRIDGE_RAW_ciram_a10(S_CARTRIDGE_RAW_ciram_a10),
+    .S_CARTRIDGE_RAW_ppu_rd_n(S_CARTRIDGE_RAW_ppu_rd_n),
+    .S_CARTRIDGE_RAW_irq_n(S_CARTRIDGE_RAW_irq_n),
+    .S_CARTRIDGE_RAW_cpu_rw(S_CARTRIDGE_RAW_cpu_rw),
+    .S_CARTRIDGE_RAW_cpu_addr(S_CARTRIDGE_RAW_cpu_addr),
+    .S_CARTRIDGE_RAW_ppu_addr(S_CARTRIDGE_RAW_ppu_addr),
+    .S_CARTRIDGE_RAW_ciram_ce_n(S_CARTRIDGE_RAW_ciram_ce_n),
+    .S_CARTRIDGE_RAW_ppu_wr_n(S_CARTRIDGE_RAW_ppu_wr_n),
+    .S_CARTRIDGE_RAW_romsel_n(S_CARTRIDGE_RAW_romsel_n),
+    .S_CARTRIDGE_RAW_cpu_data(S_CARTRIDGE_RAW_cpu_data),
+    .S_CARTRIDGE_RAW_system_clk(S_CARTRIDGE_RAW_system_clk),
     .cpu_d_dir(cpu_d_dir),
-    .ppu_d_dir(ppu_d_dir)
+    .ppu_d_dir(ppu_d_dir),
+    .led(led)
   );
 
 endmodule

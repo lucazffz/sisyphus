@@ -6,8 +6,8 @@
 # This constraints file is not used in normal top-down synthesis (default flow
 # of Vivado)
 ################################################################################
-create_clock -name S_CARTRIDGE_m2 -period 10 [get_ports S_CARTRIDGE_m2]
-create_clock -name S_CARTRIDGE_system_clk -period 10 [get_ports S_CARTRIDGE_system_clk]
+create_clock -name S_CARTRIDGE_RAW_m2 -period 10 [get_ports S_CARTRIDGE_RAW_m2]
+create_clock -name S_CARTRIDGE_RAW_system_clk -period 10 [get_ports S_CARTRIDGE_RAW_system_clk]
 create_clock -name processing_system7_0_FCLK_CLK0 -period 10 [get_pins processing_system7_0/FCLK_CLK0]
 
 ################################################################################

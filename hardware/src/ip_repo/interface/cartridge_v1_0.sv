@@ -52,37 +52,37 @@
 
 interface cartridge_v1_0();
   logic M2 = 0;                                         // 
-  logic [7:0] PPU_DATA = 0;                             // 
+  logic [7:0] PPU_DATA_IN = 0;                          // 
   logic CIRAM_A10 = 0;                                  // 
   logic PPU_RD_N = 1;                                   // 
   logic IRQ_N = 1;                                      // 
   logic CPU_RW = 1;                                     // 
   logic [14:0] CPU_ADDR = 0;                             // 
   logic [13:0] PPU_ADDR = 0;                             // 
-  logic PPU_A13_N = 1;                                  // 
   logic CIRAM_CE_N = 1;                                 // 
   logic PPU_WR_N = 1;                                   // 
   logic ROMSEL_N = 1;                                   // 
-  logic [7:0] CPU_DATA = 0;                             // 
+  logic [7:0] CPU_DATA_IN = 0;                          // 
   logic SYSTEM_CLK = 0;                                 // 
   logic CIC_RST_N = 1;                                  // 
   logic CIC_TOPAK = 0;                                  // 
   logic CIC_TOMB = 0;                                   // 
   logic CIC_CLK = 0;                                    // 
-  logic [9:0] EXP = 0;                                  // 
+  logic [7:0] PPU_DATA_OUT = 0;                         // 
+  logic [7:0] CPU_DATA_OUT = 0;                         // 
 
   modport MASTER (
-    input CIRAM_A10, IRQ_N, CIRAM_CE_N, CIC_TOMB, EXP, 
-    output M2, PPU_DATA, PPU_RD_N, CPU_RW, CPU_ADDR, PPU_ADDR, PPU_A13_N, PPU_WR_N, ROMSEL_N, CPU_DATA, SYSTEM_CLK, CIC_RST_N, CIC_TOPAK, CIC_CLK
+    input CIRAM_A10, IRQ_N, CIRAM_CE_N, CIC_TOMB, PPU_DATA_OUT, CPU_DATA_OUT, 
+    output M2, PPU_DATA_IN, PPU_RD_N, CPU_RW, CPU_ADDR, PPU_ADDR, PPU_WR_N, ROMSEL_N, CPU_DATA_IN, SYSTEM_CLK, CIC_RST_N, CIC_TOPAK, CIC_CLK
     );
 
   modport SLAVE (
-    input M2, PPU_DATA, PPU_RD_N, CPU_RW, CPU_ADDR, PPU_ADDR, PPU_A13_N, PPU_WR_N, ROMSEL_N, CPU_DATA, SYSTEM_CLK, CIC_RST_N, CIC_TOPAK, CIC_CLK, 
-    output CIRAM_A10, IRQ_N, CIRAM_CE_N, CIC_TOMB, EXP
+    input M2, PPU_DATA_IN, PPU_RD_N, CPU_RW, CPU_ADDR, PPU_ADDR, PPU_WR_N, ROMSEL_N, CPU_DATA_IN, SYSTEM_CLK, CIC_RST_N, CIC_TOPAK, CIC_CLK, 
+    output CIRAM_A10, IRQ_N, CIRAM_CE_N, CIC_TOMB, PPU_DATA_OUT, CPU_DATA_OUT
     );
 
   modport MONITOR (
-    input M2, PPU_DATA, CIRAM_A10, PPU_RD_N, IRQ_N, CPU_RW, CPU_ADDR, PPU_ADDR, PPU_A13_N, CIRAM_CE_N, PPU_WR_N, ROMSEL_N, CPU_DATA, SYSTEM_CLK, CIC_RST_N, CIC_TOPAK, CIC_TOMB, CIC_CLK, EXP
+    input M2, PPU_DATA_IN, CIRAM_A10, PPU_RD_N, IRQ_N, CPU_RW, CPU_ADDR, PPU_ADDR, CIRAM_CE_N, PPU_WR_N, ROMSEL_N, CPU_DATA_IN, SYSTEM_CLK, CIC_RST_N, CIC_TOPAK, CIC_TOMB, CIC_CLK, PPU_DATA_OUT, CPU_DATA_OUT
     );
 
 endinterface // cartridge_v1_0
