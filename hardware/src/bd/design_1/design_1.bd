@@ -6,7 +6,8 @@
       "name": "design_1",
       "rev_ctrl_bd_flag": "RevCtrlBdOff",
       "synth_flow_mode": "Hierarchical",
-      "tool_version": "2025.2"
+      "tool_version": "2025.2",
+      "validated": "true"
     },
     "design_tree": {
       "mapper": "",
@@ -385,6 +386,10 @@
           },
           "LOCK_PROPAGATE": {
             "value": "false"
+          },
+          "TRAINING_MODULE": {
+            "value": "nrom.bd",
+            "value_src": "auto"
           }
         },
         "interface_ports": {
@@ -418,7 +423,7 @@
                 "value_src": "strong"
               },
               "FREQ_HZ": {
-                "value": "100000000",
+                "value": "1e+08",
                 "value_src": "strong"
               },
               "HAS_BRESP": {
@@ -592,10 +597,6 @@
                 "left": "12",
                 "right": "0"
               },
-              "CLK": {
-                "physical_name": "BRAM_CHR_MEM_clk",
-                "direction": "O"
-              },
               "RST": {
                 "physical_name": "BRAM_CHR_MEM_rst",
                 "direction": "O"
@@ -662,10 +663,6 @@
                 "direction": "O",
                 "left": "14",
                 "right": "0"
-              },
-              "CLK": {
-                "physical_name": "BRAM_PRG_MEM_clk",
-                "direction": "O"
               },
               "RST": {
                 "physical_name": "BRAM_PRG_MEM_rst",
@@ -736,10 +733,6 @@
           }
         },
         "ports": {
-          "s_axi_aclk": {
-            "type": "clk",
-            "direction": "I"
-          },
           "mapper_rst": {
             "direction": "I"
           },
@@ -763,7 +756,7 @@
         "variant_info": {
           "nrom.bd": {
             "scoped_diagram": "nrom_inst_3.bd",
-            "design_checksum": "0xF8C1ED03653D0916",
+            "design_checksum": "0x182B57A837A04266",
             "ref_name": "nrom",
             "ref_subinst_path": "design_1nrom_3",
             "ref_type": "Block Design",
@@ -772,7 +765,7 @@
           },
           "uxrom.bd": {
             "scoped_diagram": "uxrom_inst_0.bd",
-            "design_checksum": "0xDFCF15B0B16DE6EC",
+            "design_checksum": "0xA744D627BCECDCBC",
             "ref_name": "uxrom",
             "ref_subinst_path": "design_1_uxrom_0",
             "ref_type": "Block Design",
@@ -2270,10 +2263,11 @@
           "processing_system7_0/FCLK_CLK0",
           "processing_system7_0/M_AXI_GP0_ACLK",
           "smartconnect_0/aclk",
-          "mapper/s_axi_aclk",
           "rst_ps7_0_100M/slowest_sync_clk",
           "axi_bram_ctrl_prg_rom/s_axi_aclk",
-          "axi_bram_ctrl_chr_rom/s_axi_aclk"
+          "axi_bram_ctrl_chr_rom/s_axi_aclk",
+          "axi_bram_ctrl_chr_rom_bram/clkb",
+          "axi_bram_ctrl_prg_rom_bram/clkb"
         ]
       },
       "processing_system7_0_FCLK_RESET0_N": {
@@ -2304,12 +2298,12 @@
               "SEG_axi_bram_ctrl_chr_rom_Mem0": {
                 "address_block": "/axi_bram_ctrl_chr_rom/S_AXI/Mem0",
                 "offset": "0x42000000",
-                "range": "512K"
+                "range": "32K"
               },
               "SEG_axi_bram_ctrl_prg_rom_Mem0": {
                 "address_block": "/axi_bram_ctrl_prg_rom/S_AXI/Mem0",
                 "offset": "0x40000000",
-                "range": "512K"
+                "range": "256K"
               }
             }
           }

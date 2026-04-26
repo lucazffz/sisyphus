@@ -1,7 +1,7 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0xB29E848B11DEF373",
+      "boundary_crc": "0x1BD02133A601E118",
       "device": "xc7z020clg484-1",
       "name": "nrom",
       "rev_ctrl_bd_flag": "RevCtrlBdOff",
@@ -190,10 +190,6 @@
             "left": "12",
             "right": "0"
           },
-          "CLK": {
-            "physical_name": "BRAM_CHR_MEM_clk",
-            "direction": "O"
-          },
           "RST": {
             "physical_name": "BRAM_CHR_MEM_rst",
             "direction": "O"
@@ -255,10 +251,6 @@
             "direction": "O",
             "left": "14",
             "right": "0"
-          },
-          "CLK": {
-            "physical_name": "BRAM_PRG_MEM_clk",
-            "direction": "O"
           },
           "RST": {
             "physical_name": "BRAM_PRG_MEM_rst",
@@ -329,34 +321,6 @@
       }
     },
     "ports": {
-      "s_axi_aclk": {
-        "type": "clk",
-        "direction": "I",
-        "parameters": {
-          "ASSOCIATED_BUSIF": {
-            "value": "S_AXI_CTRL"
-          },
-          "ASSOCIATED_RESET": {
-            "value": "s_axi_aresetn:mapper_rst"
-          },
-          "CLK_DOMAIN": {
-            "value": "nrom_s_axi_aclk",
-            "value_src": "default"
-          },
-          "FREQ_HZ": {
-            "value": "1e+08"
-          },
-          "FREQ_TOLERANCE_HZ": {
-            "value": "0"
-          },
-          "INSERT_VIP": {
-            "value": "0"
-          },
-          "PHASE": {
-            "value": "0.0"
-          }
-        }
-      },
       "cpu_d_tx_en": {
         "direction": "O"
       },
@@ -496,10 +460,6 @@
                 "left": "14",
                 "right": "0"
               },
-              "CLK": {
-                "physical_name": "bram_prg_rom_clk",
-                "direction": "O"
-              },
               "RST": {
                 "physical_name": "bram_prg_rom_rst",
                 "direction": "O"
@@ -539,10 +499,6 @@
                 "left": "12",
                 "right": "0"
               },
-              "CLK": {
-                "physical_name": "bram_chr_rom_clk",
-                "direction": "O"
-              },
               "RST": {
                 "physical_name": "bram_chr_rom_rst",
                 "direction": "O"
@@ -551,24 +507,6 @@
           }
         },
         "ports": {
-          "aclk": {
-            "type": "clk",
-            "direction": "I",
-            "parameters": {
-              "FREQ_HZ": {
-                "value": "1e+08",
-                "value_src": "user_prop"
-              },
-              "PHASE": {
-                "value": "0.0",
-                "value_src": "user_prop"
-              },
-              "CLK_DOMAIN": {
-                "value": "nrom_s_axi_aclk",
-                "value_src": "default_prop"
-              }
-            }
-          },
           "en": {
             "direction": "I"
           },
@@ -637,12 +575,6 @@
         "ports": [
           "nrom_mapper_0/ppu_d_tx_en",
           "ppu_d_tx_en"
-        ]
-      },
-      "s_axi_aclk_1": {
-        "ports": [
-          "s_axi_aclk",
-          "nrom_mapper_0/aclk"
         ]
       }
     },

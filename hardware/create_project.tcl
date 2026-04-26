@@ -59,6 +59,6 @@ update_ip_catalog
 # set bd ./src/bd/design_1/design_1.bd
 make_wrapper -files [get_files design_1.bd] -top -import
 
-set_property target_constrs_file [get_files "$origin_dir/constr/mem_test_led_sw.xdc"] [current_fileset -constrset]
+set_property target_constrs_file [get_files "$origin_dir/constr/constraints.xdc"] [current_fileset -constrset]
 
 puts "Project $project_name created successfully in $build_dir"
