@@ -1,5 +1,5 @@
 {
-  description = "Development environment for the hw-cc-validation test";
+  description = "Development environment for Sisyphus";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
@@ -20,7 +20,7 @@
         ];
 
         shellHook = ''
-          echo "Entered hw-cc-validation environment (cc65, mesen)"'';
+          echo "Entered Sisyphus dev environment (cc65, mesen)"'';
       };
     };
 }
