@@ -355,6 +355,8 @@ nmi:
 	ora #$A0
 	sta oam_tile_s ; saturate
 	; wait until next frame
+	; lda #$80
+	; sta $2000
 	rti
 
 irq:

@@ -1,13 +1,14 @@
 `timescale 1ns / 1ps
 
 module nrom #(
-    parameter PRG_MEM_INIT_FILE = "",
-    parameter CHR_MEM_INIT_FILE = "",
+    parameter PRG_MEM_INIT_FILE = "color-test-prg.mem",
+    parameter CHR_MEM_INIT_FILE = "color-test-chr.mem",
     parameter LED_DATA_ADDR = 15'h0000,
-    parameter LED_DATA_WRITABLE = 1,
-    parameter PRG_MEM_CAP = 0  // 0: 16KiB, 1: 32KiB (needed for mirroring)
+    parameter LED_DATA_WRITABLE = 0,
+    parameter PRG_MEM_CAP = 1 // 0: 16KiB, 1: 32KiB (needed for mirroring)
 ) (
     input gclk,
+    input system_clk,
 
     inout [7:0] cpu_data,
     (* mark_debug = "true" *) input m2,
@@ -57,8 +58,8 @@ module nrom #(
   reg m2_sync, m2_sync_prev;
   always @(posedge gclk) begin
     m2_tmp1 <= m2;
-    m2_tmp2 <= m2_tmp1;
-    m2_sync <= m2_tmp2;
+    // m2_tmp2 <= m2_tmp1;
+    m2_sync <= m2_tmp1;
     m2_sync_prev <= m2_sync;
   end
 
@@ -70,7 +71,7 @@ module nrom #(
   // 6502 write data hold time after m2 falls is minimum 60 ns so we cannot
   // afford extra delay. The gate on m2_filter ensures we only latch if m2 was
   // genuinely high (i.e. not a glitch that never cleared the filter).
-  localparam CPU_GLITCH_FILTER = 16;  // 160 ns at 100 MHz
+  localparam CPU_GLITCH_FILTER = 1;  // 160 ns at 100 MHz
   reg [4:0] m2_count = 0;
   (* mark_debug = "true" *) reg m2_filter = 0;
   reg m2_filter_prev = 0;
@@ -97,12 +98,12 @@ module nrom #(
   reg ppu_wr_n_sync, ppu_wr_n_sync_prev;
   always @(posedge gclk) begin
     ppu_wr_n_tmp1      <= ppu_wr_n;
-    ppu_wr_n_tmp2      <= ppu_wr_n_tmp1;
-    ppu_wr_n_sync      <= ppu_wr_n_tmp2;
+    // ppu_wr_n_tmp2      <= ppu_wr_n_tmp1;
+    ppu_wr_n_sync      <= ppu_wr_n_tmp1;
     ppu_wr_n_sync_prev <= ppu_wr_n_sync;
   end
 
-  localparam PPU_GLITCH_FILTER = 8;  // 80 ns at 100 MHz
+  localparam PPU_GLITCH_FILTER = 1;  // 80 ns at 100 MHz
   reg [3:0] ppu_wr_n_count = 0;
   (* mark_debug = "true" *) reg ppu_wr_n_filter = 1;
   reg ppu_wr_n_filter_prev = 1;
@@ -129,8 +130,8 @@ module nrom #(
   reg ppu_rd_n_sync, ppu_rd_n_sync_prev;
   always @(posedge gclk) begin
     ppu_rd_n_tmp1      <= ppu_rd_n;
-    ppu_rd_n_tmp2      <= ppu_rd_n_tmp1;
-    ppu_rd_n_sync      <= ppu_rd_n_tmp2;
+    // ppu_rd_n_tmp2      <= ppu_rd_n_tmp1;
+    ppu_rd_n_sync      <= ppu_rd_n_tmp1;
     ppu_rd_n_sync_prev <= ppu_rd_n_sync;
   end
 
@@ -173,11 +174,22 @@ module nrom #(
     end
   end
 
-  assign ppu_d_tx_en = ~ppu_rd_n_sync & ~ppu_addr_lat[13];
-  // assign ciram_ce_n  = ~ppu_addr[13];
+  // wire ppu_addr_13_n = ~ppu_addr[13];
+  // reg ppu_addr_13_n_tmp1, ppu_addr_13_n_tmp2;
+  // reg ppu_addr_13_n_sync, ppu_addr_13_n_sync_prev;
+  // always @(posedge gclk) begin
+  //   ppu_addr_13_n_tmp1      <= ppu_addr_13_n;
+  //   // ppu_addr_13_n_tmp2      <= ppu_addr_13_n_tmp1;
+  //   ppu_addr_13_n_sync      <= ppu_addr_13_n_tmp1;
+  //   ppu_addr_13_n_sync_prev <= ppu_addr_13_n_sync;
+  // end
+
+  assign ppu_d_tx_en = ~ppu_rd_n_filter & ~ppu_addr_lat[13];
+  //assign ppu_d_tx_en = 0;
+  assign ciram_ce_n  = ~ppu_addr_lat[13];
   // assign ciram_a10   = ppu_addr[10];  // vertical mirroring
-  assign ciram_ce_n  = 0;
-  assign ciram_a10   = 0;
+  // assign ciram_ce_n  = 0;
+  assign ciram_a10   = ppu_addr_lat[10];
 
   (* mark_debug = "true" *) reg [7:0] cpu_data_in_lat = 0;
   (* mark_debug = "true" *) reg [14:0] cpu_addr_lat = 0;
@@ -196,7 +208,18 @@ module nrom #(
     end
   end
 
-  assign cpu_d_tx_en = ~romsel_n_lat & cpu_rw_lat;
+  reg romsel_n_tmp1, romsel_n_tmp2;
+  reg romsel_n_sync, romsel_n_sync_prev;
+  always @(posedge gclk) begin
+    romsel_n_tmp1      <= romsel_n;
+    // romsel_n_tmp2      <= romsel_n_tmp1;
+    romsel_n_sync      <= romsel_n_tmp1;
+    romsel_n_sync_prev <= romsel_n_sync;
+  end
+
+  assign cpu_d_tx_en = ~romsel_n_sync & cpu_rw_lat & m2_filter;
+  //assign cpu_d_tx_en = ~romsel_n_lat & cpu_rw_lat;
+  //assign cpu_d_tx_en = 0;
 
   // possible to write to LED_DATA_ADDR only
   wire wr_n_a = ~(cpu_addr_lat[13:0] == LED_DATA_ADDR && LED_DATA_WRITABLE && !cpu_rw_lat);

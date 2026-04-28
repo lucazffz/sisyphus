@@ -11,18 +11,15 @@
       </db_ref>
    </db_ref_list>
    <zoom_setting>
-      <ZoomStartTime time="6,421.705 ns"></ZoomStartTime>
-      <ZoomEndTime time="6,821.706 ns"></ZoomEndTime>
-      <Cursor1Time time="6,744.970 ns"></Cursor1Time>
+      <ZoomStartTime time="4,328.067 ns"></ZoomStartTime>
+      <ZoomEndTime time="4,489.668 ns"></ZoomEndTime>
+      <Cursor1Time time="4,365.000 ns"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
-      <NameColumnWidth column_width="191"></NameColumnWidth>
+      <NameColumnWidth column_width="183"></NameColumnWidth>
       <ValueColumnWidth column_width="61"></ValueColumnWidth>
    </column_width_setting>
    <WVObjectSize size="7" />
-   <wave_markers>
-      <marker label="" time="6545000" />
-   </wave_markers>
    <wvobject type="logic" fp_name="/testbench/gclk">
       <obj_property name="ElementShortName">gclk</obj_property>
       <obj_property name="ObjectShortName">gclk</obj_property>
@@ -35,41 +32,13 @@
          <obj_property name="ElementShortName">m2</obj_property>
          <obj_property name="ObjectShortName">m2</obj_property>
       </wvobject>
-      <wvobject type="logic" fp_name="/testbench/dut/m2_tmp1">
-         <obj_property name="ElementShortName">m2_tmp1</obj_property>
-         <obj_property name="ObjectShortName">m2_tmp1</obj_property>
-      </wvobject>
-      <wvobject type="logic" fp_name="/testbench/dut/m2_tmp2">
-         <obj_property name="ElementShortName">m2_tmp2</obj_property>
-         <obj_property name="ObjectShortName">m2_tmp2</obj_property>
-      </wvobject>
       <wvobject type="logic" fp_name="/testbench/dut/m2_sync">
          <obj_property name="ElementShortName">m2_sync</obj_property>
          <obj_property name="ObjectShortName">m2_sync</obj_property>
       </wvobject>
-      <wvobject type="logic" fp_name="/testbench/dut/m2_sync_prev">
-         <obj_property name="ElementShortName">m2_sync_prev</obj_property>
-         <obj_property name="ObjectShortName">m2_sync_prev</obj_property>
-      </wvobject>
-      <wvobject type="logic" fp_name="/testbench/dut/m2_rising">
-         <obj_property name="ElementShortName">m2_rising</obj_property>
-         <obj_property name="ObjectShortName">m2_rising</obj_property>
-      </wvobject>
-      <wvobject type="logic" fp_name="/testbench/dut/m2_falling">
-         <obj_property name="ElementShortName">m2_falling</obj_property>
-         <obj_property name="ObjectShortName">m2_falling</obj_property>
-      </wvobject>
-      <wvobject type="logic" fp_name="/testbench/dut/m2_filter">
-         <obj_property name="ElementShortName">m2_filter</obj_property>
-         <obj_property name="ObjectShortName">m2_filter</obj_property>
-      </wvobject>
-      <wvobject type="logic" fp_name="/testbench/dut/m2_filter_prev">
-         <obj_property name="ElementShortName">m2_filter_prev</obj_property>
-         <obj_property name="ObjectShortName">m2_filter_prev</obj_property>
-      </wvobject>
-      <wvobject type="array" fp_name="/testbench/dut/m2_count">
-         <obj_property name="ElementShortName">m2_count[4:0]</obj_property>
-         <obj_property name="ObjectShortName">m2_count[4:0]</obj_property>
+      <wvobject type="logic" fp_name="/testbench/dut/m2_filt">
+         <obj_property name="ElementShortName">m2_filt</obj_property>
+         <obj_property name="ObjectShortName">m2_filt</obj_property>
       </wvobject>
    </wvobject>
    <wvobject type="logic" fp_name="/testbench/m2">
@@ -81,8 +50,8 @@
       <obj_property name="DisplayName">label</obj_property>
       <obj_property name="isExpanded"></obj_property>
       <wvobject type="array" fp_name="/testbench/dut/cpu_addr_lat">
-         <obj_property name="ElementShortName">cpu_addr_lat[13:0]</obj_property>
-         <obj_property name="ObjectShortName">cpu_addr_lat[13:0]</obj_property>
+         <obj_property name="ElementShortName">cpu_addr_lat[14:0]</obj_property>
+         <obj_property name="ObjectShortName">cpu_addr_lat[14:0]</obj_property>
       </wvobject>
       <wvobject type="array" fp_name="/testbench/cpu_addr">
          <obj_property name="ElementShortName">cpu_addr[13:0]</obj_property>
@@ -122,17 +91,9 @@
          <obj_property name="ElementShortName">cpu_rw</obj_property>
          <obj_property name="ObjectShortName">cpu_rw</obj_property>
       </wvobject>
-      <wvobject type="logic" fp_name="/testbench/dut/cpu_rw_lat">
-         <obj_property name="ElementShortName">cpu_rw_lat</obj_property>
-         <obj_property name="ObjectShortName">cpu_rw_lat</obj_property>
-      </wvobject>
       <wvobject type="logic" fp_name="/testbench/romsel_n">
          <obj_property name="ElementShortName">romsel_n</obj_property>
          <obj_property name="ObjectShortName">romsel_n</obj_property>
-      </wvobject>
-      <wvobject type="logic" fp_name="/testbench/dut/romsel_n_lat">
-         <obj_property name="ElementShortName">romsel_n_lat</obj_property>
-         <obj_property name="ObjectShortName">romsel_n_lat</obj_property>
       </wvobject>
       <wvobject type="logic" fp_name="/testbench/dut/cpu_d_tx_en">
          <obj_property name="ElementShortName">cpu_d_tx_en</obj_property>

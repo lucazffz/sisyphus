@@ -82,8 +82,8 @@ create_clock -period 10.000 -name gclk -waveform {0.000 5.000} [get_ports gclk]
 set_property PACKAGE_PIN Y9 [get_ports gclk]
 
 # ----------------------------------------------------------------------------
-# JA Pmod - Bank 13 
-# ---------------------------------------------------------------------------- 
+# JA Pmod - Bank 13
+# ----------------------------------------------------------------------------
 #set_property PACKAGE_PIN Y11  [get_ports {irq_n}];  # "JA1"
 #set_property PACKAGE_PIN AA11 [get_ports {ciram_ce_n}];  # "JA2"
 #set_property PACKAGE_PIN Y10  [get_ports {ciram_a10}];  # "JA3"
@@ -271,37 +271,37 @@ set_property PACKAGE_PIN U14 [get_ports {led[7]}]
 #set_property PACKAGE_PIN M19 [get_ports {FMC_LA00_CC_P}];  # "FMC-LA00_CC_P"
 #set_property PACKAGE_PIN N20 [get_ports {FMC_LA01_CC_N}];  # "FMC-LA01_CC_N"
 #set_property PACKAGE_PIN N19 [get_ports {FMC_LA01_CC_P}];  # "FMC-LA01_CC_P" - corrected 6/6/16 GE
-set_property PACKAGE_PIN P18 [get_ports {cpu_addr[0]}];  # "FMC-LA02_N"
-set_property PACKAGE_PIN P17 [get_ports {ppu_data_dir}];  # "FMC-LA02_P"
-set_property PACKAGE_PIN P22 [get_ports {cpu_addr[2]}];  # "FMC-LA03_N"
-set_property PACKAGE_PIN N22 [get_ports {cpu_addr[1]}];  # "FMC-LA03_P"
-set_property PACKAGE_PIN M22 [get_ports {cpu_addr[4]}];  # "FMC-LA04_N"
-set_property PACKAGE_PIN M21 [get_ports {cpu_addr[3]}];  # "FMC-LA04_P"
-set_property PACKAGE_PIN K18 [get_ports {cpu_addr[6]}];  # "FMC-LA05_N"
-set_property PACKAGE_PIN J18 [get_ports {cpu_addr[5]}];  # "FMC-LA05_P"
-set_property PACKAGE_PIN L22 [get_ports {cpu_addr[8]}];  # "FMC-LA06_N"
-set_property PACKAGE_PIN L21 [get_ports {cpu_addr[7]}];  # "FMC-LA06_P"
-set_property PACKAGE_PIN T17 [get_ports {cpu_addr[10]}];  # "FMC-LA07_N"
-set_property PACKAGE_PIN T16 [get_ports {cpu_addr[9]}];  # "FMC-LA07_P"
-set_property PACKAGE_PIN J22 [get_ports {cpu_addr[12]}];  # "FMC-LA08_N"
-set_property PACKAGE_PIN J21 [get_ports {cpu_addr[11]}];  # "FMC-LA08_P"
-set_property PACKAGE_PIN R21 [get_ports {cpu_addr[14]}];  # "FMC-LA09_N"
-set_property PACKAGE_PIN R20 [get_ports {cpu_addr[13]}];  # "FMC-LA09_P"
+set_property PACKAGE_PIN P18 [get_ports {cpu_addr[0]}]
+set_property PACKAGE_PIN P17 [get_ports ppu_data_dir]
+set_property PACKAGE_PIN P22 [get_ports {cpu_addr[2]}]
+set_property PACKAGE_PIN N22 [get_ports {cpu_addr[1]}]
+set_property PACKAGE_PIN M22 [get_ports {cpu_addr[4]}]
+set_property PACKAGE_PIN M21 [get_ports {cpu_addr[3]}]
+set_property PACKAGE_PIN K18 [get_ports {cpu_addr[6]}]
+set_property PACKAGE_PIN J18 [get_ports {cpu_addr[5]}]
+set_property PACKAGE_PIN L22 [get_ports {cpu_addr[8]}]
+set_property PACKAGE_PIN L21 [get_ports {cpu_addr[7]}]
+set_property PACKAGE_PIN T17 [get_ports {cpu_addr[10]}]
+set_property PACKAGE_PIN T16 [get_ports {cpu_addr[9]}]
+set_property PACKAGE_PIN J22 [get_ports {cpu_addr[12]}]
+set_property PACKAGE_PIN J21 [get_ports {cpu_addr[11]}]
+set_property PACKAGE_PIN R21 [get_ports {cpu_addr[14]}]
+set_property PACKAGE_PIN R20 [get_ports {cpu_addr[13]}]
 
-set_property PACKAGE_PIN T19 [get_ports {ppu_addr[12]}];  # "FMC-LA10_N"
-set_property PACKAGE_PIN R19 [get_ports {ppu_addr[13]}];  # "FMC-LA10_P"
-set_property PACKAGE_PIN N18 [get_ports {ppu_addr[10]}];  # "FMC-LA11_N"
-set_property PACKAGE_PIN N17 [get_ports {ppu_addr[11]}];  # "FMC-LA11_P"
-set_property PACKAGE_PIN P21 [get_ports {ppu_addr[8]}];  # "FMC-LA12_N"
-set_property PACKAGE_PIN P20 [get_ports {ppu_addr[9]}];  # "FMC-LA12_P"
-set_property PACKAGE_PIN M17 [get_ports {ppu_addr[6]}];  # "FMC-LA13_N"
-set_property PACKAGE_PIN L17 [get_ports {ppu_addr[7]}];  # "FMC-LA13_P"
-set_property PACKAGE_PIN K20 [get_ports {ppu_addr[4]}];  # "FMC-LA14_N"
-set_property PACKAGE_PIN K19 [get_ports {ppu_addr[5]}];  # "FMC-LA14_P"
-set_property PACKAGE_PIN J17 [get_ports {ppu_addr[2]}];  # "FMC-LA15_N"
-set_property PACKAGE_PIN J16 [get_ports {ppu_addr[3]}];  # "FMC-LA15_P"
-set_property PACKAGE_PIN K21 [get_ports {ppu_addr[0]}];  # "FMC-LA16_N"
-set_property PACKAGE_PIN J20 [get_ports {ppu_addr[1]}];  # "FMC-LA16_P"
+set_property PACKAGE_PIN T19 [get_ports {ppu_addr[12]}]
+set_property PACKAGE_PIN R19 [get_ports {ppu_addr[13]}]
+set_property PACKAGE_PIN N18 [get_ports {ppu_addr[10]}]
+set_property PACKAGE_PIN N17 [get_ports {ppu_addr[11]}]
+set_property PACKAGE_PIN P21 [get_ports {ppu_addr[8]}]
+set_property PACKAGE_PIN P20 [get_ports {ppu_addr[9]}]
+set_property PACKAGE_PIN M17 [get_ports {ppu_addr[6]}]
+set_property PACKAGE_PIN L17 [get_ports {ppu_addr[7]}]
+set_property PACKAGE_PIN K20 [get_ports {ppu_addr[4]}]
+set_property PACKAGE_PIN K19 [get_ports {ppu_addr[5]}]
+set_property PACKAGE_PIN J17 [get_ports {ppu_addr[2]}]
+set_property PACKAGE_PIN J16 [get_ports {ppu_addr[3]}]
+set_property PACKAGE_PIN K21 [get_ports {ppu_addr[0]}]
+set_property PACKAGE_PIN J20 [get_ports {ppu_addr[1]}]
 
 ## ----------------------------------------------------------------------------
 ## FMC Expansion Connector - Bank 35
@@ -312,32 +312,32 @@ set_property PACKAGE_PIN J20 [get_ports {ppu_addr[1]}];  # "FMC-LA16_P"
 #set_property PACKAGE_PIN B19 [get_ports {FMC_LA17_CC_P}];  # "FMC-LA17_CC_P"
 #set_property PACKAGE_PIN C20 [get_ports {FMC_LA18_CC_N}];  # "FMC-LA18_CC_N"
 #set_property PACKAGE_PIN D20 [get_ports {FMC_LA18_CC_P}];  # "FMC-LA18_CC_P"
-set_property PACKAGE_PIN G16 [get_ports {irq_n}];  # "FMC-LA19_N"
-set_property PACKAGE_PIN G15 [get_ports {cpu_data_dir}];  # "FMC-LA19_P"
-set_property PACKAGE_PIN G21 [get_ports {cpu_data[1]}];  # "FMC-LA20_N"
-set_property PACKAGE_PIN G20 [get_ports {cpu_data[0]}];  # "FMC-LA20_P"
-set_property PACKAGE_PIN E20 [get_ports {cpu_data[3]}];  # "FMC-LA21_N"
-set_property PACKAGE_PIN E19 [get_ports {cpu_data[2]}];  # "FMC-LA21_P"
-set_property PACKAGE_PIN F19 [get_ports {cpu_data[5]}];  # "FMC-LA22_N"
-set_property PACKAGE_PIN G19 [get_ports {cpu_data[4]}];  # "FMC-LA22_P"
-set_property PACKAGE_PIN D15 [get_ports {cpu_data[7]}];  # "FMC-LA23_N"
-set_property PACKAGE_PIN E15 [get_ports {cpu_data[6]}];  # "FMC-LA23_P"
-set_property PACKAGE_PIN A19 [get_ports {ppu_data[1]}];  # "FMC-LA24_N"
-set_property PACKAGE_PIN A18 [get_ports {ppu_data[0]}];  # "FMC-LA24_P"
-set_property PACKAGE_PIN C22 [get_ports {ppu_data[3]}];  # "FMC-LA25_N"
-set_property PACKAGE_PIN D22 [get_ports {ppu_data[2]}];  # "FMC-LA25_P"
-set_property PACKAGE_PIN E18 [get_ports {ppu_data[5]}];  # "FMC-LA26_N"
-set_property PACKAGE_PIN F18 [get_ports {ppu_data[4]}];  # "FMC-LA26_P"
-set_property PACKAGE_PIN D21 [get_ports {ppu_data[7]}];  # "FMC-LA27_N"
-set_property PACKAGE_PIN E21 [get_ports {ppu_data[6]}];  # "FMC-LA27_P"
-set_property PACKAGE_PIN A17 [get_ports {ciram_ce_n}];  # "FMC-LA28_N"
-set_property PACKAGE_PIN A16 [get_ports {ciram_a10}];  # "FMC-LA28_P"
-set_property PACKAGE_PIN C18 [get_ports {system_clk}];  # "FMC-LA29_N"
-set_property PACKAGE_PIN C17 [get_ports {cpu_rw}];  # "FMC-LA29_P"
-set_property PACKAGE_PIN B15 [get_ports {ppu_wr_n}];  # "FMC-LA30_N"
-set_property PACKAGE_PIN C15 [get_ports {m2}];  # "FMC-LA30_P"
-set_property PACKAGE_PIN B17 [get_ports {ppu_rd_n}];  # "FMC-LA31_N"
-set_property PACKAGE_PIN B16 [get_ports {romsel_n}];  # "FMC-LA31_P"
+set_property PACKAGE_PIN G16 [get_ports irq_n]
+set_property PACKAGE_PIN G15 [get_ports cpu_data_dir]
+set_property PACKAGE_PIN G21 [get_ports {cpu_data[1]}]
+set_property PACKAGE_PIN G20 [get_ports {cpu_data[0]}]
+set_property PACKAGE_PIN E20 [get_ports {cpu_data[3]}]
+set_property PACKAGE_PIN E19 [get_ports {cpu_data[2]}]
+set_property PACKAGE_PIN F19 [get_ports {cpu_data[5]}]
+set_property PACKAGE_PIN G19 [get_ports {cpu_data[4]}]
+set_property PACKAGE_PIN D15 [get_ports {cpu_data[7]}]
+set_property PACKAGE_PIN E15 [get_ports {cpu_data[6]}]
+set_property PACKAGE_PIN A19 [get_ports {ppu_data[1]}]
+set_property PACKAGE_PIN A18 [get_ports {ppu_data[0]}]
+set_property PACKAGE_PIN C22 [get_ports {ppu_data[3]}]
+set_property PACKAGE_PIN D22 [get_ports {ppu_data[2]}]
+set_property PACKAGE_PIN E18 [get_ports {ppu_data[5]}]
+set_property PACKAGE_PIN F18 [get_ports {ppu_data[4]}]
+set_property PACKAGE_PIN D21 [get_ports {ppu_data[7]}]
+set_property PACKAGE_PIN E21 [get_ports {ppu_data[6]}]
+set_property PACKAGE_PIN A17 [get_ports ciram_ce_n]
+set_property PACKAGE_PIN A16 [get_ports ciram_a10]
+set_property PACKAGE_PIN C18 [get_ports system_clk]
+set_property PACKAGE_PIN C17 [get_ports cpu_rw]
+set_property PACKAGE_PIN B15 [get_ports ppu_wr_n]
+set_property PACKAGE_PIN C15 [get_ports m2]
+set_property PACKAGE_PIN B17 [get_ports ppu_rd_n]
+set_property PACKAGE_PIN B16 [get_ports romsel_n]
 #set_property PACKAGE_PIN A22 [get_ports {FMC_LA32_N}];  # "FMC-LA32_N"
 #set_property PACKAGE_PIN A21 [get_ports {FMC_LA32_P}];  # "FMC-LA32_P"
 #set_property PACKAGE_PIN B22 [get_ports {FMC_LA33_N}];  # "FMC-LA33_N"
@@ -374,142 +374,3 @@ set_property IOSTANDARD LVCMOS33 [get_ports -of_objects [get_iobanks 35]]
 
 # Note that the bank voltage for IO Bank 13 is fixed to 3.3V on ZedBoard.
 set_property IOSTANDARD LVCMOS33 [get_ports -of_objects [get_iobanks 13]]
-
-
-
-
-
-
-connect_debug_port u_ila_0/probe23 [get_nets [list ppu_rd_n_lat]]
-connect_debug_port u_ila_0/probe28 [get_nets [list ppu_wr_n_lat]]
-
-create_debug_core u_ila_0 ila
-set_property ALL_PROBE_SAME_MU true [get_debug_cores u_ila_0]
-set_property ALL_PROBE_SAME_MU_CNT 1 [get_debug_cores u_ila_0]
-set_property C_ADV_TRIGGER false [get_debug_cores u_ila_0]
-set_property C_DATA_DEPTH 2048 [get_debug_cores u_ila_0]
-set_property C_EN_STRG_QUAL false [get_debug_cores u_ila_0]
-set_property C_INPUT_PIPE_STAGES 0 [get_debug_cores u_ila_0]
-set_property C_TRIGIN_EN false [get_debug_cores u_ila_0]
-set_property C_TRIGOUT_EN false [get_debug_cores u_ila_0]
-set_property port_width 1 [get_debug_ports u_ila_0/clk]
-connect_debug_port u_ila_0/clk [get_nets [list gclk_IBUF_BUFG]]
-set_property PROBE_TYPE DATA_AND_TRIGGER [get_debug_ports u_ila_0/probe0]
-set_property port_width 14 [get_debug_ports u_ila_0/probe0]
-connect_debug_port u_ila_0/probe0 [get_nets [list {cpu_addr_IBUF[0]} {cpu_addr_IBUF[1]} {cpu_addr_IBUF[2]} {cpu_addr_IBUF[3]} {cpu_addr_IBUF[4]} {cpu_addr_IBUF[5]} {cpu_addr_IBUF[6]} {cpu_addr_IBUF[7]} {cpu_addr_IBUF[8]} {cpu_addr_IBUF[9]} {cpu_addr_IBUF[10]} {cpu_addr_IBUF[11]} {cpu_addr_IBUF[12]} {cpu_addr_IBUF[13]}]]
-create_debug_port u_ila_0 probe
-set_property PROBE_TYPE DATA_AND_TRIGGER [get_debug_ports u_ila_0/probe1]
-set_property port_width 8 [get_debug_ports u_ila_0/probe1]
-connect_debug_port u_ila_0/probe1 [get_nets [list {cpu_data_in[0]} {cpu_data_in[1]} {cpu_data_in[2]} {cpu_data_in[3]} {cpu_data_in[4]} {cpu_data_in[5]} {cpu_data_in[6]} {cpu_data_in[7]}]]
-create_debug_port u_ila_0 probe
-set_property PROBE_TYPE DATA_AND_TRIGGER [get_debug_ports u_ila_0/probe2]
-set_property port_width 14 [get_debug_ports u_ila_0/probe2]
-connect_debug_port u_ila_0/probe2 [get_nets [list {cpu_addr_lat[0]} {cpu_addr_lat[1]} {cpu_addr_lat[2]} {cpu_addr_lat[3]} {cpu_addr_lat[4]} {cpu_addr_lat[5]} {cpu_addr_lat[6]} {cpu_addr_lat[7]} {cpu_addr_lat[8]} {cpu_addr_lat[9]} {cpu_addr_lat[10]} {cpu_addr_lat[11]} {cpu_addr_lat[12]} {cpu_addr_lat[13]}]]
-create_debug_port u_ila_0 probe
-set_property PROBE_TYPE DATA_AND_TRIGGER [get_debug_ports u_ila_0/probe3]
-set_property port_width 8 [get_debug_ports u_ila_0/probe3]
-connect_debug_port u_ila_0/probe3 [get_nets [list {ppu_data_out[0]} {ppu_data_out[1]} {ppu_data_out[2]} {ppu_data_out[3]} {ppu_data_out[4]} {ppu_data_out[5]} {ppu_data_out[6]} {ppu_data_out[7]}]]
-create_debug_port u_ila_0 probe
-set_property PROBE_TYPE DATA_AND_TRIGGER [get_debug_ports u_ila_0/probe4]
-set_property port_width 8 [get_debug_ports u_ila_0/probe4]
-connect_debug_port u_ila_0/probe4 [get_nets [list {cpu_data_in_lat[0]} {cpu_data_in_lat[1]} {cpu_data_in_lat[2]} {cpu_data_in_lat[3]} {cpu_data_in_lat[4]} {cpu_data_in_lat[5]} {cpu_data_in_lat[6]} {cpu_data_in_lat[7]}]]
-create_debug_port u_ila_0 probe
-set_property PROBE_TYPE DATA_AND_TRIGGER [get_debug_ports u_ila_0/probe5]
-set_property port_width 8 [get_debug_ports u_ila_0/probe5]
-connect_debug_port u_ila_0/probe5 [get_nets [list {ppu_data_in[0]} {ppu_data_in[1]} {ppu_data_in[2]} {ppu_data_in[3]} {ppu_data_in[4]} {ppu_data_in[5]} {ppu_data_in[6]} {ppu_data_in[7]}]]
-create_debug_port u_ila_0 probe
-set_property PROBE_TYPE DATA_AND_TRIGGER [get_debug_ports u_ila_0/probe6]
-set_property port_width 8 [get_debug_ports u_ila_0/probe6]
-connect_debug_port u_ila_0/probe6 [get_nets [list {led_OBUF[0]} {led_OBUF[1]} {led_OBUF[2]} {led_OBUF[3]} {led_OBUF[4]} {led_OBUF[5]} {led_OBUF[6]} {led_OBUF[7]}]]
-create_debug_port u_ila_0 probe
-set_property PROBE_TYPE DATA_AND_TRIGGER [get_debug_ports u_ila_0/probe7]
-set_property port_width 8 [get_debug_ports u_ila_0/probe7]
-connect_debug_port u_ila_0/probe7 [get_nets [list {ppu_data_in_lat[0]} {ppu_data_in_lat[1]} {ppu_data_in_lat[2]} {ppu_data_in_lat[3]} {ppu_data_in_lat[4]} {ppu_data_in_lat[5]} {ppu_data_in_lat[6]} {ppu_data_in_lat[7]}]]
-create_debug_port u_ila_0 probe
-set_property PROBE_TYPE DATA_AND_TRIGGER [get_debug_ports u_ila_0/probe8]
-set_property port_width 14 [get_debug_ports u_ila_0/probe8]
-connect_debug_port u_ila_0/probe8 [get_nets [list {ppu_addr_IBUF[0]} {ppu_addr_IBUF[1]} {ppu_addr_IBUF[2]} {ppu_addr_IBUF[3]} {ppu_addr_IBUF[4]} {ppu_addr_IBUF[5]} {ppu_addr_IBUF[6]} {ppu_addr_IBUF[7]} {ppu_addr_IBUF[8]} {ppu_addr_IBUF[9]} {ppu_addr_IBUF[10]} {ppu_addr_IBUF[11]} {ppu_addr_IBUF[12]} {ppu_addr_IBUF[13]}]]
-create_debug_port u_ila_0 probe
-set_property PROBE_TYPE DATA_AND_TRIGGER [get_debug_ports u_ila_0/probe9]
-set_property port_width 14 [get_debug_ports u_ila_0/probe9]
-connect_debug_port u_ila_0/probe9 [get_nets [list {ppu_addr_lat[0]} {ppu_addr_lat[1]} {ppu_addr_lat[2]} {ppu_addr_lat[3]} {ppu_addr_lat[4]} {ppu_addr_lat[5]} {ppu_addr_lat[6]} {ppu_addr_lat[7]} {ppu_addr_lat[8]} {ppu_addr_lat[9]} {ppu_addr_lat[10]} {ppu_addr_lat[11]} {ppu_addr_lat[12]} {ppu_addr_lat[13]}]]
-create_debug_port u_ila_0 probe
-set_property PROBE_TYPE DATA_AND_TRIGGER [get_debug_ports u_ila_0/probe10]
-set_property port_width 8 [get_debug_ports u_ila_0/probe10]
-connect_debug_port u_ila_0/probe10 [get_nets [list {cpu_data_out[0]} {cpu_data_out[1]} {cpu_data_out[2]} {cpu_data_out[3]} {cpu_data_out[4]} {cpu_data_out[5]} {cpu_data_out[6]} {cpu_data_out[7]}]]
-create_debug_port u_ila_0 probe
-set_property PROBE_TYPE DATA_AND_TRIGGER [get_debug_ports u_ila_0/probe11]
-set_property port_width 1 [get_debug_ports u_ila_0/probe11]
-connect_debug_port u_ila_0/probe11 [get_nets [list cpu_d_tx_en]]
-create_debug_port u_ila_0 probe
-set_property PROBE_TYPE DATA_AND_TRIGGER [get_debug_ports u_ila_0/probe12]
-set_property port_width 1 [get_debug_ports u_ila_0/probe12]
-connect_debug_port u_ila_0/probe12 [get_nets [list cpu_rw_IBUF]]
-create_debug_port u_ila_0 probe
-set_property PROBE_TYPE DATA_AND_TRIGGER [get_debug_ports u_ila_0/probe13]
-set_property port_width 1 [get_debug_ports u_ila_0/probe13]
-connect_debug_port u_ila_0/probe13 [get_nets [list cpu_rw_lat]]
-create_debug_port u_ila_0 probe
-set_property PROBE_TYPE DATA_AND_TRIGGER [get_debug_ports u_ila_0/probe14]
-set_property port_width 1 [get_debug_ports u_ila_0/probe14]
-connect_debug_port u_ila_0/probe14 [get_nets [list m2_falling]]
-create_debug_port u_ila_0 probe
-set_property PROBE_TYPE DATA_AND_TRIGGER [get_debug_ports u_ila_0/probe15]
-set_property port_width 1 [get_debug_ports u_ila_0/probe15]
-connect_debug_port u_ila_0/probe15 [get_nets [list m2_filter]]
-create_debug_port u_ila_0 probe
-set_property PROBE_TYPE DATA_AND_TRIGGER [get_debug_ports u_ila_0/probe16]
-set_property port_width 1 [get_debug_ports u_ila_0/probe16]
-connect_debug_port u_ila_0/probe16 [get_nets [list m2_IBUF]]
-create_debug_port u_ila_0 probe
-set_property PROBE_TYPE DATA_AND_TRIGGER [get_debug_ports u_ila_0/probe17]
-set_property port_width 1 [get_debug_ports u_ila_0/probe17]
-connect_debug_port u_ila_0/probe17 [get_nets [list m2_rising]]
-create_debug_port u_ila_0 probe
-set_property PROBE_TYPE DATA_AND_TRIGGER [get_debug_ports u_ila_0/probe18]
-set_property port_width 1 [get_debug_ports u_ila_0/probe18]
-connect_debug_port u_ila_0/probe18 [get_nets [list ppu_d_tx_en]]
-create_debug_port u_ila_0 probe
-set_property PROBE_TYPE DATA_AND_TRIGGER [get_debug_ports u_ila_0/probe19]
-set_property port_width 1 [get_debug_ports u_ila_0/probe19]
-connect_debug_port u_ila_0/probe19 [get_nets [list ppu_rd_assert]]
-create_debug_port u_ila_0 probe
-set_property PROBE_TYPE DATA_AND_TRIGGER [get_debug_ports u_ila_0/probe20]
-set_property port_width 1 [get_debug_ports u_ila_0/probe20]
-connect_debug_port u_ila_0/probe20 [get_nets [list ppu_rd_deassert]]
-create_debug_port u_ila_0 probe
-set_property PROBE_TYPE DATA_AND_TRIGGER [get_debug_ports u_ila_0/probe21]
-set_property port_width 1 [get_debug_ports u_ila_0/probe21]
-connect_debug_port u_ila_0/probe21 [get_nets [list ppu_rd_n_filter]]
-create_debug_port u_ila_0 probe
-set_property PROBE_TYPE DATA_AND_TRIGGER [get_debug_ports u_ila_0/probe22]
-set_property port_width 1 [get_debug_ports u_ila_0/probe22]
-connect_debug_port u_ila_0/probe22 [get_nets [list ppu_rd_n_IBUF]]
-create_debug_port u_ila_0 probe
-set_property PROBE_TYPE DATA_AND_TRIGGER [get_debug_ports u_ila_0/probe23]
-set_property port_width 1 [get_debug_ports u_ila_0/probe23]
-connect_debug_port u_ila_0/probe23 [get_nets [list ppu_wr_assert]]
-create_debug_port u_ila_0 probe
-set_property PROBE_TYPE DATA_AND_TRIGGER [get_debug_ports u_ila_0/probe24]
-set_property port_width 1 [get_debug_ports u_ila_0/probe24]
-connect_debug_port u_ila_0/probe24 [get_nets [list ppu_wr_deassert]]
-create_debug_port u_ila_0 probe
-set_property PROBE_TYPE DATA_AND_TRIGGER [get_debug_ports u_ila_0/probe25]
-set_property port_width 1 [get_debug_ports u_ila_0/probe25]
-connect_debug_port u_ila_0/probe25 [get_nets [list ppu_wr_n_filter]]
-create_debug_port u_ila_0 probe
-set_property PROBE_TYPE DATA_AND_TRIGGER [get_debug_ports u_ila_0/probe26]
-set_property port_width 1 [get_debug_ports u_ila_0/probe26]
-connect_debug_port u_ila_0/probe26 [get_nets [list ppu_wr_n_IBUF]]
-create_debug_port u_ila_0 probe
-set_property PROBE_TYPE DATA_AND_TRIGGER [get_debug_ports u_ila_0/probe27]
-set_property port_width 1 [get_debug_ports u_ila_0/probe27]
-connect_debug_port u_ila_0/probe27 [get_nets [list romsel_n_IBUF]]
-create_debug_port u_ila_0 probe
-set_property PROBE_TYPE DATA_AND_TRIGGER [get_debug_ports u_ila_0/probe28]
-set_property port_width 1 [get_debug_ports u_ila_0/probe28]
-connect_debug_port u_ila_0/probe28 [get_nets [list romsel_n_lat]]
-set_property C_CLK_INPUT_FREQ_HZ 300000000 [get_debug_cores dbg_hub]
-set_property C_ENABLE_CLK_DIVIDER false [get_debug_cores dbg_hub]
-set_property C_USER_SCAN_CHAIN 1 [get_debug_cores dbg_hub]
-connect_debug_port dbg_hub/clk [get_nets gclk_IBUF_BUFG]
