@@ -1,10 +1,10 @@
-; Blinks LED at ~0.5 second intervals:
-;   $55 -> led, wait ~0.5s, $AA -> led, wait ~0.5s, repeat
+; Blinks LED at ~2.19 second intervals:
+;   $55 -> led, wait ~2.19s, $AA -> led, wait ~2.19s, repeat
 ;
 ; Delay math (PAL 1.662607 MHz):
-;   inner loop (Y=0, 256 iters):    256*2 + 255*3 + 2          =   1,279 cycles
-;   middle loop (X=216, 216 iters): 2 + 215*1286 + 1285        = 277,777 cycles
-;   outer loop (3 iters, zero page): 5 + 2*277,785 + 277,784   = 833,359 cycles (~0.501s)
+;   innermost loop (count=10, 10 iters): 2 + 9*5 + 4              =       51 cycles
+;   middle loop    (Y=255, 255 iters):   2 + 254*56 + 55          =   14,281 cycles
+;   outer loop     (X=255, 255 iters):   2 + 254*14286 + 14285    = 3,642,931 cycles (~2.19s)
 
 .segment "HEADER"
     .byte "NES", $1a     ; identification
