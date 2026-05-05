@@ -6,9 +6,10 @@ rom_build_dir := build
 
 simple_test_name := simple-store
 advanced_test_name := advanced-store
-advanced_cpu_ram_test_name := advanced-store-cpu-ram
+advanced_cpu_ram_test_name := cpu-ram-corruption
+nmi_reset_test_name := nmi-reset
 
-all: ${simple_test_name}.s ${advanced_test_name}.s ${advanced_cpu_ram_test_name}.s  nrom.cfg
+all: ${simple_test_name}.s ${advanced_test_name}.s ${advanced_cpu_ram_test_name}.s ${nmi_reset_test_name}.s nrom.cfg
 	@rm -rf ${rom_build_dir}
 	@mkdir ${rom_build_dir}
 
@@ -21,6 +22,9 @@ all: ${simple_test_name}.s ${advanced_test_name}.s ${advanced_cpu_ram_test_name}
 
 	ca65 ${advanced_cpu_ram_test_name}.s -o ${rom_build_dir}/${advanced_cpu_ram_test_name}.o
 	ld65 ${rom_build_dir}/${advanced_cpu_ram_test_name}.o --config nrom.cfg -o ${rom_build_dir}/${advanced_cpu_ram_test_name}.nes
+
+	ca65 ${nmi_reset_test_name}.s -o ${rom_build_dir}/${nmi_reset_test_name}.o
+	ld65 ${rom_build_dir}/${nmi_reset_test_name}.o --config nrom.cfg -o ${rom_build_dir}/${nmi_reset_test_name}.nes
 # create memory file for use in HW design
 	echo "//Hardware Cartridge Connector Validation Test ${simple_test_name} PRG ROM" > ${rom_build_dir}/${simple_test_name}-prg.mem
 	hexdump -v -e '16/1 "%02x " "\n"' -s 16 -n 16KiB ${rom_build_dir}/${simple_test_name}.nes >> ${rom_build_dir}/${simple_test_name}-prg.mem
@@ -30,6 +34,13 @@ all: ${simple_test_name}.s ${advanced_test_name}.s ${advanced_cpu_ram_test_name}
 
 	echo "//Hardware Cartridge Connector Validation Test ${advanced_cpu_ram_test_name} PRG ROM" > ${rom_build_dir}/${advanced_cpu_ram_test_name}-prg.mem
 	hexdump -v -e '16/1 "%02x " "\n"' -s 16 -n 16KiB ${rom_build_dir}/${advanced_cpu_ram_test_name}.nes >> ${rom_build_dir}/${advanced_cpu_ram_test_name}-prg.mem
+	echo "//Hardware Cartridge Connector Validation Test ${advanced_cpu_ram_test_name} CHR ROM" > ${rom_build_dir}/${advanced_cpu_ram_test_name}-chr.mem
+	hexdump -v -e '16/1 "%02x " "\n"' -s 16400 -n 8KiB ${rom_build_dir}/${advanced_cpu_ram_test_name}.nes >> ${rom_build_dir}/${advanced_cpu_ram_test_name}-chr.mem
+
+	echo "//Hardware Cartridge Connector Validation Test ${nmi_reset_test_name} PRG ROM" > ${rom_build_dir}/${nmi_reset_test_name}-prg.mem
+	hexdump -v -e '16/1 "%02x " "\n"' -s 16 -n 16KiB ${rom_build_dir}/${nmi_reset_test_name}.nes >> ${rom_build_dir}/${nmi_reset_test_name}-prg.mem
+	echo "//Hardware Cartridge Connector Validation Test ${nmi_reset_test_name} CHR ROM" > ${rom_build_dir}/${nmi_reset_test_name}-chr.mem
+	hexdump -v -e '16/1 "%02x " "\n"' -s 16400 -n 8KiB ${rom_build_dir}/${nmi_reset_test_name}.nes >> ${rom_build_dir}/${nmi_reset_test_name}-chr.mem
 .PHONY: clean
 clean:
 	@rm -rf ${rom_build_dir}
