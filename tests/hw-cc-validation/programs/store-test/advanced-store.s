@@ -27,6 +27,7 @@ start_address:
     ldx #$ff
     txs                  ; initialize stack pointer
     lda #$55             ; initial LED value
+    sta led
 loop:
     lda led
     eor #$ff             ; toggle: $55 <-> $AA
