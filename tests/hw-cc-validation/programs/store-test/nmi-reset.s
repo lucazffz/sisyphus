@@ -37,35 +37,59 @@ gamepad:            .res 1
 .segment "LED"
 led:                .byte $e0
 
+.macro PPU_LATCH_ADDR addr
+	lda $2002
+	lda #>addr
+	sta $2006
+	lda #<addr
+	sta $2006
+.endmacro
+
 ; PRG ROM
 .segment "TEXT"
-start_address:
-    lda #$1c             ; initial LED value
-    sta led
-    lda #LED_CNT_VAL     ; initialize led counter
-    sta led_cnt
-    lda #0               ; initialize enable noise
-    sta enable_noise_bg
-    sta enable_noise_regs
+palette:
+.byte $00,$21,$2D,$30
 
-    ; PPUCTRL enable NMI
+start_address:
+    ; initialize variables
+    lda #$1c             
+    sta led
+    ; lda #LED_CNT_VAL     
+    ; sta led_cnt
+    ; lda #0               
+    ; sta enable_noise_bg
+    ; sta enable_noise_regs
+
+    ; enable NMI
     lda #$80
     sta $2000
 
-    ; initialize CIRAM ($2000-$27FF, 2KB)
-    lda #$20
-    sta $2006
-    lda #$00
-    sta $2006
-    ldy #$08
-    @loop_outer:
+
+    ; initialize ciram ($2000-$27FF, 2KB)
+    PPU_LATCH_ADDR $2000
+    ldy #8
+    :
         ldx #$00
-        @loop_inner:
+        :
             stx $2007
             inx
-            bne @loop_inner
+            bne :-
         dey
-        bne @loop_outer
+        bne :--
+
+    ; initialize default palettes
+    PPU_LATCH_ADDR $3F00
+    ldy #16
+    :
+        ldx #0
+	:
+	    lda palette, X
+	    sta $2007
+	    inx
+	    cpx #4
+	    bcc :-
+	dey
+	bne :--
 halt:
     jmp halt
 
@@ -169,14 +193,33 @@ irq:
 reset:
     sei
     cld
-    ldx $ff
+    ldx #$ff
     txs
-    ; wait for PPU warmup
-    :
-        bit $2002
-        bpl :-
     ; clear PPU regs
     ldx #$00
     stx $2000
     stx $2001
+    bit $2002
+    ; wait for PPU warmup
+    :
+        bit $2002
+        bpl :-
+    ; zero initialize internal CPU RAM
+    lda #$00
+    tax
+    :
+	sta $0000, X
+	sta $0100, X
+	sta $0200, X
+	sta $0300, X
+	sta $0400, X
+	sta $0500, X
+	sta $0600, X
+	sta $0700, X
+	inx
+	bne :-
+    ; wait for PPU warmup
+    :
+	bit $2002
+	bpl :-
     jmp start_address
