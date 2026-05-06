@@ -22,15 +22,16 @@
     .word start_address  ; $FFFC - reset vector
     .word $ffff          ; $FFFE - unused
 
-.segment "DATA"
-led:
-    .byte $01
 
 .segment "ZEROPAGE"
 led_cnt:
     .res 1
 enable_noise:
     .res 1
+
+.segment "DATA"
+led:
+    .byte $f0
 
 .segment "TEXT"
 start_address:
@@ -63,8 +64,9 @@ init_ciram_inner:
     ldx #$ff
     txs                  ; initialize stack pointer
 
-    lda #$55             ; initial LED value
-    lda #12              ; initialize led counter
+    lda #$0f             ; initial LED value
+    sta led
+    lda #25              ; initialize led counter
     sta led_cnt
     lda #0
     sta enable_noise
@@ -74,7 +76,7 @@ halt:
 nmi:
     dec led_cnt
     bne skip_led
-    lda #12
+    lda #25
     sta led_cnt
     lda led
     eor #$ff             ; toggle: $55 <-> $AA
@@ -99,8 +101,6 @@ check_b:
     beq skip_toggle
     lda #$00
     sta enable_noise
-    lda #$80             ; enable nmi 
-    sta $2000
 skip_toggle:
     lda enable_noise
 
