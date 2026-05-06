@@ -367,7 +367,7 @@ reset:
 	cld
 	ldx #$40
 	stx $4017
-	ldx $ff
+	ldx #$ff
 	txs
 	ldx #$00
 	stx $2000

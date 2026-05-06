@@ -73,7 +73,7 @@ start_address:
 
     ; initialize default palettes
     PPU_LATCH_ADDR $3F00
-    ldy #16
+    ldy #8
     :
         ldx #0
 	:
