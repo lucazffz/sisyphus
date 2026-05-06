@@ -171,13 +171,12 @@ reset:
     cld
     ldx $ff
     txs
-
-    ; clear PPU regs
-    ldx #$00
-    stx $2000
-    stx $2001
     ; wait for PPU warmup
     :
         bit $2002
         bpl :-
+    ; clear PPU regs
+    ldx #$00
+    stx $2000
+    stx $2001
     jmp start_address
