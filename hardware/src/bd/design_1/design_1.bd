@@ -416,6 +416,7 @@
               },
               "CLK_DOMAIN": {
                 "value": "design_1_processing_system7_0_0_FCLK_CLK0",
+                "value": "design_1_processing_system7_0_0_FCLK_CLK0",
                 "value_src": "default_prop"
               },
               "DATA_WIDTH": {
@@ -744,6 +745,11 @@
           },
           "ppu_d_tx_en": {
             "direction": "O"
+          },
+          "mapper_number": {
+            "direction": "O",
+            "left": "7",
+            "right": "0"
           },
           "mapper_number": {
             "direction": "O",
