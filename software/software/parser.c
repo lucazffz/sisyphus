@@ -139,8 +139,8 @@ bool ines_parse_header(uint8_t data[], Nes_2_Header_t* header) {
 
 bool ines_parse_data(uint8_t data[], Nes_2_Header_t* header, Nes_2_t* nes) {
     nes->header = *header;
-    nes->trainer = header->trainer ? &data[16] : NULL; // Trainer starts immediately after the header if present.
-    uint32_t prg_rom_base_address = 16;
+    nes->trainer = header->trainer ? &data[0] : NULL; // Trainer starts immediately after the header if present.
+    uint32_t prg_rom_base_address = 0;
     if (header->trainer) {
         prg_rom_base_address += 512;
     }
