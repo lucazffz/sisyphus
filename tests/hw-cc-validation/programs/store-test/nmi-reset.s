@@ -34,7 +34,7 @@ enable_noise_regs:  .res 1
 gamepad:            .res 1
 
 ; PRG ROM
-.segment "DATA"
+.segment "LED"
 led:                .byte $e0
 
 ; PRG ROM

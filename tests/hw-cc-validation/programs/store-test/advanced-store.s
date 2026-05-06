@@ -18,7 +18,7 @@
     .word start_address  ; $FFFC - reset vector
     .word $ffff          ; $FFFE - unused
 
-.segment "DATA"
+.segment "LED"
 led:
     .byte $aa
 
