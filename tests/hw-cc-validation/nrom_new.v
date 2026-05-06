@@ -1,8 +1,8 @@
 `timescale 1ns / 1ps
 
 module nrom #(
-    parameter PRG_MEM_INIT_FILE = "advanced-store-prg.mem",
-    parameter CHR_MEM_INIT_FILE = "",
+    parameter PRG_MEM_INIT_FILE = "nmi-reset-prg.mem",
+    parameter CHR_MEM_INIT_FILE = "nmi-reset-chr.mem",
     parameter LED_DATA_ADDR = 15'h0000,
     parameter LED_DATA_WRITABLE = 1,
     parameter PRG_MEM_CAP = 0 // 0: 16KiB, 1: 32KiB (needed for mirroring)
@@ -33,15 +33,15 @@ module nrom #(
 );
 
   (* mark_debug = "true" *) wire [7:0] cpu_data_out;
-  (* mark_debug = "true" *) wire [7:0] cpu_data_in;
+  // (* mark_debug = "true" *) wire [7:0] cpu_data_in;
   (* mark_debug = "true" *) wire cpu_d_tx_en;
 
   (* mark_debug = "true" *) wire [7:0] ppu_data_out;
-  (* mark_debug = "true" *) wire [7:0] ppu_data_in;
+  // (* mark_debug = "true" *) wire [7:0] ppu_data_in;
   (* mark_debug = "true" *) wire ppu_d_tx_en;
 
   assign cpu_data = cpu_d_tx_en ? cpu_data_out : 8'hzz;
-  assign cpu_data_in = !cpu_d_tx_en ? cpu_data : 8'hcd;
+  // assign cpu_data_in = !cpu_d_tx_en ? cpu_data : 8'hcd;
   assign cpu_data_dir = ~cpu_d_tx_en;
 
   assign ppu_data = ppu_d_tx_en ? ppu_data_out : 8'hzz;
@@ -114,7 +114,7 @@ module nrom #(
       .sig_out(romsel_n_filt)
   );
 
-  (* mark_debug = "true" *) reg [7:0] cpu_data_in_lat = 0;
+  (* mark_debug = "true" *) reg [7:0] cpu_data_lat = 0;
   (* mark_debug = "true" *) reg [14:0] cpu_addr_lat = 0;
   (* mark_debug = "true" *) reg cpu_rw_lat = 1;
   (* mark_debug = "true" *) reg romsel_n_lat = 1;
@@ -126,13 +126,10 @@ module nrom #(
   end
 
   always @(negedge m2_filt) begin
-    cpu_data_in_lat <= cpu_data_in;
-    // cpu_rw_lat <= 0;
-    // romsel_n_lat <= 1;
+    cpu_data_lat <= cpu_data;
   end
 
-  assign cpu_d_tx_en = ~romsel_n & cpu_rw;
-  // assign cpu_d_tx_en = 1;
+  assign cpu_d_tx_en = ~romsel_n_lat & cpu_rw_lat;
 
   // --- PPU -----------------------------------------------------------------
   wire ppu_rd_n_sync;
@@ -214,7 +211,7 @@ module nrom #(
   assign ciram_a10   = ppu_addr[11];  // horizontal mirroring
 
   // possible to write to LED_DATA_ADDR only
-  wire wr_n_a = ~(cpu_addr_lat[13:0] == LED_DATA_ADDR && LED_DATA_WRITABLE && !cpu_rw_lat);
+  wire wr_n_a = ~(cpu_addr_lat[14:0] == LED_DATA_ADDR && LED_DATA_WRITABLE && !cpu_rw_lat && !romsel_n_lat);
 
   // memory mapping
   mem #(
@@ -223,7 +220,7 @@ module nrom #(
   ) prg_mem (
       .clk_a(gclk),
       .addr_a(PRG_MEM_CAP ? cpu_addr_lat[14:0] : cpu_addr_lat[13:0]),
-      .data_in_a(cpu_data_in_lat),
+      .data_in_a(cpu_data_lat),
       .data_out_a(cpu_data_out),
       .wr_n_a(wr_n_a),
       .ce_a(1),
