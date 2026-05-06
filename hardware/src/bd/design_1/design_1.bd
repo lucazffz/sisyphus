@@ -415,7 +415,7 @@
                 "value_src": "strong"
               },
               "CLK_DOMAIN": {
-                "value": "design_1_processing_system7_0_1_FCLK_CLK0",
+                "value": "design_1_processing_system7_0_0_FCLK_CLK0",
                 "value_src": "default_prop"
               },
               "DATA_WIDTH": {
@@ -739,16 +739,16 @@
           "mapper_en": {
             "direction": "I"
           },
-          "mapper_number": {
-            "direction": "O",
-            "left": "7",
-            "right": "0"
-          },
           "cpu_d_tx_en": {
             "direction": "O"
           },
           "ppu_d_tx_en": {
             "direction": "O"
+          },
+          "mapper_number": {
+            "direction": "O",
+            "left": "7",
+            "right": "0"
           }
         },
         "post_compiled_compname": "nrom_inst_3",
@@ -756,7 +756,7 @@
         "variant_info": {
           "nrom.bd": {
             "scoped_diagram": "nrom_inst_3.bd",
-            "design_checksum": "0x182B57A837A04266",
+            "design_checksum": "0x70CD42C437A04266",
             "ref_name": "nrom",
             "ref_subinst_path": "design_1nrom_3",
             "ref_type": "Block Design",
@@ -765,7 +765,7 @@
           },
           "uxrom.bd": {
             "scoped_diagram": "uxrom_inst_0.bd",
-            "design_checksum": "0xA744D627BCECDCBC",
+            "design_checksum": "0x6F41A207BCECDCBC",
             "ref_name": "uxrom",
             "ref_subinst_path": "design_1_uxrom_0",
             "ref_type": "Block Design",
@@ -778,7 +778,7 @@
         "vlnv": "xilinx.com:ip:processing_system7:5.5",
         "ip_revision": "8",
         "xci_name": "design_1_processing_system7_0_1",
-        "xci_path": "ip/design_1_processing_system7_0_1/design_1_processing_system7_0_1.xci",
+        "xci_path": "ip\\design_1_processing_system7_0_1\\design_1_processing_system7_0_1.xci",
         "inst_hier_path": "processing_system7_0",
         "has_run_ip_tcl": "true",
         "parameters": {
@@ -1708,7 +1708,7 @@
         "vlnv": "xilinx.com:ip:smartconnect:1.0",
         "ip_revision": "28",
         "xci_name": "design_1_smartconnect_0_0",
-        "xci_path": "ip/design_1_smartconnect_0_0/design_1_smartconnect_0_0.xci",
+        "xci_path": "ip\\design_1_smartconnect_0_0\\design_1_smartconnect_0_0.xci",
         "inst_hier_path": "smartconnect_0",
         "has_run_ip_tcl": "true",
         "parameters": {
@@ -1839,7 +1839,7 @@
         "vlnv": "xilinx.com:ip:proc_sys_reset:5.0",
         "ip_revision": "17",
         "xci_name": "design_1_rst_ps7_0_100M_1",
-        "xci_path": "ip/design_1_rst_ps7_0_100M_1/design_1_rst_ps7_0_100M_1.xci",
+        "xci_path": "ip\\design_1_rst_ps7_0_100M_1\\design_1_rst_ps7_0_100M_1.xci",
         "inst_hier_path": "rst_ps7_0_100M",
         "has_run_ip_tcl": "true"
       },
@@ -1847,7 +1847,7 @@
         "vlnv": "xilinx.com:ip:axi_bram_ctrl:4.1",
         "ip_revision": "13",
         "xci_name": "design_1_axi_bram_ctrl_chr_rom_0",
-        "xci_path": "ip/design_1_axi_bram_ctrl_chr_rom_0/design_1_axi_bram_ctrl_chr_rom_0.xci",
+        "xci_path": "ip\\design_1_axi_bram_ctrl_chr_rom_0\\design_1_axi_bram_ctrl_chr_rom_0.xci",
         "inst_hier_path": "axi_bram_ctrl_chr_rom",
         "has_run_ip_tcl": "true",
         "parameters": {
@@ -1889,7 +1889,7 @@
         "vlnv": "xilinx.com:ip:blk_mem_gen:8.4",
         "ip_revision": "12",
         "xci_name": "design_1_axi_bram_ctrl_chr_rom_bram_0",
-        "xci_path": "ip/design_1_axi_bram_ctrl_chr_rom_bram_0/design_1_axi_bram_ctrl_chr_rom_bram_0.xci",
+        "xci_path": "ip\\design_1_axi_bram_ctrl_chr_rom_bram_0\\design_1_axi_bram_ctrl_chr_rom_bram_0.xci",
         "inst_hier_path": "axi_bram_ctrl_chr_rom_bram",
         "has_run_ip_tcl": "true",
         "parameters": {
@@ -1917,7 +1917,7 @@
         "vlnv": "xilinx.com:ip:axi_bram_ctrl:4.1",
         "ip_revision": "13",
         "xci_name": "design_1_axi_bram_ctrl_prg_rom_0",
-        "xci_path": "ip/design_1_axi_bram_ctrl_prg_rom_0/design_1_axi_bram_ctrl_prg_rom_0.xci",
+        "xci_path": "ip\\design_1_axi_bram_ctrl_prg_rom_0\\design_1_axi_bram_ctrl_prg_rom_0.xci",
         "inst_hier_path": "axi_bram_ctrl_prg_rom",
         "has_run_ip_tcl": "true",
         "parameters": {
@@ -1956,7 +1956,7 @@
         "vlnv": "xilinx.com:ip:blk_mem_gen:8.4",
         "ip_revision": "12",
         "xci_name": "design_1_axi_bram_ctrl_prg_rom_bram_0",
-        "xci_path": "ip/design_1_axi_bram_ctrl_prg_rom_bram_0/design_1_axi_bram_ctrl_prg_rom_bram_0.xci",
+        "xci_path": "ip\\design_1_axi_bram_ctrl_prg_rom_bram_0\\design_1_axi_bram_ctrl_prg_rom_bram_0.xci",
         "inst_hier_path": "axi_bram_ctrl_prg_rom_bram",
         "has_run_ip_tcl": "true",
         "parameters": {
@@ -1986,8 +1986,8 @@
       "bridge": {
         "vlnv": "xilinx.com:module_ref:bridge:1.0",
         "ip_revision": "1",
-        "xci_name": "design_1_bridge_0_0",
-        "xci_path": "ip/design_1_bridge_0_0/design_1_bridge_0_0.xci",
+        "xci_name": "design_1_bridge_0",
+        "xci_path": "ip\\design_1_bridge_0\\design_1_bridge_0.xci",
         "inst_hier_path": "bridge",
         "has_run_ip_tcl": "true",
         "reference_info": {
@@ -2178,24 +2178,6 @@
           "axi_bram_ctrl_chr_rom/BRAM_PORTA"
         ]
       },
-      "bridge_0_M_CARTRIDGE": {
-        "interface_ports": [
-          "bridge/M_CARTRIDGE",
-          "mapper/S_CARTRIDGE"
-        ]
-      },
-      "mapper_BRAM_CHR_MEM": {
-        "interface_ports": [
-          "axi_bram_ctrl_chr_rom_bram/BRAM_PORTB",
-          "mapper/BRAM_CHR_MEM"
-        ]
-      },
-      "mapper_BRAM_PRG_MEM": {
-        "interface_ports": [
-          "axi_bram_ctrl_prg_rom_bram/BRAM_PORTB",
-          "mapper/BRAM_PRG_MEM"
-        ]
-      },
       "processing_system7_0_DDR": {
         "interface_ports": [
           "DDR_0",
@@ -2230,19 +2212,16 @@
     "nets": {
       "mapper_cpu_d_tx_en": {
         "ports": [
-          "mapper/cpu_d_tx_en",
           "bridge/cpu_d_tx_en"
         ]
       },
       "mapper_mapper_number": {
         "ports": [
-          "mapper/mapper_number",
           "led"
         ]
       },
       "mapper_ppu_d_tx_en": {
         "ports": [
-          "mapper/ppu_d_tx_en",
           "bridge/ppu_d_tx_en"
         ]
       },

@@ -39,7 +39,7 @@ module nrom_mapper (
     (* X_INTERFACE_INFO = "xilinx.com:interface:bram_rtl:1.0 BRAM_CHR_ROM RST"  *) output bram_chr_rom_rst,
     (* X_INTERFACE_INFO = "xilinx.com:interface:bram_rtl:1.0 BRAM_CHR_ROM WE"   *) output [3:0] bram_chr_rom_we,
     // verilog_format: on
-    
+
     input  en,
     output cpu_d_tx_en,
     output ppu_d_tx_en,

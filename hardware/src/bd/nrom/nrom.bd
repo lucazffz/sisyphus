@@ -363,7 +363,7 @@
         "vlnv": "xilinx.com:module_ref:nrom_mapper:1.0",
         "ip_revision": "1",
         "xci_name": "nrom_nrom_mapper_0_0",
-        "xci_path": "ip/nrom_nrom_mapper_0_0_1/nrom_nrom_mapper_0_0.xci",
+        "xci_path": "ip\\nrom_nrom_mapper_0_0\\nrom_nrom_mapper_0_0.xci",
         "inst_hier_path": "nrom_mapper_0",
         "has_run_ip_tcl": "true",
         "reference_info": {
