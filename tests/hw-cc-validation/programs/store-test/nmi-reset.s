@@ -51,19 +51,13 @@ palette:
 .byte $00,$21,$2D,$30
 
 start_address:
-    ; initialize variables
+    ; NOTE: CPU RAM is zero initialized, done in reset handler
     lda #$1c             
     sta led
-    ; lda #LED_CNT_VAL     
-    ; sta led_cnt
-    ; lda #0               
-    ; sta enable_noise_bg
-    ; sta enable_noise_regs
 
     ; enable NMI
     lda #$80
     sta $2000
-
 
     ; initialize ciram ($2000-$27FF, 2KB)
     PPU_LATCH_ADDR $2000
