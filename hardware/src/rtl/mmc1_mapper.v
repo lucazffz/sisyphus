@@ -1,4 +1,4 @@
-module mmc1 (
+module mmc1_mapper (
     // verilog_format: off
     // cartridge_rtl_v_1_1 interface (slave)
     (* X_INTERFACE_INFO = "user:user:cartridge_rtl:1.0 S_CARTRIDGE PPU_DATA_IN"   *) input  [ 7:0] cartridge_ppu_d_in,
@@ -31,7 +31,7 @@ module mmc1 (
     (* X_INTERFACE_INFO = "xilinx.com:interface:bram_rtl:1.0 BRAM_CHR_ROM ADDR" *) output reg [12:0] bram_chr_rom_addr,
     (* X_INTERFACE_INFO = "xilinx.com:interface:bram_rtl:1.0 BRAM_CHR_ROM DIN"  *) output [31:0] bram_chr_rom_din,
     (* X_INTERFACE_INFO = "xilinx.com:interface:bram_rtl:1.0 BRAM_CHR_ROM DOUT" *) input  [31:0] bram_chr_rom_dout,
-    // (* X_INTERFACE_INFO = "xilinx.com:interface:bram_rtl:1.0 BRAM_CHR_ROM CLK"  *) output bram_chr_rom_clk,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:bram_rtl:1.0 BRAM_CHR_ROM CLK"  *) output bram_chr_rom_clk,
     (* X_INTERFACE_INFO = "xilinx.com:interface:bram_rtl:1.0 BRAM_CHR_ROM EN"   *) output bram_chr_rom_en,
     (* X_INTERFACE_INFO = "xilinx.com:interface:bram_rtl:1.0 BRAM_CHR_ROM RST"  *) output bram_chr_rom_rst,
     (* X_INTERFACE_INFO = "xilinx.com:interface:bram_rtl:1.0 BRAM_CHR_ROM WE"   *) output [3:0] bram_chr_rom_we,
@@ -56,9 +56,13 @@ module mmc1 (
     reg [4:0] chr_bank_1;
     reg [4:0] prg_bank;
 
+    wire cartridge_ppu_a13_n = !cartridge_ppu_a[13];
+
     wire [7:0] cpu_data_in = cartridge_cpu_d;
 
-    wire [14:0] BRAM_PRG_ROM_DEPTH;
+    //bank select logic
+    wire [31:0] prg_depth = prg_rom_cap ? 32'd524288 : 32'd262144;
+    wire [31:0]chr_depth = 32'd131072;
 
     wire cpu_d_tx_en = ~cartridge_romsel_n & cartridge_cpu_rw;
     wire ppu_d_tx_en = ~cartridge_ppu_rd_n & cartridge_ppu_a13_n;
@@ -76,13 +80,8 @@ module mmc1 (
     assign cartridge_prg_addr = bram_prg_rom_addr;
     assign cartridge_chr_addr = bram_chr_rom_addr;
 
-    case (prg_rom_cap)
-        1'b0: assign BRAM_PRG_ROM_DEPTH = 262144;
-        1'b1: assign BRAM_PRG_ROM_DEPTH = 524288;
-        default: assign BRAM_PRG_ROM_DEPTH = 0;
-    endcase
-    //bank select logic
-    localparam integer LAST_BANK = ((BRAM_PRG_ROM_DEPTH * 4) >> 14) - 1;
+    wire [31:0] last_bank =
+    ((prg_depth * 4) >> 14) - 1;
 
     initial begin
     shift_reg   = 0;
@@ -99,15 +98,15 @@ module mmc1 (
         case (control[1:0])
             2'b00: ciram_a10 = 0;                       // single-screen lower
             2'b01: ciram_a10 = 1;                       // single-screen upper
-            2'b10: ciram_a10 = cartridge_ppu_addr_in[10]; // vertical
-            2'b11: ciram_a10 = cartridge_ppu_addr_in[11]; // horizontal
+            2'b10: ciram_a10 = cartridge_ppu_a[10]; // vertical
+            2'b11: ciram_a10 = cartridge_ppu_a[11]; // horizontal
         endcase
     end
 
 assign cartridge_ciram_a10 = ciram_a10;
 
     always @(posedge cartridge_m2) begin
-        if (!cartridge_romsel_n && !cartridge_cpu_rw && cartridge_cpu_addr_in >= 16'h8000) begin
+        if (!cartridge_romsel_n && !cartridge_cpu_rw && cartridge_cpu_a >= 16'h8000) begin
             if (cpu_data_in[7]) begin
                 shift_reg <= 0;
                 shift_count <= 0;
@@ -116,7 +115,7 @@ assign cartridge_ciram_a10 = ciram_a10;
             else begin
                 shift_reg <= {cpu_data_in[0], shift_reg[4:1]};
                 if (shift_count == 3'd4) begin
-                    case (cartridge_cpu_addr_in[14:13])
+                    case (cartridge_cpu_a[14:13])
                         2'b00: control     <= shift_reg;
                         2'b01: chr_bank_0  <= shift_reg;
                         2'b10: chr_bank_1  <= shift_reg;
@@ -132,7 +131,7 @@ assign cartridge_ciram_a10 = ciram_a10;
     end
 
     // PRG ROM MEMORY
-    wire [ 1:0] prg_byte_offset = cartridge_cpu_addr_in[1:0];
+    wire [ 1:0] prg_byte_offset = cartridge_cpu_a[1:0];
     reg [7:0] prg_target_byte;
 
     always @(*) begin
@@ -151,8 +150,8 @@ assign cartridge_ciram_a10 = ciram_a10;
     function [4:0] clamp_bank;
         input [4:0] val;
         begin
-            if (val > LAST_BANK)
-                clamp_bank = LAST_BANK;
+            if (val > last_bank)
+                clamp_bank = last_bank;
             else
                 clamp_bank = val;
         end
@@ -162,29 +161,27 @@ assign cartridge_ciram_a10 = ciram_a10;
     reg [14:0] prg_addr;
     reg [4:0] bank_32;
     reg [4:0] max_32;
-    
+
     always @(*) begin
         bank = 0;
         prg_addr = 0;
         bram_prg_rom_addr = 0;
         if (!cartridge_romsel_n) begin
-            prg_addr = cartridge_cpu_addr_in - 16'h8000;
+            prg_addr = cartridge_cpu_a - 16'h8000;
             case (control[3:2])
                 // 32 KB mode
                 2'b00, 2'b01: begin
                 bank_32 = prg_bank >> 1;
-                max_32  = LAST_BANK >> 1;
-            
+                max_32  = last_bank >> 1;
+
                 if (bank_32 > max_32)
                     bank_32 = max_32;
-            
                 bank = bank_32 << 1;
-            
                 bram_prg_rom_addr = {bank, prg_addr[14:2]};
                 end
                 // fix first bank
                 2'b10: begin
-                    if (cartridge_cpu_addr_in < 16'hC000)
+                    if (cartridge_cpu_a < 16'hC000)
                         bank = 0;
                     else
                         bank = clamp_bank(prg_bank);
@@ -192,10 +189,10 @@ assign cartridge_ciram_a10 = ciram_a10;
                 end
                 // fix last bank
                 2'b11: begin
-                    if (cartridge_cpu_addr_in < 16'hC000)
+                    if (cartridge_cpu_a < 16'hC000)
                         bank = clamp_bank(prg_bank);
                     else
-                        bank = LAST_BANK;
+                        bank = last_bank;
                     bram_prg_rom_addr = {bank, prg_addr[13:2]};
                 end
                 default: begin
@@ -221,13 +218,14 @@ assign cartridge_ciram_a10 = ciram_a10;
     // -----------------------------
     // CHR ROM MEMORY (MMC1 banking)
     // -----------------------------
-    localparam integer LAST_CHR_BANK = (BRAM_CHR_ROM_DEPTH * 4 >> 12) - 1;
+    wire [31:0] last_chr_bank =
+    ((chr_depth * 4) >> 12) - 1;
 
     function [4:0] clamp_chr_bank;
     input [4:0] val;
         begin
-            if (val > LAST_CHR_BANK)
-                clamp_chr_bank = LAST_CHR_BANK;
+            if (val > last_chr_bank)
+                clamp_chr_bank = last_chr_bank;
             else
                 clamp_chr_bank = val;
         end
@@ -243,9 +241,9 @@ assign cartridge_ciram_a10 = ciram_a10;
         bram_chr_rom_addr = 0;
         // Only when PPU is accessing CHR ($0000–1FFF)
         if (!cartridge_ppu_a13_n) begin
-            chr_addr = cartridge_ppu_addr_in;
+            chr_addr = cartridge_ppu_a;
             if (control[4] == 1'b0) begin
-                last_chr_bank_8k = LAST_CHR_BANK & 5'b11110;  // force even limit
+                last_chr_bank_8k = last_chr_bank & 5'b11110;  // force even limit
                 chr_bank_sel = chr_bank_0 & 5'b11110;         // force even selection
                 if (chr_bank_sel > last_chr_bank_8k)
                     chr_bank_sel = last_chr_bank_8k;
@@ -270,7 +268,7 @@ assign cartridge_ciram_a10 = ciram_a10;
     // CHR byte extraction (safe)
     // -----------------------------
     reg [7:0] chr_target_byte;
-    wire [1:0] chr_byte_offset = cartridge_ppu_addr_in[1:0];
+    wire [1:0] chr_byte_offset = cartridge_ppu_a[1:0];
     always @(*) begin
         case (chr_byte_offset)
             2'd0: chr_target_byte = bram_chr_rom_dout[7:0];
