@@ -5,7 +5,7 @@ module nrom #(
     parameter CHR_MEM_INIT_FILE = "nmi-reset-chr.mem",
     parameter LED_DATA_ADDR = 15'h0000,
     parameter LED_DATA_WRITABLE = 1,
-    parameter PRG_MEM_CAP = 0 // 0: 16KiB, 1: 32KiB (needed for mirroring)
+    parameter PRG_MEM_CAP = 0  // 0: 16KiB, 1: 32KiB (needed for mirroring)
 ) (
     input gclk,
     input system_clk,
@@ -213,6 +213,30 @@ module nrom #(
   // possible to write to LED_DATA_ADDR only
   wire wr_n_a = ~(cpu_addr_lat[14:0] == LED_DATA_ADDR && LED_DATA_WRITABLE && !cpu_rw_lat && !romsel_n_lat);
 
+  // --- JAM detection ----------------------------------------------------------
+  // A JAM instruction halts the CPU by repeatedly fetching from the same
+  // address of $FFFF. Wait for ~5 ms at 100 MHz gclk before asserting JAM
+  // , eliminating any false positives.
+  localparam JAM_THRESHOLD = 500000;
+  localparam JAM_LED = 8'hFF;
+
+  reg [19:0] jam_counter = 0;
+  reg        jam_detected = 0;
+
+  always @(posedge gclk) begin
+    if (cpu_addr_lat == 15'h7FFF && !romsel_n_lat) begin
+      if (!jam_detected) begin
+        if (jam_counter == JAM_THRESHOLD[19:0]) jam_detected <= 1;
+        else jam_counter <= jam_counter + 1;
+      end
+    end else begin
+      jam_counter <= 0;
+    end
+  end
+
+  wire [7:0] led_mem;
+  assign led = jam_detected ? JAM_LED : led_mem;
+
   // memory mapping
   mem #(
       .MEM_DEPTH(32768),
@@ -228,7 +252,7 @@ module nrom #(
       .clk_b(gclk),
       .addr_b(LED_DATA_ADDR),
       .data_in_b(8'h00),
-      .data_out_b(led),
+      .data_out_b(led_mem),
       .wr_n_b(1),
       .ce_b(1)
   );
