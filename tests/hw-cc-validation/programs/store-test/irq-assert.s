@@ -138,11 +138,12 @@ nmi:
     rti
 
 irq:
-    pha
-    txa
-    pha
-    tsx
-    lda $0103, x
+    ; pha
+    ; txa
+    ; pha
+    ; tsx
+    ; lda $0103, x
+    pla
     and #$10             ; check B flag (bit 4)
     beq @hw_irq
     ; BRK / software interrupt: B=1
@@ -154,10 +155,12 @@ irq:
     lda #$55
     sta led
 @irq_done:
-    pla
-    tax
-    pla
-    rti
+    ; pla
+    ; tax
+    ; pla
+    lda #0
+    sta $2000
+    jmp halt
 
 reset:
     sei
@@ -165,10 +168,13 @@ reset:
     ldx #$ff
     txs
     ; clear PPU regs and led
+    lda #$4
+    sta $4017
     ldx #$00
     stx led
     stx $2000
     stx $2001
+    stx $4010
     bit $2002
     ; wait for PPU warmup
     :
