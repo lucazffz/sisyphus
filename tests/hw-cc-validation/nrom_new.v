@@ -1,11 +1,12 @@
 `timescale 1ns / 1ps
 
 module nrom #(
-    parameter PRG_MEM_INIT_FILE = "nmi-reset-prg.mem",
-    parameter CHR_MEM_INIT_FILE = "nmi-reset-chr.mem",
+    parameter PRG_MEM_INIT_FILE = "super_mario_bros_prg_mem_init.mem",
+    parameter CHR_MEM_INIT_FILE = "super_mario_bros_chr_mem_init.mem",
     parameter LED_DATA_ADDR = 15'h0000,
-    parameter LED_DATA_WRITABLE = 1,
-    parameter PRG_MEM_CAP = 0  // 0: 16KiB, 1: 32KiB (needed for mirroring)
+    parameter LED_DATA_WRITABLE = 0,
+    parameter MIRRORING = 1,  // 0: horizontal, 1: vertical
+    parameter PRG_MEM_CAP = 1  // 0: 16KiB, 1: 32KiB (needed for mirroring)
 ) (
     input gclk,
     input system_clk,
@@ -72,36 +73,15 @@ module nrom #(
       .sig_out(m2_filt)
   );
 
-  // wire cpu_rw_sync;
-  // synchronizer #(
-  //     .STAGES(2)
-  // ) cpu_rw_synchronizer (
-  //     .clk(gclk),
-  //     .rst_n(1),
-  //     .sig_in(cpu_rw),
-  //     .sig_out(cpu_rw_sync)
-  // );
-
-  wire cpu_rw_filt;
-  schmitt_trigger_buf #(
-      .HIGH_THRESHOLD(1),
-      .LOW_THRESHOLD (1)
-  ) cpu_rw_schmitt_trigger_buf (
+  wire romsel_n_sync;
+  synchronizer #(
+      .STAGES(2)
+  ) romsel_n_synchronizer (
       .clk(gclk),
       .rst_n(1),
-      .sig_in(cpu_rw),
-      .sig_out(cpu_rw_filt)
+      .sig_in(romsel_n),
+      .sig_out(romsel_n_sync)
   );
-
-  // wire romsel_n_sync;
-  // synchronizer #(
-  //     .STAGES(2)
-  // ) romsel_n_synchronizer (
-  //     .clk(gclk),
-  //     .rst_n(1),
-  //     .sig_in(romsel_n),
-  //     .sig_out(romsel_n_sync)
-  // );
 
   wire romsel_n_filt;
   schmitt_trigger_buf #(
@@ -129,7 +109,7 @@ module nrom #(
     cpu_data_lat <= cpu_data;
   end
 
-  assign cpu_d_tx_en = ~romsel_n_lat & cpu_rw_lat;
+  assign cpu_d_tx_en = ~romsel_n_filt & cpu_rw_lat;
 
   // --- PPU -----------------------------------------------------------------
   wire ppu_rd_n_sync;
@@ -205,18 +185,19 @@ module nrom #(
       ppu_addr_lat <= ppu_addr;
   end
 
-  assign ppu_d_tx_en = ~ppu_rd_n & ~ppu_addr[13];
+  assign ppu_d_tx_en = ~ppu_rd_n_filt & ~ppu_addr_lat[13];
   // assign ppu_d_tx_en = 1;
   // assign ciram_ce_n  = ppu_a13_n;
-  assign ciram_a10   = ppu_addr[11];  // horizontal mirroring
+  assign ciram_a10   = MIRRORING ? ppu_addr_lat[10] : ppu_addr_lat[11];
 
   // possible to write to LED_DATA_ADDR only
   wire wr_n_a = ~(cpu_addr_lat[14:0] == LED_DATA_ADDR && LED_DATA_WRITABLE && !cpu_rw_lat && !romsel_n_lat);
 
-  // --- JAM detection ----------------------------------------------------------
+  // --- JAM detection ---------------------------------------------------------
   // A JAM instruction halts the CPU by repeatedly fetching from the same
   // address of $FFFF. Wait for ~5 ms at 100 MHz gclk before asserting JAM
   // , eliminating any false positives.
+  localparam RESET_VECTOR = 16'hFFFD;
   localparam JAM_THRESHOLD = 500000;
   localparam JAM_LED = 8'hFF;
 
@@ -224,7 +205,10 @@ module nrom #(
   reg        jam_detected = 0;
 
   always @(posedge gclk) begin
-    if (cpu_addr_lat == 15'h7FFF && !romsel_n_lat) begin
+    if (cpu_addr_lat == RESET_VECTOR[14:0] && !romsel_n_lat) begin
+      jam_detected <= 0;
+      jam_counter  <= 0;
+    end else if (cpu_addr_lat == 15'h7FFF && !romsel_n_lat) begin
       if (!jam_detected) begin
         if (jam_counter == JAM_THRESHOLD[19:0]) jam_detected <= 1;
         else jam_counter <= jam_counter + 1;
@@ -234,8 +218,22 @@ module nrom #(
     end
   end
 
+  // --- IRQ detection ---------------------------------------------------------
+  localparam IRQ_VECTOR = 16'hFFFE;
+  localparam IRQ_LED = 8'hEE;
+  reg irq_detected = 0;
+
+  always @(posedge gclk) begin
+    if (cpu_addr_lat == RESET_VECTOR[14:0] && !romsel_n_lat) begin
+      irq_detected <= 0;
+    end else if (cpu_addr_lat == IRQ_VECTOR[14:0] && !romsel_n_lat) begin
+      irq_detected = 1;
+    end
+  end
+
+
   wire [7:0] led_mem;
-  assign led = jam_detected ? JAM_LED : led_mem;
+  assign led = jam_detected ? JAM_LED : (irq_detected ? IRQ_LED : led_mem);
 
   // memory mapping
   mem #(
