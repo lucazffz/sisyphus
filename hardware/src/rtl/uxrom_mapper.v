@@ -21,7 +21,7 @@ module uxrom_mapper (
 
     // bram_rtl_v_1_0 (master)
     (* X_INTERFACE_MODE = "master"                                              *)
-    (* X_INTERFACE_INFO = "xilinx.com:interface:bram_rtl:1.0 BRAM_PRG_ROM ADDR" *) output [17:0] bram_prg_rom_addr,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:bram_rtl:1.0 BRAM_PRG_ROM ADDR" *) output [18:0] bram_prg_rom_addr,
     (* X_INTERFACE_INFO = "xilinx.com:interface:bram_rtl:1.0 BRAM_PRG_ROM DIN"  *) output [31:0] bram_prg_rom_din,
     (* X_INTERFACE_INFO = "xilinx.com:interface:bram_rtl:1.0 BRAM_PRG_ROM DOUT" *) input  [31:0] bram_prg_rom_dout,
     // (* X_INTERFACE_INFO = "xilinx.com:interface:bram_rtl:1.0 BRAM_PRG_ROM CLK"  *) output bram_prg_rom_clk,
@@ -39,14 +39,13 @@ module uxrom_mapper (
     (* X_INTERFACE_INFO = "xilinx.com:interface:bram_rtl:1.0 BRAM_CHR_ROM RST"  *) output bram_chr_rom_rst,
     (* X_INTERFACE_INFO = "xilinx.com:interface:bram_rtl:1.0 BRAM_CHR_ROM WE"   *) output [3:0] bram_chr_rom_we,
     // verilog_format: on
-    
-    input  rst,
+
     input  en,
     output cpu_d_tx_en,
     output ppu_d_tx_en,
 
-    input nametable_arrangement,  // 0: horizontal, 1: vertical
-    input bank_size  // 0: 128KiB 1: 256KiB
+    input nametable_arrangement_sel,  // 0: horizontal, 1: vertical
+    input [2:0] prg_size_sel  // 2^n * 16 KiB 
 );
 
   // bus Direction
@@ -54,20 +53,24 @@ module uxrom_mapper (
   assign ppu_d_tx_en = ~cartridge_ppu_rd_n & ~cartridge_ppu_a[13];
 
   // banking
-  reg [3:0] bank_select;
+  reg [4:0] bank_select;
 
   always @(posedge cartridge_m2) begin
-    if (~cartridge_romsel_n & ~cartridge_cpu_rw) bank_select <= cartridge_cpu_d_in[3:0];
+    if (~cartridge_romsel_n & ~cartridge_cpu_rw) bank_select <= cartridge_cpu_d_in[4:0];
   end
 
-  wire [3:0] fixed_bank = bank_size ? 4'b0111 : 4'b1111;
-  wire [3:0] selected_bank = cartridge_cpu_a[13] ? fixed_bank : bank_select[3:0];
+  reg [4:0] fixed_bank;
+  always @(*) begin
+    fixed_bank = (1 << prg_size_sel) - 1;
+  end
+
+  wire [4:0] selected_bank = cartridge_cpu_a[14] ? fixed_bank : bank_select[4:0];
 
   // offsets
   wire [1:0] prg_byte_offset = cartridge_cpu_a[1:0];
   wire [7:0] prg_target_byte = bram_prg_rom_dout >> (prg_byte_offset * 8);
 
-  assign bram_prg_rom_addr = {selected_bank, cartridge_cpu_a[13:0]};  // 4 + 14 = 18
+  assign bram_prg_rom_addr = {selected_bank, cartridge_cpu_a[13:0]};  // 5 + 14 = 19
   // assign bram_prg_rom_clk = aclk;
   assign bram_prg_rom_rst = 0;
   assign bram_prg_rom_en = en;
@@ -92,5 +95,5 @@ module uxrom_mapper (
   // other
   assign cartridge_irq_n = 1;
   assign cartridge_ciram_ce_n = ~cartridge_ppu_a[13];
-  assign cartridge_ciram_a10 = nametable_arrangement ? cartridge_ppu_a[10] : cartridge_ppu_a[11];
+  assign cartridge_ciram_a10 = nametable_arrangement_sel ? cartridge_ppu_a[10] : cartridge_ppu_a[11];
 endmodule
