@@ -149,6 +149,8 @@ vivado/
 **/bd/*/*.vho
 **/bd/*/*.bda
 **/bd/*/*.bmm
+**/bd/*/*.xdc
+**/bd/*/*.sv
 **/bd/*/*.sveo
 
 # Ignore generated IP output products (instantiated IPs)

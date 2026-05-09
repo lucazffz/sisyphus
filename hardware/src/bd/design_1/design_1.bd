@@ -424,7 +424,7 @@
                 "value_src": "strong"
               },
               "FREQ_HZ": {
-                "value": "1e+08",
+                "value": "100000000",
                 "value_src": "strong"
               },
               "HAS_BRESP": {
@@ -527,7 +527,7 @@
             "bd_attributes": {
               "TYPE": {
                 "value": "END_POINT",
-                "value_src": "auto"
+                "value_src": "default"
               }
             },
             "hdl_attributes": {
@@ -832,14 +832,6 @@
           "ppu_d_tx_en": {
             "direction": "O"
           },
-          "en": {
-            "direction": "I"
-          },
-          "id": {
-            "direction": "O",
-            "left": "7",
-            "right": "0"
-          },
           "s_axi_aresetn": {
             "direction": "I",
             "parameters": {
@@ -848,6 +840,14 @@
                 "value_src": "strong"
               }
             }
+          },
+          "en": {
+            "direction": "I"
+          },
+          "id": {
+            "direction": "O",
+            "left": "7",
+            "right": "0"
           },
           "s_axi_aclk": {
             "type": "clk",
@@ -866,7 +866,7 @@
                 "value_src": "strong"
               },
               "FREQ_HZ": {
-                "value": "1e+08",
+                "value": "100000000",
                 "value_src": "strong"
               },
               "FREQ_TOLERANCE_HZ": {
@@ -889,7 +889,7 @@
         "variant_info": {
           "nrom.bd": {
             "scoped_diagram": "nrom_inst_3.bd",
-            "design_checksum": "0x872747946C163110",
+            "design_checksum": "0xA282DA46C163110",
             "ref_name": "nrom",
             "ref_subinst_path": "design_1nrom_3",
             "ref_type": "Block Design",
@@ -911,7 +911,7 @@
         "vlnv": "xilinx.com:ip:processing_system7:5.5",
         "ip_revision": "8",
         "xci_name": "design_1_processing_system7_0_0",
-        "xci_path": "ip/design_1_processing_system7_0_0/design_1_processing_system7_0_0.xci",
+        "xci_path": "ip/design_1_processing_system7_0_0_1/design_1_processing_system7_0_0.xci",
         "inst_hier_path": "processing_system7_0",
         "has_run_ip_tcl": "true",
         "parameters": {
@@ -1998,7 +1998,7 @@
         "vlnv": "xilinx.com:ip:proc_sys_reset:5.0",
         "ip_revision": "17",
         "xci_name": "design_1_rst_ps7_0_100M_0",
-        "xci_path": "ip/design_1_rst_ps7_0_100M_0/design_1_rst_ps7_0_100M_0.xci",
+        "xci_path": "ip/design_1_rst_ps7_0_100M_0_1/design_1_rst_ps7_0_100M_0.xci",
         "inst_hier_path": "rst_ps7_0_100M",
         "has_run_ip_tcl": "true"
       },
