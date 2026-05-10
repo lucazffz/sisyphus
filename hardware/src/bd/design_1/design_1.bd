@@ -18,8 +18,7 @@
       "axi_bram_ctrl_chr_rom_bram": "",
       "axi_bram_ctrl_prg_rom": "",
       "axi_bram_ctrl_prg_rom_bram": "",
-      "bridge": "",
-      "ilconstant_0": ""
+      "bridge": ""
     },
     "interface_ports": {
       "DDR": {
@@ -377,7 +376,7 @@
             "value": "nrom.bd"
           },
           "ENABLE_DFX": {
-            "value": "true"
+            "value": "false"
           },
           "LIST_SIM_BD": {
             "value": "nrom.bd:uxrom.bd"
@@ -405,15 +404,15 @@
               },
               "ARUSER_WIDTH": {
                 "value": "0",
-                "value_src": "strong"
+                "value_src": "default_prop"
               },
               "AWUSER_WIDTH": {
                 "value": "0",
-                "value_src": "strong"
+                "value_src": "default_prop"
               },
               "BUSER_WIDTH": {
                 "value": "0",
-                "value_src": "strong"
+                "value_src": "default_prop"
               },
               "CLK_DOMAIN": {
                 "value": "design_1_processing_system7_0_0_FCLK_CLK0",
@@ -433,15 +432,15 @@
               },
               "HAS_BURST": {
                 "value": "0",
-                "value_src": "strong"
+                "value_src": "ip_prop"
               },
               "HAS_CACHE": {
                 "value": "0",
-                "value_src": "strong"
+                "value_src": "ip_prop"
               },
               "HAS_LOCK": {
                 "value": "0",
-                "value_src": "strong"
+                "value_src": "ip_prop"
               },
               "HAS_PROT": {
                 "value": "1",
@@ -449,11 +448,11 @@
               },
               "HAS_QOS": {
                 "value": "0",
-                "value_src": "strong"
+                "value_src": "ip_prop"
               },
               "HAS_REGION": {
                 "value": "0",
-                "value_src": "strong"
+                "value_src": "const_prop"
               },
               "HAS_RRESP": {
                 "value": "1",
@@ -465,7 +464,7 @@
               },
               "ID_WIDTH": {
                 "value": "0",
-                "value_src": "strong"
+                "value_src": "default_prop"
               },
               "INSERT_VIP": {
                 "value": "0",
@@ -473,23 +472,23 @@
               },
               "MAX_BURST_LENGTH": {
                 "value": "1",
-                "value_src": "strong"
+                "value_src": "user_prop"
               },
               "NUM_READ_OUTSTANDING": {
                 "value": "8",
-                "value_src": "strong"
+                "value_src": "user_prop"
               },
               "NUM_READ_THREADS": {
                 "value": "1",
-                "value_src": "strong"
+                "value_src": "user_prop"
               },
               "NUM_WRITE_OUTSTANDING": {
                 "value": "8",
-                "value_src": "strong"
+                "value_src": "user_prop"
               },
               "NUM_WRITE_THREADS": {
                 "value": "1",
-                "value_src": "strong"
+                "value_src": "user_prop"
               },
               "PHASE": {
                 "value": "0.0",
@@ -497,7 +496,7 @@
               },
               "PROTOCOL": {
                 "value": "AXI4LITE",
-                "value_src": "strong"
+                "value_src": "ip_prop"
               },
               "READ_WRITE_MODE": {
                 "value": "READ_WRITE",
@@ -505,29 +504,29 @@
               },
               "RUSER_BITS_PER_BYTE": {
                 "value": "0",
-                "value_src": "strong"
+                "value_src": "user_prop"
               },
               "RUSER_WIDTH": {
                 "value": "0",
-                "value_src": "strong"
+                "value_src": "default_prop"
               },
               "SUPPORTS_NARROW_BURST": {
                 "value": "0",
-                "value_src": "strong"
+                "value_src": "user_prop"
               },
               "WUSER_BITS_PER_BYTE": {
                 "value": "0",
-                "value_src": "strong"
+                "value_src": "user_prop"
               },
               "WUSER_WIDTH": {
                 "value": "0",
-                "value_src": "strong"
+                "value_src": "default_prop"
               }
             },
             "bd_attributes": {
               "TYPE": {
                 "value": "END_POINT",
-                "value_src": "default"
+                "value_src": "auto"
               }
             },
             "hdl_attributes": {
@@ -832,54 +831,34 @@
           "ppu_d_tx_en": {
             "direction": "O"
           },
-          "s_axi_aresetn": {
-            "direction": "I",
-            "parameters": {
-              "POLARITY": {
-                "value": "ACTIVE_LOW",
-                "value_src": "strong"
-              }
-            }
-          },
-          "en": {
-            "direction": "I"
-          },
           "id": {
             "direction": "O",
             "left": "7",
             "right": "0"
           },
-          "s_axi_aclk": {
-            "type": "clk",
+          "clk": {
             "direction": "I",
             "parameters": {
-              "ASSOCIATED_BUSIF": {
-                "value": "S_AXI_CTRL",
-                "value_src": "strong"
-              },
-              "ASSOCIATED_RESET": {
-                "value": "axi_aresetn:s_axi_aresetn",
-                "value_src": "strong"
-              },
               "CLK_DOMAIN": {
                 "value": "design_1_processing_system7_0_0_FCLK_CLK0",
-                "value_src": "strong"
+                "value_src": "default_prop"
               },
               "FREQ_HZ": {
                 "value": "100000000",
-                "value_src": "strong"
-              },
-              "FREQ_TOLERANCE_HZ": {
-                "value": "0",
-                "value_src": "strong"
-              },
-              "INSERT_VIP": {
-                "value": "0",
-                "value_src": "strong"
+                "value_src": "user_prop"
               },
               "PHASE": {
                 "value": "0.0",
-                "value_src": "strong"
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "aresetn": {
+            "direction": "I",
+            "parameters": {
+              "POLARITY": {
+                "value": "ACTIVE_LOW",
+                "value_src": "const_prop"
               }
             }
           }
@@ -889,7 +868,7 @@
         "variant_info": {
           "nrom.bd": {
             "scoped_diagram": "nrom_inst_3.bd",
-            "design_checksum": "0xA282DA46C163110",
+            "design_checksum": "0x781B9B511F0359C0",
             "ref_name": "nrom",
             "ref_subinst_path": "design_1nrom_3",
             "ref_type": "Block Design",
@@ -898,7 +877,7 @@
           },
           "uxrom.bd": {
             "scoped_diagram": "uxrom_inst_0.bd",
-            "design_checksum": "0x1948F18E6C163110",
+            "design_checksum": "0x16708EC31F0359C0",
             "ref_name": "uxrom",
             "ref_subinst_path": "design_1_uxrom_0",
             "ref_type": "Block Design",
@@ -911,7 +890,7 @@
         "vlnv": "xilinx.com:ip:processing_system7:5.5",
         "ip_revision": "8",
         "xci_name": "design_1_processing_system7_0_0",
-        "xci_path": "ip/design_1_processing_system7_0_0_1/design_1_processing_system7_0_0.xci",
+        "xci_path": "ip/design_1_processing_system7_0_0/design_1_processing_system7_0_0.xci",
         "inst_hier_path": "processing_system7_0",
         "has_run_ip_tcl": "true",
         "parameters": {
@@ -1998,7 +1977,7 @@
         "vlnv": "xilinx.com:ip:proc_sys_reset:5.0",
         "ip_revision": "17",
         "xci_name": "design_1_rst_ps7_0_100M_0",
-        "xci_path": "ip/design_1_rst_ps7_0_100M_0_1/design_1_rst_ps7_0_100M_0.xci",
+        "xci_path": "ip/design_1_rst_ps7_0_100M_0/design_1_rst_ps7_0_100M_0.xci",
         "inst_hier_path": "rst_ps7_0_100M",
         "has_run_ip_tcl": "true"
       },
@@ -2316,9 +2295,6 @@
             "direction": "O"
           }
         }
-      },
-      "ilconstant_0": {
-        "vlnv": "xilinx.com:inline_hdl:ilconstant:1.0"
       }
     },
     "interface_nets": {
@@ -2396,12 +2372,6 @@
       }
     },
     "nets": {
-      "ilconstant_0_dout": {
-        "ports": [
-          "ilconstant_0/dout",
-          "mapper/en"
-        ]
-      },
       "mapper_cpu_d_tx_en": {
         "ports": [
           "mapper/cpu_d_tx_en",
@@ -2440,9 +2410,8 @@
           "rst_ps7_0_100M/slowest_sync_clk",
           "axi_bram_ctrl_prg_rom/s_axi_aclk",
           "axi_bram_ctrl_chr_rom/s_axi_aclk",
-          "axi_bram_ctrl_chr_rom_bram/clkb",
           "axi_bram_ctrl_prg_rom_bram/clkb",
-          "mapper/s_axi_aclk"
+          "mapper/clk"
         ]
       },
       "processing_system7_0_FCLK_RESET0_N": {
@@ -2457,13 +2426,8 @@
           "smartconnect_0/aresetn",
           "axi_bram_ctrl_prg_rom/s_axi_aresetn",
           "axi_bram_ctrl_chr_rom/s_axi_aresetn",
-          "mapper/s_axi_aresetn"
+          "mapper/aresetn"
         ]
-      }
-    },
-    "comments": {
-      "/mapper": {
-        "comment_0": "0: to nes, 1: from nes"
       }
     },
     "addressing": {

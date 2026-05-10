@@ -2,80 +2,12 @@
 <Root MajorVersion="0" MinorVersion="43">
   <CompositeFile CompositeFileTopName="design_1" CanBeSetAsTop="false" CanDisplayChildGraph="true">
     <Description>Composite Fileset</Description>
-    <Generation Name="SYNTHESIS" State="GENERATED" Timestamp="1778369223"/>
-    <Generation Name="SIMULATION" State="GENERATED" Timestamp="1778369089"/>
-    <Generation Name="IMPLEMENTATION" State="GENERATED" Timestamp="1778369223"/>
-    <Generation Name="HW_HANDOFF" State="GENERATED" Timestamp="1778369223"/>
-    <Generation Name="INSTANTIATION_TEMPLATE" State="GENERATED" Timestamp="1778369075"/>
-    <FileCollection Name="SOURCES" Type="SOURCES">
-      <File Name="synth/design_1.v" Type="Verilog">
-        <Properties IsEditable="false" IsVisible="true" IsNetlistSimulation="false" Timestamp="0" IsTrackable="false" IsStatusTracked="false"/>
-        <Library Name="xil_defaultlib"/>
-        <UsedIn Val="SYNTHESIS"/>
-        <UsedIn Val="IMPLEMENTATION"/>
-        <ProcessingOrder Val="NORMAL"/>
-      </File>
-      <File Name="sim/design_1.v" Type="Verilog">
-        <Properties IsEditable="false" IsVisible="true" IsNetlistSimulation="false" Timestamp="0" IsTrackable="false" IsStatusTracked="false"/>
-        <Library Name="xil_defaultlib"/>
-        <UsedIn Val="SIMULATION"/>
-        <ProcessingOrder Val="NORMAL"/>
-      </File>
-      <File Name="design_1.bmm" Type="BMM">
-        <Properties IsEditable="false" IsVisible="true" IsNetlistSimulation="false" Timestamp="0" IsTrackable="false" IsStatusTracked="false"/>
-        <Library Name="xil_defaultlib"/>
-        <UsedIn Val="IMPLEMENTATION"/>
-        <UsedIn Val="SIMULATION"/>
-        <ProcessingOrder Val="NORMAL"/>
-      </File>
-      <File Name="design_1_ooc.xdc" Type="XDC">
-        <Properties IsEditable="false" IsVisible="true" IsNetlistSimulation="false" Timestamp="0" IsTrackable="false" IsStatusTracked="false"/>
-        <Library Name="xil_defaultlib"/>
-        <UsedIn Val="SYNTHESIS"/>
-        <UsedIn Val="IMPLEMENTATION"/>
-        <UsedIn Val="OUT_OF_CONTEXT"/>
-        <ProcessingOrder Val="NORMAL"/>
-      </File>
-      <File Name="hw_handoff/design_1.hwh" Type="HwHandoff">
-        <Properties IsEditable="false" IsVisible="true" IsNetlistSimulation="false" Timestamp="0" IsTrackable="false" IsStatusTracked="false"/>
-        <Library Name="xil_defaultlib"/>
-        <UsedIn Val="HW_HANDOFF"/>
-        <ProcessingOrder Val="NORMAL"/>
-      </File>
-      <File Name="design_1.bda">
-        <Properties IsEditable="false" IsVisible="true" IsNetlistSimulation="false" Timestamp="0" IsTrackable="false" IsStatusTracked="false"/>
-        <Library Name="xil_defaultlib"/>
-        <UsedIn Val="HW_HANDOFF"/>
-        <ProcessingOrder Val="NORMAL"/>
-      </File>
-      <File Name="synth/design_1.hwdef">
-        <Properties IsEditable="false" IsVisible="true" IsNetlistSimulation="false" Timestamp="0" IsTrackable="false" IsStatusTracked="false"/>
-        <Library Name="xil_defaultlib"/>
-        <UsedIn Val="HW_HANDOFF"/>
-        <ProcessingOrder Val="NORMAL"/>
-      </File>
-      <File Name="sim/design_1.protoinst">
-        <Properties IsEditable="false" IsVisible="true" IsNetlistSimulation="false" Timestamp="0" IsTrackable="false" IsStatusTracked="false"/>
-        <Library Name="xil_defaultlib"/>
-        <UsedIn Val="SIMULATION"/>
-        <ProcessingOrder Val="NORMAL"/>
-      </File>
-      <File Name="design_1.vho" Type="VhdlTemplate">
-        <Properties IsEditable="false" IsVisible="true" IsNetlistSimulation="false" Timestamp="0" IsTrackable="false" IsStatusTracked="false"/>
-        <Library Name="xil_defaultlib"/>
-        <ProcessingOrder Val="NORMAL"/>
-      </File>
-      <File Name="design_1.veo" Type="VTemplate">
-        <Properties IsEditable="false" IsVisible="true" IsNetlistSimulation="false" Timestamp="0" IsTrackable="false" IsStatusTracked="false"/>
-        <Library Name="xil_defaultlib"/>
-        <ProcessingOrder Val="NORMAL"/>
-      </File>
-      <File Name="design_1_sv.sveo" Type="SystemVerilogTemplate">
-        <Properties IsEditable="false" IsVisible="true" IsNetlistSimulation="false" Timestamp="0" IsTrackable="false" IsStatusTracked="false"/>
-        <Library Name="xil_defaultlib"/>
-        <ProcessingOrder Val="NORMAL"/>
-      </File>
-    </FileCollection>
+    <Generation Name="SYNTHESIS" State="RESET" Timestamp="1778404475"/>
+    <Generation Name="SIMULATION" State="RESET" Timestamp="1778404475"/>
+    <Generation Name="IMPLEMENTATION" State="RESET" Timestamp="1778404475"/>
+    <Generation Name="HW_HANDOFF" State="RESET" Timestamp="1778404475"/>
+    <Generation Name="INSTANTIATION_TEMPLATE" State="RESET" Timestamp="1778404475"/>
+    <FileCollection Name="SOURCES" Type="SOURCES"/>
     <BlockContainerCollection>
       <BlockContainer InstPath="/nrom_0" IsPR="true" State="Needs Refresh">
         <ActiveVariantSynth FileName="bd/nrom_inst_3/nrom_inst_3.bd"/>
@@ -91,7 +23,7 @@
           <BDFile BDFilePath="bd/nrom_inst_3/nrom_inst_3.bd" BDFileset="nrom_inst_3" BDVariantType="ALL"/>
         </VariantsCollection>
       </BlockContainer>
-      <BlockContainer InstPath="/mapper" IsPR="true" State="Validated">
+      <BlockContainer InstPath="/mapper" IsPR="false" State="Generated">
         <ActiveVariantSynth FileName="bd/nrom_inst_3/nrom_inst_3.bd"/>
         <ActiveVariantSim FileName="bd/nrom_inst_3/nrom_inst_3.bd"/>
         <VariantsCollection>
@@ -106,13 +38,6 @@
         <FileCollection>
           <File Name="../../rtl/nrom_mapper.v"/>
           <File Name="../nrom/nrom.bd"/>
-        </FileCollection>
-      </ModuleReference>
-      <ModuleReference TargetName="uxrom" Type="Block Design" SubInstancePath="design_1_uxrom_0">
-        <TopFile Name="../uxrom/uxrom.bd"/>
-        <FileCollection>
-          <File Name="../../rtl/uxrom_mapper.v"/>
-          <File Name="../uxrom/uxrom.bd"/>
         </FileCollection>
       </ModuleReference>
     </ReferenceCollection>

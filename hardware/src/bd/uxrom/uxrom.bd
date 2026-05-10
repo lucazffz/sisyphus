@@ -1,7 +1,7 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0x360B18889D6D91F0",
+      "boundary_crc": "0x8F81ACE0253F51C5",
       "device": "xc7z020clg484-1",
       "name": "uxrom",
       "rev_ctrl_bd_flag": "RevCtrlBdOff",
@@ -12,7 +12,8 @@
     "design_tree": {
       "ilconstant_1": "",
       "uxrom_mapper_0": "",
-      "axi_uxrom_config_0": ""
+      "axi_uxrom_config_0": "",
+      "ilconstant_0": ""
     },
     "interface_ports": {
       "S_AXI_CTRL": {
@@ -852,10 +853,7 @@
       "ppu_d_tx_en": {
         "direction": "O"
       },
-      "s_axi_aresetn": {
-        "direction": "I"
-      },
-      "en": {
+      "aresetn": {
         "direction": "I"
       },
       "id": {
@@ -863,33 +861,8 @@
         "left": "7",
         "right": "0"
       },
-      "s_axi_aclk": {
-        "type": "clk",
-        "direction": "I",
-        "parameters": {
-          "ASSOCIATED_BUSIF": {
-            "value": "S_AXI_CTRL"
-          },
-          "ASSOCIATED_RESET": {
-            "value": "axi_aresetn:s_axi_aresetn"
-          },
-          "CLK_DOMAIN": {
-            "value": "uxrom_axi_aclk",
-            "value_src": "default"
-          },
-          "FREQ_HZ": {
-            "value": "100000000"
-          },
-          "FREQ_TOLERANCE_HZ": {
-            "value": "0"
-          },
-          "INSERT_VIP": {
-            "value": "0"
-          },
-          "PHASE": {
-            "value": "0.0"
-          }
-        }
+      "clk": {
+        "direction": "I"
       }
     },
     "components": {
@@ -1015,6 +988,10 @@
                 "left": "18",
                 "right": "0"
               },
+              "CLK": {
+                "physical_name": "bram_prg_rom_clk",
+                "direction": "O"
+              },
               "RST": {
                 "physical_name": "bram_prg_rom_rst",
                 "direction": "O"
@@ -1054,6 +1031,10 @@
                 "left": "12",
                 "right": "0"
               },
+              "CLK": {
+                "physical_name": "bram_chr_rom_clk",
+                "direction": "O"
+              },
               "RST": {
                 "physical_name": "bram_chr_rom_rst",
                 "direction": "O"
@@ -1062,6 +1043,10 @@
           }
         },
         "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I"
+          },
           "en": {
             "direction": "I"
           },
@@ -1088,6 +1073,9 @@
         "xci_path": "ip/uxrom_axi_uxrom_config_0_0/uxrom_axi_uxrom_config_0_0.xci",
         "inst_hier_path": "axi_uxrom_config_0",
         "has_run_ip_tcl": "true"
+      },
+      "ilconstant_0": {
+        "vlnv": "xilinx.com:inline_hdl:ilconstant:1.0"
       }
     },
     "interface_nets": {
@@ -1117,18 +1105,6 @@
       }
     },
     "nets": {
-      "axi_aclk_1": {
-        "ports": [
-          "s_axi_aclk",
-          "axi_uxrom_config_0/s00_axi_aclk"
-        ]
-      },
-      "axi_aresetn_1": {
-        "ports": [
-          "s_axi_aresetn",
-          "axi_uxrom_config_0/s00_axi_aresetn"
-        ]
-      },
       "axi_uxrom_config_0_nametable_arrangement_sel": {
         "ports": [
           "axi_uxrom_config_0/nametable_arrangement_sel",
@@ -1141,16 +1117,29 @@
           "uxrom_mapper_0/prg_size_sel"
         ]
       },
+      "ilconstant_0_dout": {
+        "ports": [
+          "ilconstant_0/dout",
+          "uxrom_mapper_0/en"
+        ]
+      },
       "ilconstant_1_dout": {
         "ports": [
           "ilconstant_1/dout",
           "id"
         ]
       },
-      "mapper_en_1": {
+      "mclk_1": {
         "ports": [
-          "en",
-          "uxrom_mapper_0/en"
+          "clk",
+          "axi_uxrom_config_0/s00_axi_aclk",
+          "uxrom_mapper_0/clk"
+        ]
+      },
+      "s_axi_resetn_1": {
+        "ports": [
+          "aresetn",
+          "axi_uxrom_config_0/s00_axi_aresetn"
         ]
       },
       "uxrom_mapper_0_cpu_d_tx_en": {
