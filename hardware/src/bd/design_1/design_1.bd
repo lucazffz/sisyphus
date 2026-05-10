@@ -414,10 +414,6 @@
                 "value": "0",
                 "value_src": "default_prop"
               },
-              "CLK_DOMAIN": {
-                "value": "design_1_processing_system7_0_0_FCLK_CLK0",
-                "value_src": "default_prop"
-              },
               "DATA_WIDTH": {
                 "value": "32",
                 "value_src": "strong"
@@ -831,6 +827,15 @@
           "ppu_d_tx_en": {
             "direction": "O"
           },
+          "aresetn": {
+            "direction": "I",
+            "parameters": {
+              "POLARITY": {
+                "value": "ACTIVE_LOW",
+                "value_src": "const_prop"
+              }
+            }
+          },
           "id": {
             "direction": "O",
             "left": "7",
@@ -852,15 +857,6 @@
                 "value_src": "default_prop"
               }
             }
-          },
-          "aresetn": {
-            "direction": "I",
-            "parameters": {
-              "POLARITY": {
-                "value": "ACTIVE_LOW",
-                "value_src": "const_prop"
-              }
-            }
           }
         },
         "post_compiled_compname": "nrom_inst_3",
@@ -868,7 +864,7 @@
         "variant_info": {
           "nrom.bd": {
             "scoped_diagram": "nrom_inst_3.bd",
-            "design_checksum": "0x781B9B511F0359C0",
+            "design_checksum": "0xF2D6EFBF1F0359C0",
             "ref_name": "nrom",
             "ref_subinst_path": "design_1nrom_3",
             "ref_type": "Block Design",
@@ -877,7 +873,7 @@
           },
           "uxrom.bd": {
             "scoped_diagram": "uxrom_inst_0.bd",
-            "design_checksum": "0x16708EC31F0359C0",
+            "design_checksum": "0x6ABE3AB51F0359C0",
             "ref_name": "uxrom",
             "ref_subinst_path": "design_1_uxrom_0",
             "ref_type": "Block Design",
@@ -2282,6 +2278,20 @@
           }
         },
         "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "FREQ_HZ": {
+                "value": "100000000",
+                "value_src": "user_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "design_1_processing_system7_0_0_FCLK_CLK0",
+                "value_src": "default_prop"
+              }
+            }
+          },
           "cpu_d_tx_en": {
             "direction": "I"
           },
@@ -2411,6 +2421,7 @@
           "axi_bram_ctrl_prg_rom/s_axi_aclk",
           "axi_bram_ctrl_chr_rom/s_axi_aclk",
           "axi_bram_ctrl_prg_rom_bram/clkb",
+          "bridge/clk",
           "mapper/clk"
         ]
       },
