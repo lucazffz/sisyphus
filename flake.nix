@@ -5,7 +5,8 @@
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
   };
 
-  outputs = { self, nixpkgs }:
+  outputs =
+    { self, nixpkgs }:
     let
       system = "x86_64-linux";
       pkgs = import nixpkgs { inherit system; };
@@ -17,10 +18,13 @@
           cc65
           verible
           veridian
+          minicom
         ];
 
         shellHook = ''
-          echo "Entered Sisyphus dev environment (cc65, mesen)"'';
+          echo "Entered Sisyphus dev environment (cc65, mesen, minicom)"
+          ln -sf $PWD/.minirc.zed $HOME/.minirc.zed
+          echo "Monitor Zedboard UART output using: minicom zed"'';
       };
     };
 }
