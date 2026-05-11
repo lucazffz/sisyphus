@@ -56,8 +56,7 @@ if {[llength $sim_files] > 0} {
 set_property ip_repo_paths "$origin_dir/src/ip_repo" [current_project]
 update_ip_catalog
 
-# set bd ./src/bd/design_1/design_1.bd
-make_wrapper -files [get_files design_1.bd] -top -import
+make_wrapper -files [get_files system_top.bd] -top -import
 
 set_property target_constrs_file [get_files "$origin_dir/constr/constraints.xdc"] [current_fileset -constrset]
 

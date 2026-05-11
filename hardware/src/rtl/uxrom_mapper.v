@@ -42,17 +42,10 @@ module uxrom_mapper (
 
     input  clk,
     input  en,
-    output cpu_d_tx_en,
-    output ppu_d_tx_en,
 
     input nametable_arrangement_sel,  // 0: horizontal, 1: vertical
     input [2:0] prg_size_sel  // 2^n * 16 KiB 
 );
-
-  // bus Direction
-  assign cpu_d_tx_en = ~cartridge_romsel_n & cartridge_cpu_rw;
-  assign ppu_d_tx_en = ~cartridge_ppu_rd_n & ~cartridge_ppu_a[13];
-
   // banking
   reg [4:0] bank_select;
 
@@ -95,5 +88,5 @@ module uxrom_mapper (
   // other
   assign cartridge_irq_n = 1;
   assign cartridge_ciram_ce_n = ~cartridge_ppu_a[13];
-  assign cartridge_ciram_a10 = nametable_arrangement_sel ? cartridge_ppu_a[10] : cartridge_ppu_a[11];
+  assign cartridge_ciram_a10 = nametable_arrangement_sel ? cartridge_ppu_a[11] : cartridge_ppu_a[10];
 endmodule

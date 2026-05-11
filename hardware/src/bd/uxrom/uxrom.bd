@@ -1,7 +1,7 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0x8F81ACE0253F51C5",
+      "boundary_crc": "0xFAAC5D8BBDB28BFB",
       "device": "xc7z020clg484-1",
       "name": "uxrom",
       "rev_ctrl_bd_flag": "RevCtrlBdOff",
@@ -847,12 +847,6 @@
           }
         }
       },
-      "cpu_d_tx_en": {
-        "direction": "O"
-      },
-      "ppu_d_tx_en": {
-        "direction": "O"
-      },
       "aresetn": {
         "direction": "I"
       },
@@ -1050,12 +1044,6 @@
           "en": {
             "direction": "I"
           },
-          "cpu_d_tx_en": {
-            "direction": "O"
-          },
-          "ppu_d_tx_en": {
-            "direction": "O"
-          },
           "nametable_arrangement_sel": {
             "direction": "I"
           },
@@ -1140,18 +1128,6 @@
         "ports": [
           "aresetn",
           "axi_uxrom_config_0/s00_axi_aresetn"
-        ]
-      },
-      "uxrom_mapper_0_cpu_d_tx_en": {
-        "ports": [
-          "uxrom_mapper_0/cpu_d_tx_en",
-          "cpu_d_tx_en"
-        ]
-      },
-      "uxrom_mapper_0_ppu_d_tx_en": {
-        "ports": [
-          "uxrom_mapper_0/ppu_d_tx_en",
-          "ppu_d_tx_en"
         ]
       }
     },

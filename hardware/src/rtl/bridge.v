@@ -49,14 +49,12 @@ module bridge (
     // (* X_INTERFACE_INFO = "user:user:cartridge_rtl:1.0 M_CARTRIDGE CIC_CLK"       *) output m_cartridge_cic_clk,
 
     input clk,
-    input cpu_d_tx_en,
-    input ppu_d_tx_en,
-
     output cpu_d_dir,
     output ppu_d_dir
 
     // verilog_format: on
 );
+  wire ppu_d_tx_en, cpu_d_tx_en;
   // pass-through: NES -> internal 
   // assign m_cartridge_system_clk     = s_cartridge_raw_system_clk;
   // assign m_cartridge_cic_rst_n      = s_cartridge_raw_cic_rst_n;
@@ -73,10 +71,8 @@ module bridge (
   // bidirectional data buses 
   assign cpu_d_dir                  = ~cpu_d_tx_en;
   assign ppu_d_dir                  = ~ppu_d_tx_en;
-
   // handle tri-state logic
-  wire [7:0] cpu_data_in_raw;
-  wire [7:0] ppu_data_in_raw;
+  wire [7:0] cpu_data_in_raw, ppu_data_in_raw;
 
   genvar i;
   generate
@@ -92,7 +88,7 @@ module bridge (
       IOBUF ppu_data_buf (
           .IO(s_cartridge_raw_ppu_data[i]),
           .I (m_cartridge_ppu_d_out[i]),
-          .O (m_cartridge_ppu_d_in[i]),
+          .O (ppu_data_in_raw[i]),
           .T (~ppu_d_tx_en)
       );
     end
@@ -163,6 +159,7 @@ module bridge (
   assign m_cartridge_cpu_rw   = cpu_rw_lat;
   assign m_cartridge_cpu_a    = cpu_addr_lat;
   assign m_cartridge_cpu_d_in = cpu_data_lat;
+  assign cpu_d_tx_en          = ~romsel_n_filt & cpu_rw_lat;
 
   // --- PPU ------------------------------------------------------------------
   wire ppu_rd_n_sync;
@@ -245,4 +242,5 @@ module bridge (
   assign m_cartridge_ppu_wr_n = ppu_wr_n_filt;
   assign m_cartridge_ppu_a    = ppu_addr_lat;
   assign m_cartridge_ppu_d_in = ppu_data_lat;
+  assign ppu_d_tx_en          = ~ppu_rd_n_filt & ~ppu_a13_n_filt;
 endmodule
