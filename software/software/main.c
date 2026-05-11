@@ -8,19 +8,34 @@
 #include <stdlib.h>
 #include <xil_util.h>
 #include <xdevcfg.h>
+#include <string.h>
 
 #define PRG_ROM_BRAM_ADDR  XPAR_AXI_BRAM_CTRL_PRG_ROM_BASEADDR
 #define CHR_ROM_BRAM_ADDR  XPAR_AXI_BRAM_CTRL_CHR_ROM_BASEADDR
 
-#define FILE_NAME "ice.nes"
 #define HEADER_SIZE 16
-
-#define DCFG_DEVICE_ID  0
-#define MAX_BIT_SIZE    (4 * 1024 * 1024)
+#define DCFG_DEVICE_ID 0
+#define MAX_BIT_SIZE (4 * 1024 * 1024)
 
 static FATFS g_fatfs;
 static uint8_t bit_buffer[MAX_BIT_SIZE] __attribute__((aligned(64)));
 static XDcfg   dcfg_inst;
+
+FRESULT find_first_nes(char *found_filename) {
+    DIR dir;
+    FILINFO fno;
+
+    // Search root ("/") for any file matching "*.nes"
+    FRESULT res = f_findfirst(&dir, &fno, "/", "*.nes");
+    
+    if (res == FR_OK && fno.fname[0]) {
+        strcpy(found_filename, fno.fname);
+        return FR_OK;
+    }
+
+    return FR_NO_FILE;
+}
+
 
 /* ── DFX: load a partial bitstream by mapper number ── */
 int load_mapper_bitstream(uint16_t mapper) {
@@ -38,7 +53,7 @@ int load_mapper_bitstream(uint16_t mapper) {
 
     xil_printf("Mapper %d: loading '%s'\r\n", mapper, filename);
 
-    /* ── 1. Open bitstream ── */
+    /* ── 1. Open partial bitstream ── */
     FIL     fil;
     FRESULT res;
     UINT    byte_read;
@@ -146,6 +161,7 @@ int main() {
     FRESULT res;
     UINT byte_read;
     uint8_t header_buffer[HEADER_SIZE];
+    char target_file[256]; 
 
     res = f_mount(&g_fatfs, "0:/", 1);
     if (res != FR_OK) {
@@ -154,7 +170,14 @@ int main() {
     }
     xil_printf("Mounted OK\r\n");
 
-    res = f_open(&fil, FILE_NAME, FA_READ);
+    res = find_first_nes(target_file);
+    if (res != FR_OK) {
+        xil_printf("ERROR: No .nes files found on SD card!\r\n");
+        return XST_FAILURE;
+    }
+    xil_printf("Found ROM: %s\r\n", target_file);
+
+    res = f_open(&fil, target_file, FA_READ);
     if (res != FR_OK) {
         xil_printf("ERROR: open failed\r\n");
         return XST_FAILURE;
