@@ -17,6 +17,7 @@
 #define HEADER_SIZE 16
 #define DCFG_DEVICE_ID 0
 #define MAX_BIT_SIZE (4 * 1024 * 1024)
+#define FILE_NAME "" //uses find_first_nes if empty
 
 static FATFS g_fatfs;
 static uint8_t bit_buffer[MAX_BIT_SIZE] __attribute__((aligned(64)));
@@ -170,6 +171,7 @@ int main() {
     FRESULT res;
     UINT byte_read;
     FILINFO fno;
+    const char* target_name;
     uint8_t header_buffer[HEADER_SIZE];
     
     res = f_mount(&g_fatfs, "0:/", 1);
@@ -179,14 +181,21 @@ int main() {
     }
     xil_printf("Mounted OK\r\n");
     
+    
     if (find_first_nes(&fno) != FR_OK) {
         xil_printf("ERROR: No .nes file found!\r\n");
         return XST_FAILURE;
     }
     
-    xil_printf("Found ROM: %s (%u bytes)\r\n", fno.fname, (uint32_t)fno.fsize);
+    if (strlen(FILE_NAME) > 0) {
+        target_name = FILE_NAME;
+    } else {
+        target_name = fno.fname;
+    }
     
-    res = f_open(&fil, fno.fname, FA_READ);
+    xil_printf("Target ROM: %s (%u bytes)\r\n", target_name, (uint32_t)fno.fsize);
+    
+    res = f_open(&fil, target_name, FA_READ);
     if (res != FR_OK) {
         xil_printf("ERROR: open failed\r\n");
         return XST_FAILURE;
