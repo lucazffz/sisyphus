@@ -9,6 +9,7 @@
 #include <xil_util.h>
 #include <xdevcfg.h>
 #include <string.h>
+#include "xil_cache.h"
 
 #define PRG_ROM_BRAM_ADDR  XPAR_AXI_BRAM_CTRL_PRG_ROM_BASEADDR
 #define CHR_ROM_BRAM_ADDR  XPAR_AXI_BRAM_CTRL_CHR_ROM_BASEADDR
@@ -21,18 +22,26 @@ static FATFS g_fatfs;
 static uint8_t bit_buffer[MAX_BIT_SIZE] __attribute__((aligned(64)));
 static XDcfg   dcfg_inst;
 
-FRESULT find_first_nes(char *found_filename) {
+FRESULT find_first_nes(FILINFO *fno) {
     DIR dir;
-    FILINFO fno;
+    FRESULT res;
 
-    // Search root ("/") for any file matching "*.nes"
-    FRESULT res = f_findfirst(&dir, &fno, "/", "*.nes");
-    
-    if (res == FR_OK && fno.fname[0]) {
-        strcpy(found_filename, fno.fname);
-        return FR_OK;
+    res = f_opendir(&dir, "/");
+    if (res != FR_OK) return res;
+
+    while (1) {
+        res = f_readdir(&dir, fno);
+        if (res != FR_OK || &fno[0] == 0) break; // End of directory
+
+        if (!(fno->fattrib & AM_DIR)) {
+            if (strstr(fno->fname, ".nes") || strstr(fno->fname, ".NES")) {
+                f_closedir(&dir);
+                return FR_OK;
+            }
+        }
     }
 
+    f_closedir(&dir);
     return FR_NO_FILE;
 }
 
@@ -160,24 +169,24 @@ int main() {
     FIL fil;
     FRESULT res;
     UINT byte_read;
+    FILINFO fno;
     uint8_t header_buffer[HEADER_SIZE];
-    char target_file[256]; 
-
+    
     res = f_mount(&g_fatfs, "0:/", 1);
     if (res != FR_OK) {
         xil_printf("ERROR: mount failed\r\n");
         return XST_FAILURE;
     }
     xil_printf("Mounted OK\r\n");
-
-    res = find_first_nes(target_file);
-    if (res != FR_OK) {
-        xil_printf("ERROR: No .nes files found on SD card!\r\n");
+    
+    if (find_first_nes(&fno) != FR_OK) {
+        xil_printf("ERROR: No .nes file found!\r\n");
         return XST_FAILURE;
     }
-    xil_printf("Found ROM: %s\r\n", target_file);
-
-    res = f_open(&fil, target_file, FA_READ);
+    
+    xil_printf("Found ROM: %s (%u bytes)\r\n", fno.fname, (uint32_t)fno.fsize);
+    
+    res = f_open(&fil, fno.fname, FA_READ);
     if (res != FR_OK) {
         xil_printf("ERROR: open failed\r\n");
         return XST_FAILURE;
