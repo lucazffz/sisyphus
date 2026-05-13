@@ -8,19 +8,44 @@
 #include <stdlib.h>
 #include <xil_util.h>
 #include <xdevcfg.h>
+#include <string.h>
+#include "xil_cache.h"
 
 #define PRG_ROM_BRAM_ADDR  XPAR_AXI_BRAM_CTRL_PRG_ROM_BASEADDR
 #define CHR_ROM_BRAM_ADDR  XPAR_AXI_BRAM_CTRL_CHR_ROM_BASEADDR
 
-#define FILE_NAME "ice.nes"
 #define HEADER_SIZE 16
-
-#define DCFG_DEVICE_ID  0
-#define MAX_BIT_SIZE    (4 * 1024 * 1024)
+#define DCFG_DEVICE_ID 0
+#define MAX_BIT_SIZE (4 * 1024 * 1024)
+#define FILE_NAME "" //uses find_first_nes if empty
 
 static FATFS g_fatfs;
 static uint8_t bit_buffer[MAX_BIT_SIZE] __attribute__((aligned(64)));
 static XDcfg   dcfg_inst;
+
+FRESULT find_first_nes(FILINFO *fno) {
+    DIR dir;
+    FRESULT res;
+
+    res = f_opendir(&dir, "/");
+    if (res != FR_OK) return res;
+
+    while (1) {
+        res = f_readdir(&dir, fno);
+        if (res != FR_OK || &fno[0] == 0) break; // End of directory
+
+        if (!(fno->fattrib & AM_DIR)) {
+            if (strstr(fno->fname, ".nes") || strstr(fno->fname, ".NES")) {
+                f_closedir(&dir);
+                return FR_OK;
+            }
+        }
+    }
+
+    f_closedir(&dir);
+    return FR_NO_FILE;
+}
+
 
 /* ── DFX: load a partial bitstream by mapper number ── */
 int load_mapper_bitstream(uint16_t mapper) {
@@ -38,7 +63,7 @@ int load_mapper_bitstream(uint16_t mapper) {
 
     xil_printf("Mapper %d: loading '%s'\r\n", mapper, filename);
 
-    /* ── 1. Open bitstream ── */
+    /* ── 1. Open partial bitstream ── */
     FIL     fil;
     FRESULT res;
     UINT    byte_read;
@@ -145,16 +170,32 @@ int main() {
     FIL fil;
     FRESULT res;
     UINT byte_read;
+    FILINFO fno;
+    const char* target_name;
     uint8_t header_buffer[HEADER_SIZE];
-
+    
     res = f_mount(&g_fatfs, "0:/", 1);
     if (res != FR_OK) {
         xil_printf("ERROR: mount failed\r\n");
         return XST_FAILURE;
     }
     xil_printf("Mounted OK\r\n");
-
-    res = f_open(&fil, FILE_NAME, FA_READ);
+    
+    
+    if (find_first_nes(&fno) != FR_OK) {
+        xil_printf("ERROR: No .nes file found!\r\n");
+        return XST_FAILURE;
+    }
+    
+    if (strlen(FILE_NAME) > 0) {
+        target_name = FILE_NAME;
+    } else {
+        target_name = fno.fname;
+    }
+    
+    xil_printf("Target ROM: %s (%u bytes)\r\n", target_name, (uint32_t)fno.fsize);
+    
+    res = f_open(&fil, target_name, FA_READ);
     if (res != FR_OK) {
         xil_printf("ERROR: open failed\r\n");
         return XST_FAILURE;

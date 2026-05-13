@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Root MajorVersion="0" MinorVersion="43">
+  <CompositeFile CompositeFileTopName="system_top" CanBeSetAsTop="false" CanDisplayChildGraph="true">
+    <Description>Composite Fileset</Description>
+    <Generation Name="SYNTHESIS" State="RESET" Timestamp="1778528321"/>
+    <Generation Name="SIMULATION" State="RESET" Timestamp="1778528321"/>
+    <Generation Name="IMPLEMENTATION" State="RESET" Timestamp="1778528321"/>
+    <Generation Name="HW_HANDOFF" State="RESET" Timestamp="1778528321"/>
+    <Generation Name="INSTANTIATION_TEMPLATE" State="RESET" Timestamp="1778528321"/>
+    <FileCollection Name="SOURCES" Type="SOURCES"/>
+    <BlockContainerCollection>
+      <BlockContainer InstPath="/mapper" IsPR="true" State="Generated">
+        <ActiveVariantSynth FileName="bd/nrom_inst_0/nrom_inst_0.bd"/>
+        <ActiveVariantSim FileName="bd/nrom_inst_0/nrom_inst_0.bd"/>
+        <VariantsCollection>
+          <BDFile BDFilePath="bd/nrom_inst_0/nrom_inst_0.bd" BDFileset="nrom_inst_0" BDSourceFile="../nrom/nrom.bd" BDSourceFileset="sources_1" BDVariantType="ALL"/>
+          <BDFile BDFilePath="bd/uxrom_inst_1/uxrom_inst_1.bd" BDFileset="uxrom_inst_1" BDSourceFile="../uxrom/uxrom.bd" BDSourceFileset="sources_1" BDVariantType="ALL"/>
+        </VariantsCollection>
+      </BlockContainer>
+    </BlockContainerCollection>
+    <ReferenceCollection>
+      <ModuleReference TargetName="uxrom" Type="Block Design" SubInstancePath="design_1_uxrom_0">
+        <TopFile Name="../uxrom/uxrom.bd"/>
+        <FileCollection>
+          <File Name="../../rtl/uxrom_mapper.v"/>
+          <File Name="../uxrom/uxrom.bd"/>
+        </FileCollection>
+      </ModuleReference>
+      <ModuleReference TargetName="nrom" Type="Block Design" SubInstancePath="system_top_nrom_0">
+        <TopFile Name="../nrom/nrom.bd"/>
+        <FileCollection>
+          <File Name="../../rtl/nrom_mapper.v"/>
+          <File Name="../nrom/nrom.bd"/>
+        </FileCollection>
+      </ModuleReference>
+    </ReferenceCollection>
+  </CompositeFile>
+</Root>

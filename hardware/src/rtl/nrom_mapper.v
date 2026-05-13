@@ -24,7 +24,7 @@ module nrom_mapper (
     (* X_INTERFACE_INFO = "xilinx.com:interface:bram_rtl:1.0 BRAM_PRG_ROM ADDR" *) output [14:0] bram_prg_rom_addr,
     (* X_INTERFACE_INFO = "xilinx.com:interface:bram_rtl:1.0 BRAM_PRG_ROM DIN"  *) output [31:0] bram_prg_rom_din,
     (* X_INTERFACE_INFO = "xilinx.com:interface:bram_rtl:1.0 BRAM_PRG_ROM DOUT" *) input  [31:0] bram_prg_rom_dout,
-    // (* X_INTERFACE_INFO = "xilinx.com:interface:bram_rtl:1.0 BRAM_PRG_ROM CLK"  *) output bram_prg_rom_clk,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:bram_rtl:1.0 BRAM_PRG_ROM CLK"  *) output bram_prg_rom_clk,
     (* X_INTERFACE_INFO = "xilinx.com:interface:bram_rtl:1.0 BRAM_PRG_ROM EN"   *) output bram_prg_rom_en,
     (* X_INTERFACE_INFO = "xilinx.com:interface:bram_rtl:1.0 BRAM_PRG_ROM RST"  *) output bram_prg_rom_rst,
     (* X_INTERFACE_INFO = "xilinx.com:interface:bram_rtl:1.0 BRAM_PRG_ROM WE"   *) output [3:0] bram_prg_rom_we,
@@ -34,28 +34,25 @@ module nrom_mapper (
     (* X_INTERFACE_INFO = "xilinx.com:interface:bram_rtl:1.0 BRAM_CHR_ROM ADDR" *) output [12:0] bram_chr_rom_addr,
     (* X_INTERFACE_INFO = "xilinx.com:interface:bram_rtl:1.0 BRAM_CHR_ROM DIN"  *) output [31:0] bram_chr_rom_din,
     (* X_INTERFACE_INFO = "xilinx.com:interface:bram_rtl:1.0 BRAM_CHR_ROM DOUT" *) input  [31:0] bram_chr_rom_dout,
-    // (* X_INTERFACE_INFO = "xilinx.com:interface:bram_rtl:1.0 BRAM_CHR_ROM CLK"  *) output bram_chr_rom_clk,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:bram_rtl:1.0 BRAM_CHR_ROM CLK"  *) output bram_chr_rom_clk,
     (* X_INTERFACE_INFO = "xilinx.com:interface:bram_rtl:1.0 BRAM_CHR_ROM EN"   *) output bram_chr_rom_en,
     (* X_INTERFACE_INFO = "xilinx.com:interface:bram_rtl:1.0 BRAM_CHR_ROM RST"  *) output bram_chr_rom_rst,
     (* X_INTERFACE_INFO = "xilinx.com:interface:bram_rtl:1.0 BRAM_CHR_ROM WE"   *) output [3:0] bram_chr_rom_we,
     // verilog_format: on
 
+    input clk,
     input  en,
-    output cpu_d_tx_en,
-    output ppu_d_tx_en,
 
-    input nametable_arrangement,  // 0: horizontal, 1: vertical
-    input prg_rom_cap  // 0: 16 KiB, 1: 32 KiB
+    input nametable_arrangement_sel,  // 0: horizontal, 1: vertical
+    input prg_size_sel  // 0: 16 KiB, 1: 32 KiB
 );
-  assign cpu_d_tx_en = ~cartridge_romsel_n & cartridge_cpu_rw;
-  assign ppu_d_tx_en = ~cartridge_ppu_rd_n & ~cartridge_ppu_a[13];
 
   // PRG ROM MEMORY
   wire [1:0] prg_byte_offset = cartridge_cpu_a[1:0];
   wire [7:0] prg_target_byte = bram_prg_rom_dout >> (prg_byte_offset * 8);
 
-  assign bram_prg_rom_addr = prg_rom_cap ? cartridge_cpu_a[14:0] : {1'b0, cartridge_cpu_a[13:0]};
-  // assign bram_prg_rom_clk = aclk;
+  assign bram_prg_rom_addr = prg_size_sel ? cartridge_cpu_a[14:0] : {1'b0, cartridge_cpu_a[13:0]};
+  assign bram_prg_rom_clk = clk;
   assign bram_prg_rom_rst = 0;
   assign bram_prg_rom_en = en;
   assign bram_prg_rom_we = 0;
@@ -68,7 +65,7 @@ module nrom_mapper (
   wire [7:0] chr_target_byte = bram_chr_rom_dout >> (chr_byte_offset * 8);
 
   assign bram_chr_rom_addr = cartridge_ppu_a[12:0];
-  // assign bram_chr_rom_clk = aclk;
+  assign bram_chr_rom_clk = clk;
   assign bram_chr_rom_rst = 0;
   assign bram_chr_rom_en = en;
   assign bram_chr_rom_we = 0;
@@ -79,5 +76,5 @@ module nrom_mapper (
   // OTHER
   assign cartridge_irq_n = 1;
   assign cartridge_ciram_ce_n = ~cartridge_ppu_a[13];
-  assign cartridge_ciram_a10 = nametable_arrangement ? cartridge_ppu_a[10] : cartridge_ppu_a[11];
+  assign cartridge_ciram_a10 = nametable_arrangement_sel ? cartridge_ppu_a[11] : cartridge_ppu_a[10];
 endmodule

@@ -1,7 +1,7 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0xDE766E5E3B277797",
+      "boundary_crc": "0xFAAC5D8BBDB28BFB",
       "device": "xc7z020clg484-1",
       "name": "uxrom",
       "rev_ctrl_bd_flag": "RevCtrlBdOff",
@@ -10,9 +10,10 @@
       "validated": "true"
     },
     "design_tree": {
-      "ilconstant_0": "",
       "ilconstant_1": "",
-      "uxrom_mapper_0": ""
+      "uxrom_mapper_0": "",
+      "axi_uxrom_config_0": "",
+      "ilconstant_0": ""
     },
     "interface_ports": {
       "S_AXI_CTRL": {
@@ -33,14 +34,14 @@
             "value": "0"
           },
           "CLK_DOMAIN": {
-            "value": "uxrom_s_axi_aclk",
+            "value": "uxrom_axi_aclk",
             "value_src": "default"
           },
           "DATA_WIDTH": {
             "value": "32"
           },
           "FREQ_HZ": {
-            "value": "1e+08"
+            "value": "100000000"
           },
           "HAS_BRESP": {
             "value": "1"
@@ -76,7 +77,7 @@
             "value": "0"
           },
           "MAX_BURST_LENGTH": {
-            "value": "256"
+            "value": "1"
           },
           "NUM_READ_OUTSTANDING": {
             "value": "1"
@@ -94,7 +95,7 @@
             "value": "0.0"
           },
           "PROTOCOL": {
-            "value": "AXI4"
+            "value": "AXI4LITE"
           },
           "READ_WRITE_MODE": {
             "value": "READ_WRITE"
@@ -106,7 +107,7 @@
             "value": "0"
           },
           "SUPPORTS_NARROW_BURST": {
-            "value": "1"
+            "value": "0"
           },
           "WUSER_BITS_PER_BYTE": {
             "value": "0"
@@ -129,8 +130,103 @@
         },
         "hdl_attributes": {
           "LOCKED": {
-            "value": "FALSE",
-            "value_src": "default"
+            "value": "true"
+          }
+        },
+        "port_maps": {
+          "AWADDR": {
+            "physical_name": "S_AXI_CTRL_awaddr",
+            "direction": "I",
+            "left": "3",
+            "right": "0"
+          },
+          "AWPROT": {
+            "physical_name": "S_AXI_CTRL_awprot",
+            "direction": "I",
+            "left": "2",
+            "right": "0"
+          },
+          "AWVALID": {
+            "physical_name": "S_AXI_CTRL_awvalid",
+            "direction": "I"
+          },
+          "AWREADY": {
+            "physical_name": "S_AXI_CTRL_awready",
+            "direction": "O"
+          },
+          "WDATA": {
+            "physical_name": "S_AXI_CTRL_wdata",
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "WSTRB": {
+            "physical_name": "S_AXI_CTRL_wstrb",
+            "direction": "I",
+            "left": "3",
+            "right": "0"
+          },
+          "WVALID": {
+            "physical_name": "S_AXI_CTRL_wvalid",
+            "direction": "I"
+          },
+          "WREADY": {
+            "physical_name": "S_AXI_CTRL_wready",
+            "direction": "O"
+          },
+          "BRESP": {
+            "physical_name": "S_AXI_CTRL_bresp",
+            "direction": "O",
+            "left": "1",
+            "right": "0"
+          },
+          "BVALID": {
+            "physical_name": "S_AXI_CTRL_bvalid",
+            "direction": "O"
+          },
+          "BREADY": {
+            "physical_name": "S_AXI_CTRL_bready",
+            "direction": "I"
+          },
+          "ARADDR": {
+            "physical_name": "S_AXI_CTRL_araddr",
+            "direction": "I",
+            "left": "3",
+            "right": "0"
+          },
+          "ARPROT": {
+            "physical_name": "S_AXI_CTRL_arprot",
+            "direction": "I",
+            "left": "2",
+            "right": "0"
+          },
+          "ARVALID": {
+            "physical_name": "S_AXI_CTRL_arvalid",
+            "direction": "I"
+          },
+          "ARREADY": {
+            "physical_name": "S_AXI_CTRL_arready",
+            "direction": "O"
+          },
+          "RDATA": {
+            "physical_name": "S_AXI_CTRL_rdata",
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "RRESP": {
+            "physical_name": "S_AXI_CTRL_rresp",
+            "direction": "O",
+            "left": "1",
+            "right": "0"
+          },
+          "RVALID": {
+            "physical_name": "S_AXI_CTRL_rvalid",
+            "direction": "O"
+          },
+          "RREADY": {
+            "physical_name": "S_AXI_CTRL_rready",
+            "direction": "I"
           }
         }
       },
@@ -157,8 +253,7 @@
         },
         "hdl_attributes": {
           "LOCKED": {
-            "value": "FALSE",
-            "value_src": "default"
+            "value": "true"
           }
         },
         "port_maps": {
@@ -219,8 +314,7 @@
         },
         "hdl_attributes": {
           "LOCKED": {
-            "value": "FALSE",
-            "value_src": "default"
+            "value": "true"
           }
         },
         "port_maps": {
@@ -249,7 +343,7 @@
           "ADDR": {
             "physical_name": "BRAM_PRG_MEM_addr",
             "direction": "O",
-            "left": "17",
+            "left": "14",
             "right": "0"
           },
           "RST": {
@@ -264,15 +358,10 @@
         "vlnv": "user:user:cartridge_rtl:1.0",
         "hdl_attributes": {
           "LOCKED": {
-            "value": "FALSE",
-            "value_src": "default"
+            "value": "true"
           }
         },
         "port_maps": {
-          "M2": {
-            "physical_name": "S_CARTRIDGE_m2",
-            "direction": "I"
-          },
           "CIRAM_A10": {
             "physical_name": "S_CARTRIDGE_ciram_a10",
             "direction": "O"
@@ -309,12 +398,6 @@
             "physical_name": "S_CARTRIDGE_romsel_n",
             "direction": "I"
           },
-          "CPU_DATA_IN": {
-            "physical_name": "S_CARTRIDGE_cpu_data_in",
-            "direction": "I",
-            "left": "7",
-            "right": "0"
-          },
           "PPU_DATA_OUT": {
             "physical_name": "S_CARTRIDGE_ppu_data_out",
             "direction": "O",
@@ -331,33 +414,452 @@
       }
     },
     "ports": {
-      "mapper_rst": {
+      "BRAM_CHR_MEM_en": {
+        "direction": "O",
+        "bd_attributes": {
+          "IGNORE_IN_HDLGEN": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "BRAM_CHR_MEM_dout": {
+        "direction": "I",
+        "left": "31",
+        "right": "0",
+        "bd_attributes": {
+          "IGNORE_IN_HDLGEN": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "BRAM_CHR_MEM_din": {
+        "direction": "O",
+        "left": "31",
+        "right": "0",
+        "bd_attributes": {
+          "IGNORE_IN_HDLGEN": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "BRAM_CHR_MEM_we": {
+        "direction": "O",
+        "left": "3",
+        "right": "0",
+        "bd_attributes": {
+          "IGNORE_IN_HDLGEN": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "BRAM_CHR_MEM_addr": {
+        "direction": "O",
+        "left": "12",
+        "right": "0",
+        "bd_attributes": {
+          "IGNORE_IN_HDLGEN": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "BRAM_CHR_MEM_rst": {
+        "type": "rst",
+        "direction": "O",
+        "parameters": {
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "POLARITY": {
+            "value": "ACTIVE_LOW",
+            "value_src": "default"
+          }
+        },
+        "bd_attributes": {
+          "IGNORE_IN_HDLGEN": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "BRAM_PRG_MEM_en": {
+        "direction": "O",
+        "bd_attributes": {
+          "IGNORE_IN_HDLGEN": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "BRAM_PRG_MEM_dout": {
+        "direction": "I",
+        "left": "31",
+        "right": "0",
+        "bd_attributes": {
+          "IGNORE_IN_HDLGEN": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "BRAM_PRG_MEM_din": {
+        "direction": "O",
+        "left": "31",
+        "right": "0",
+        "bd_attributes": {
+          "IGNORE_IN_HDLGEN": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "BRAM_PRG_MEM_we": {
+        "direction": "O",
+        "left": "3",
+        "right": "0",
+        "bd_attributes": {
+          "IGNORE_IN_HDLGEN": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "BRAM_PRG_MEM_addr": {
+        "direction": "O",
+        "left": "14",
+        "right": "0",
+        "bd_attributes": {
+          "IGNORE_IN_HDLGEN": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "BRAM_PRG_MEM_rst": {
+        "type": "rst",
+        "direction": "O",
+        "parameters": {
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "POLARITY": {
+            "value": "ACTIVE_LOW",
+            "value_src": "default"
+          }
+        },
+        "bd_attributes": {
+          "IGNORE_IN_HDLGEN": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "S_CARTRIDGE_ciram_a10": {
+        "direction": "O",
+        "bd_attributes": {
+          "IGNORE_IN_HDLGEN": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "S_CARTRIDGE_ppu_rd_n": {
+        "direction": "I",
+        "bd_attributes": {
+          "IGNORE_IN_HDLGEN": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "S_CARTRIDGE_irq_n": {
+        "direction": "O",
+        "bd_attributes": {
+          "IGNORE_IN_HDLGEN": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "S_CARTRIDGE_cpu_rw": {
+        "direction": "I",
+        "bd_attributes": {
+          "IGNORE_IN_HDLGEN": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "S_CARTRIDGE_cpu_addr": {
+        "direction": "I",
+        "left": "14",
+        "right": "0",
+        "bd_attributes": {
+          "IGNORE_IN_HDLGEN": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "S_CARTRIDGE_ppu_addr": {
+        "direction": "I",
+        "left": "13",
+        "right": "0",
+        "bd_attributes": {
+          "IGNORE_IN_HDLGEN": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "S_CARTRIDGE_ciram_ce_n": {
+        "direction": "O",
+        "bd_attributes": {
+          "IGNORE_IN_HDLGEN": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "S_CARTRIDGE_romsel_n": {
+        "direction": "I",
+        "bd_attributes": {
+          "IGNORE_IN_HDLGEN": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "S_CARTRIDGE_ppu_data_out": {
+        "direction": "O",
+        "left": "7",
+        "right": "0",
+        "bd_attributes": {
+          "IGNORE_IN_HDLGEN": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "S_CARTRIDGE_cpu_data_out": {
+        "direction": "O",
+        "left": "7",
+        "right": "0",
+        "bd_attributes": {
+          "IGNORE_IN_HDLGEN": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "S_AXI_CTRL_awaddr": {
+        "direction": "I",
+        "left": "3",
+        "right": "0",
+        "bd_attributes": {
+          "IGNORE_IN_HDLGEN": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "S_AXI_CTRL_awprot": {
+        "direction": "I",
+        "left": "2",
+        "right": "0",
+        "bd_attributes": {
+          "IGNORE_IN_HDLGEN": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "S_AXI_CTRL_awvalid": {
+        "direction": "I",
+        "bd_attributes": {
+          "IGNORE_IN_HDLGEN": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "S_AXI_CTRL_awready": {
+        "direction": "O",
+        "bd_attributes": {
+          "IGNORE_IN_HDLGEN": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "S_AXI_CTRL_wdata": {
+        "direction": "I",
+        "left": "31",
+        "right": "0",
+        "bd_attributes": {
+          "IGNORE_IN_HDLGEN": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "S_AXI_CTRL_wstrb": {
+        "direction": "I",
+        "left": "3",
+        "right": "0",
+        "bd_attributes": {
+          "IGNORE_IN_HDLGEN": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "S_AXI_CTRL_wvalid": {
+        "direction": "I",
+        "bd_attributes": {
+          "IGNORE_IN_HDLGEN": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "S_AXI_CTRL_wready": {
+        "direction": "O",
+        "bd_attributes": {
+          "IGNORE_IN_HDLGEN": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "S_AXI_CTRL_bresp": {
+        "direction": "O",
+        "left": "1",
+        "right": "0",
+        "bd_attributes": {
+          "IGNORE_IN_HDLGEN": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "S_AXI_CTRL_bvalid": {
+        "direction": "O",
+        "bd_attributes": {
+          "IGNORE_IN_HDLGEN": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "S_AXI_CTRL_bready": {
+        "direction": "I",
+        "bd_attributes": {
+          "IGNORE_IN_HDLGEN": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "S_AXI_CTRL_araddr": {
+        "direction": "I",
+        "left": "3",
+        "right": "0",
+        "bd_attributes": {
+          "IGNORE_IN_HDLGEN": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "S_AXI_CTRL_arprot": {
+        "direction": "I",
+        "left": "2",
+        "right": "0",
+        "bd_attributes": {
+          "IGNORE_IN_HDLGEN": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "S_AXI_CTRL_arvalid": {
+        "direction": "I",
+        "bd_attributes": {
+          "IGNORE_IN_HDLGEN": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "S_AXI_CTRL_arready": {
+        "direction": "O",
+        "bd_attributes": {
+          "IGNORE_IN_HDLGEN": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "S_AXI_CTRL_rdata": {
+        "direction": "O",
+        "left": "31",
+        "right": "0",
+        "bd_attributes": {
+          "IGNORE_IN_HDLGEN": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "S_AXI_CTRL_rresp": {
+        "direction": "O",
+        "left": "1",
+        "right": "0",
+        "bd_attributes": {
+          "IGNORE_IN_HDLGEN": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "S_AXI_CTRL_rvalid": {
+        "direction": "O",
+        "bd_attributes": {
+          "IGNORE_IN_HDLGEN": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "S_AXI_CTRL_rready": {
+        "direction": "I",
+        "bd_attributes": {
+          "IGNORE_IN_HDLGEN": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
+      },
+      "aresetn": {
         "direction": "I"
       },
-      "mapper_en": {
-        "direction": "I"
-      },
-      "mapper_number": {
+      "id": {
         "direction": "O",
         "left": "7",
         "right": "0"
       },
-      "cpu_d_tx_en": {
-        "direction": "O"
-      },
-      "ppu_d_tx_en": {
-        "direction": "O"
+      "clk": {
+        "direction": "I"
       }
     },
     "components": {
-      "ilconstant_0": {
-        "vlnv": "xilinx.com:inline_hdl:ilconstant:1.0",
-        "parameters": {
-          "CONST_VAL": {
-            "value": "0"
-          }
-        }
-      },
       "ilconstant_1": {
         "vlnv": "xilinx.com:inline_hdl:ilconstant:1.0",
         "parameters": {
@@ -373,7 +875,7 @@
         "vlnv": "xilinx.com:module_ref:uxrom_mapper:1.0",
         "ip_revision": "1",
         "xci_name": "uxrom_uxrom_mapper_0_1",
-        "xci_path": "ip\\uxrom_uxrom_mapper_0_1\\uxrom_uxrom_mapper_0_1.xci",
+        "xci_path": "ip/uxrom_uxrom_mapper_0_1/uxrom_uxrom_mapper_0_1.xci",
         "inst_hier_path": "uxrom_mapper_0",
         "has_run_ip_tcl": "true",
         "reference_info": {
@@ -477,8 +979,12 @@
               "ADDR": {
                 "physical_name": "bram_prg_rom_addr",
                 "direction": "O",
-                "left": "17",
+                "left": "18",
                 "right": "0"
+              },
+              "CLK": {
+                "physical_name": "bram_prg_rom_clk",
+                "direction": "O"
               },
               "RST": {
                 "physical_name": "bram_prg_rom_rst",
@@ -519,6 +1025,10 @@
                 "left": "12",
                 "right": "0"
               },
+              "CLK": {
+                "physical_name": "bram_chr_rom_clk",
+                "direction": "O"
+              },
               "RST": {
                 "physical_name": "bram_chr_rom_rst",
                 "direction": "O"
@@ -527,29 +1037,42 @@
           }
         },
         "ports": {
-          "rst": {
-            "type": "rst",
+          "clk": {
+            "type": "clk",
             "direction": "I"
           },
           "en": {
             "direction": "I"
           },
-          "cpu_d_tx_en": {
-            "direction": "O"
-          },
-          "ppu_d_tx_en": {
-            "direction": "O"
-          },
-          "nametable_arrangement": {
+          "nametable_arrangement_sel": {
             "direction": "I"
           },
-          "bank_size": {
-            "direction": "I"
+          "prg_size_sel": {
+            "direction": "I",
+            "left": "2",
+            "right": "0"
           }
         }
+      },
+      "axi_uxrom_config_0": {
+        "vlnv": "user.org:user:axi_uxrom_config:1.0",
+        "ip_revision": "2",
+        "xci_name": "uxrom_axi_uxrom_config_0_0",
+        "xci_path": "ip/uxrom_axi_uxrom_config_0_0/uxrom_axi_uxrom_config_0_0.xci",
+        "inst_hier_path": "axi_uxrom_config_0",
+        "has_run_ip_tcl": "true"
+      },
+      "ilconstant_0": {
+        "vlnv": "xilinx.com:inline_hdl:ilconstant:1.0"
       }
     },
     "interface_nets": {
+      "S_AXI_CTRL_1": {
+        "interface_ports": [
+          "S_AXI_CTRL",
+          "axi_uxrom_config_0/S00_AXI"
+        ]
+      },
       "S_CARTRIDGE_1": {
         "interface_ports": [
           "S_CARTRIDGE",
@@ -570,41 +1093,41 @@
       }
     },
     "nets": {
+      "axi_uxrom_config_0_nametable_arrangement_sel": {
+        "ports": [
+          "axi_uxrom_config_0/nametable_arrangement_sel",
+          "uxrom_mapper_0/nametable_arrangement_sel"
+        ]
+      },
+      "axi_uxrom_config_0_prg_size_sel": {
+        "ports": [
+          "axi_uxrom_config_0/prg_size_sel",
+          "uxrom_mapper_0/prg_size_sel"
+        ]
+      },
       "ilconstant_0_dout": {
         "ports": [
           "ilconstant_0/dout",
-          "uxrom_mapper_0/nametable_arrangement",
-          "uxrom_mapper_0/bank_size"
+          "uxrom_mapper_0/en"
         ]
       },
       "ilconstant_1_dout": {
         "ports": [
           "ilconstant_1/dout",
-          "mapper_number"
+          "id"
         ]
       },
-      "mapper_en_1": {
+      "mclk_1": {
         "ports": [
-          "mapper_en",
-          "uxrom_mapper_0/en"
+          "clk",
+          "axi_uxrom_config_0/s00_axi_aclk",
+          "uxrom_mapper_0/clk"
         ]
       },
-      "mapper_rst_1": {
+      "s_axi_resetn_1": {
         "ports": [
-          "mapper_rst",
-          "uxrom_mapper_0/rst"
-        ]
-      },
-      "uxrom_mapper_0_cpu_d_tx_en": {
-        "ports": [
-          "uxrom_mapper_0/cpu_d_tx_en",
-          "cpu_d_tx_en"
-        ]
-      },
-      "uxrom_mapper_0_ppu_d_tx_en": {
-        "ports": [
-          "uxrom_mapper_0/ppu_d_tx_en",
-          "ppu_d_tx_en"
+          "aresetn",
+          "axi_uxrom_config_0/s00_axi_aresetn"
         ]
       }
     },
@@ -613,7 +1136,16 @@
         "address_spaces": {
           "S_AXI_CTRL": {
             "range": "4G",
-            "width": "32"
+            "width": "32",
+            "segments": {
+              "SEG_axi_uxrom_config_0_S00_AXI_reg": {
+                "address_block": "/axi_uxrom_config_0/S00_AXI/S00_AXI_reg",
+                "offset": "0x44A00000",
+                "range": "64K",
+                "offset_base_param": "C_S00_AXI_BASEADDR",
+                "offset_high_param": "C_S00_AXI_HIGHADDR"
+              }
+            }
           }
         }
       }

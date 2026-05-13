@@ -149,7 +149,19 @@ vivado/
 **/bd/*/*.vho
 **/bd/*/*.bda
 **/bd/*/*.bmm
+**/bd/*/*.xdc
+**/bd/*/*.sv
 **/bd/*/*.sveo
+
+# Ignore generated IP output products (instantiated IPs)
+*.gen/
+**/ip/*/sim/
+**/ip/*/synth/
+**/ip/*/impl/
+**/ip/*/ui/
+**/ip/*/*.xci.bak
+**/ip/*/*.veo
+**/ip/*/*.vho
 
 ###### for Xilinx Vivado|ISE
 .Xil/
