@@ -26,7 +26,7 @@ module bridge (
     // (* X_INTERFACE_INFO = "user:user:cartridge_raw_rtl:1.1 S_CARTRIDGE_RAW CIC_CLK"     *) input  s_cartridge_raw_cic_clk,
     // (* X_INTERFACE_INFO = "user:user:cartridge_raw_rtl:1.1 S_CARTRIDGE_RAW EXP"         *) output [9:0] s_cartridge_raw_exp,
 
-    // --- CARTRIDGE (cartridge_rtl:1.0) 
+    // --- CARTRIDGE (cartridge_rtl:1.0)
     (* X_INTERFACE_MODE = "master"                                                *)
     (* X_INTERFACE_INFO = "user:user:cartridge_rtl:1.0 M_CARTRIDGE PPU_DATA_IN"   *) output [ 7:0] m_cartridge_ppu_d_in,
     (* X_INTERFACE_INFO = "user:user:cartridge_rtl:1.0 M_CARTRIDGE PPU_DATA_OUT"  *) input  [ 7:0] m_cartridge_ppu_d_out,

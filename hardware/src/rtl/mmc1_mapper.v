@@ -38,12 +38,10 @@ module mmc1_mapper (
     // verilog_format: on
 
     //göra samma för ram också?
-    output [7:0] cpu_d_out,
-    output [7:0] ppu_d_out,
     input aclk,
     input en,
-    output cpu_d_dir,
-    output ppu_d_dir,
+    output cpu_d_tx_en,
+    output ppu_d_tx_en,
 
     input nametable_arrangement,  // 0: horizontal, 1: vertical
     input prg_rom_cap  // 0: 256 KiB, 1: 512 KiB
@@ -67,11 +65,10 @@ module mmc1_mapper (
     wire cpu_d_tx_en = ~cartridge_romsel_n & cartridge_cpu_rw;
     wire ppu_d_tx_en = ~cartridge_ppu_rd_n & cartridge_ppu_a13_n;
 
-    assign cartridge_cpu_d = cpu_d_tx_en ? cpu_d_out : 8'hZ;
-    assign cpu_d_dir = cpu_d_tx_en;
+    assign cartridge_cpu_d = cpu_d_tx_en ? prg_target_byte : 8'hZ;
 
-    assign cartridge_ppu_d = ppu_d_tx_en ? ppu_d_out : 8'hZ;
-    assign ppu_d_dir = ppu_d_tx_en;
+
+    assign cartridge_ppu_d = ppu_d_tx_en ? chr_target_byte : 8'hZ;
 
     assign cartridge_mirroring = control[1:0];
     assign cartridge_ciram_ce_n = 0;
