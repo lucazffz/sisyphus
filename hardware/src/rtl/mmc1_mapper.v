@@ -62,11 +62,10 @@ module mmc1_mapper (
     wire [31:0] prg_depth = prg_rom_cap ? 32'd524288 : 32'd262144;
     wire [31:0]chr_depth = 32'd131072;
 
-    wire cpu_d_tx_en = ~cartridge_romsel_n & cartridge_cpu_rw;
-    wire ppu_d_tx_en = ~cartridge_ppu_rd_n & cartridge_ppu_a13_n;
+    assign cpu_d_tx_en = ~cartridge_romsel_n & cartridge_cpu_rw;
+    assign ppu_d_tx_en = ~cartridge_ppu_rd_n & cartridge_ppu_a13_n;
 
     assign cartridge_cpu_d = cpu_d_tx_en ? prg_target_byte : 8'hZ;
-
 
     assign cartridge_ppu_d = ppu_d_tx_en ? chr_target_byte : 8'hZ;
 
