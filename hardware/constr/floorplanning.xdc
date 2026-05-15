@@ -1,5 +1,5 @@
 create_pblock pblock_mapper
-add_cells_to_pblock [get_pblocks pblock_mapper] [get_cells -quiet [list system_top_i/mapper]]
+add_cells_to_pblock [get_pblocks pblock_mapper] [get_cells -quiet [list system_top_i/mapper_heir/mapper]]
 resize_pblock [get_pblocks pblock_mapper] -add {SLICE_X90Y50:SLICE_X113Y149 \
                                                 DSP48_X3Y20:DSP48_X4Y59 \
                                                 RAMB18_X5Y20:RAMB18_X5Y59 \

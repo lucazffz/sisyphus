@@ -11,18 +11,17 @@ module jam_detection #(
 
     input clk,
     input en,
-    input auto_reset,
+    input resetn,
     output reg detected
 );
-  localparam RESET_VECTOR = 16'hFFFD;
   reg [19:0] counter = 0;
 
   always @(posedge clk) begin
-    if (en) begin
-      if (cartridge_cpu_a == RESET_VECTOR[14:0] && !cartridge_romsel_n && auto_reset) begin
-        detected <= 0;
-        counter  <= 0;
-      end else if (cartridge_cpu_a == 15'h7FFF && !cartridge_romsel_n) begin
+    if (~resetn) begin
+      detected <= 0;
+      counter  <= 0;
+    end else if (cartridge_cpu_a == 15'h7FFF && !cartridge_romsel_n) begin
+      if (en) begin
         if (!detected) begin
           if (counter == JAM_THRESHOLD[19:0]) detected <= 1;
           else counter <= counter + 1;

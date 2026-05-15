@@ -46,238 +46,227 @@ module mmc1_mapper (
     input nametable_arrangement,  // 0: horizontal, 1: vertical
     input prg_rom_cap  // 0: 256 KiB, 1: 512 KiB
 );
-    reg [4:0] shift_reg;
-    reg [2:0] shift_count;
+  reg [4:0] shift_reg;
+  reg [2:0] shift_count;
 
-    reg [4:0] control;
-    reg [4:0] chr_bank_0;
-    reg [4:0] chr_bank_1;
-    reg [4:0] prg_bank;
+  reg [4:0] control;
+  reg [4:0] chr_bank_0;
+  reg [4:0] chr_bank_1;
+  reg [4:0] prg_bank;
 
-    wire cartridge_ppu_a13_n = !cartridge_ppu_a[13];
+  wire cartridge_ppu_a13_n = !cartridge_ppu_a[13];
 
-    wire [7:0] cpu_data_in = cartridge_cpu_d;
+  wire [7:0] cpu_data_in = cartridge_cpu_d;
 
-    //bank select logic
-    wire [31:0] prg_depth = prg_rom_cap ? 32'd524288 : 32'd262144;
-    wire [31:0]chr_depth = 32'd131072;
+  //bank select logic
+  wire [31:0] prg_depth = prg_rom_cap ? 32'd524288 : 32'd262144;
+  wire [31:0] chr_depth = 32'd131072;
 
-    assign cpu_d_tx_en = ~cartridge_romsel_n & cartridge_cpu_rw;
-    assign ppu_d_tx_en = ~cartridge_ppu_rd_n & cartridge_ppu_a13_n;
+  assign cpu_d_tx_en = ~cartridge_romsel_n & cartridge_cpu_rw;
+  assign ppu_d_tx_en = ~cartridge_ppu_rd_n & cartridge_ppu_a13_n;
 
-    assign cartridge_cpu_d = cpu_d_tx_en ? prg_target_byte : 8'hZ;
+  assign cartridge_cpu_d = cpu_d_tx_en ? cpu_d_out : 8'hZ;
+  assign cpu_d_dir = cpu_d_tx_en;
 
-    assign cartridge_ppu_d = ppu_d_tx_en ? chr_target_byte : 8'hZ;
+  assign cartridge_ppu_d = ppu_d_tx_en ? ppu_d_out : 8'hZ;
+  assign ppu_d_dir = ppu_d_tx_en;
 
-    assign cartridge_mirroring = control[1:0];
-    assign cartridge_ciram_ce_n = 0;
-    //assign cartridge_ciram_a10  = control[0]; // not fully correct but works for now
+  assign cartridge_mirroring = control[1:0];
+  assign cartridge_ciram_ce_n = 0;
+  //assign cartridge_ciram_a10  = control[0]; // not fully correct but works for now
 
-    assign cartridge_prg_addr = bram_prg_rom_addr;
-    assign cartridge_chr_addr = bram_chr_rom_addr;
+  assign cartridge_prg_addr = bram_prg_rom_addr;
+  assign cartridge_chr_addr = bram_chr_rom_addr;
 
-    wire [31:0] last_bank =
-    ((prg_depth * 4) >> 14) - 1;
+  wire [31:0] last_bank = ((prg_depth * 4) >> 14) - 1;
 
-    initial begin
+  initial begin
     shift_reg   = 0;
     shift_count = 0;
     control     = 5'b01100;  // MMC1 default
     chr_bank_0  = 0;
     chr_bank_1  = 0;
     prg_bank    = 0;
-    end
+  end
 
-    //mirroring control logic
-    reg ciram_a10;
-    always @(*) begin
-        case (control[1:0])
-            2'b00: ciram_a10 = 0;                       // single-screen lower
-            2'b01: ciram_a10 = 1;                       // single-screen upper
-            2'b10: ciram_a10 = cartridge_ppu_a[10]; // vertical
-            2'b11: ciram_a10 = cartridge_ppu_a[11]; // horizontal
-        endcase
-    end
+  //mirroring control logic
+  reg ciram_a10;
+  always @(*) begin
+    case (control[1:0])
+      2'b00: ciram_a10 = 0;  // single-screen lower
+      2'b01: ciram_a10 = 1;  // single-screen upper
+      2'b10: ciram_a10 = cartridge_ppu_a[10];  // vertical
+      2'b11: ciram_a10 = cartridge_ppu_a[11];  // horizontal
+    endcase
+  end
 
-assign cartridge_ciram_a10 = ciram_a10;
+  assign cartridge_ciram_a10 = ciram_a10;
 
-    always @(posedge cartridge_m2) begin
-        if (!cartridge_romsel_n && !cartridge_cpu_rw && cartridge_cpu_a >= 16'h8000) begin
-            if (cpu_data_in[7]) begin
-                shift_reg <= 0;
-                shift_count <= 0;
-                control <= control | 5'b01100;
-            end
-            else begin
-                shift_reg <= {cpu_data_in[0], shift_reg[4:1]};
-                if (shift_count == 3'd4) begin
-                    case (cartridge_cpu_a[14:13])
-                        2'b00: control     <= shift_reg;
-                        2'b01: chr_bank_0  <= shift_reg;
-                        2'b10: chr_bank_1  <= shift_reg;
-                        2'b11: prg_bank    <= shift_reg;
-                    endcase
-                shift_count <= 0;
-                shift_reg   <= 0;
-                end else begin
-                    shift_count <= shift_count + 1;
-                end
-            end
+  always @(posedge cartridge_m2) begin
+    if (!cartridge_romsel_n && !cartridge_cpu_rw && cartridge_cpu_a >= 16'h8000) begin
+      if (cpu_data_in[7]) begin
+        shift_reg <= 0;
+        shift_count <= 0;
+        control <= control | 5'b01100;
+      end else begin
+        shift_reg <= {cpu_data_in[0], shift_reg[4:1]};
+        if (shift_count == 3'd4) begin
+          case (cartridge_cpu_a[14:13])
+            2'b00: control <= shift_reg;
+            2'b01: chr_bank_0 <= shift_reg;
+            2'b10: chr_bank_1 <= shift_reg;
+            2'b11: prg_bank <= shift_reg;
+          endcase
+          shift_count <= 0;
+          shift_reg   <= 0;
+        end else begin
+          shift_count <= shift_count + 1;
         end
+      end
     end
+  end
 
-    // PRG ROM MEMORY
-    wire [ 1:0] prg_byte_offset = cartridge_cpu_a[1:0];
-    reg [7:0] prg_target_byte;
+  // PRG ROM MEMORY
+  wire [1:0] prg_byte_offset = cartridge_cpu_a[1:0];
+  reg  [7:0] prg_target_byte;
 
-    always @(*) begin
-        case (prg_byte_offset)
-            2'd0: prg_target_byte = bram_prg_rom_dout[7:0];
-            2'd1: prg_target_byte = bram_prg_rom_dout[15:8];
-            2'd2: prg_target_byte = bram_prg_rom_dout[23:16];
-            2'd3: prg_target_byte = bram_prg_rom_dout[31:24];
-        endcase
-    end
+  always @(*) begin
+    case (prg_byte_offset)
+      2'd0: prg_target_byte = bram_prg_rom_dout[7:0];
+      2'd1: prg_target_byte = bram_prg_rom_dout[15:8];
+      2'd2: prg_target_byte = bram_prg_rom_dout[23:16];
+      2'd3: prg_target_byte = bram_prg_rom_dout[31:24];
+    endcase
+  end
 
-    /*always @(*) begin
+  /*always @(*) begin
     if (prg_rom_cap) bram_prg_rom_addr = prg_bank << 13 | cartridge_cpu_addr_in[12:0];
     else bram_prg_rom_addr = prg_bank << 14 |cartridge_cpu_addr_in[13:0];
     end*/
-    function [4:0] clamp_bank;
-        input [4:0] val;
-        begin
-            if (val > last_bank)
-                clamp_bank = last_bank;
-            else
-                clamp_bank = val;
-        end
-    endfunction
-
-    reg [4:0] bank;
-    reg [14:0] prg_addr;
-    reg [4:0] bank_32;
-    reg [4:0] max_32;
-
-    always @(*) begin
-        bank = 0;
-        prg_addr = 0;
-        bram_prg_rom_addr = 0;
-        if (!cartridge_romsel_n) begin
-            prg_addr = cartridge_cpu_a - 16'h8000;
-            case (control[3:2])
-                // 32 KB mode
-                2'b00, 2'b01: begin
-                bank_32 = prg_bank >> 1;
-                max_32  = last_bank >> 1;
-
-                if (bank_32 > max_32)
-                    bank_32 = max_32;
-                bank = bank_32 << 1;
-                bram_prg_rom_addr = {bank, prg_addr[14:2]};
-                end
-                // fix first bank
-                2'b10: begin
-                    if (cartridge_cpu_a < 16'hC000)
-                        bank = 0;
-                    else
-                        bank = clamp_bank(prg_bank);
-                    bram_prg_rom_addr = {bank, prg_addr[13:2]};
-                end
-                // fix last bank
-                2'b11: begin
-                    if (cartridge_cpu_a < 16'hC000)
-                        bank = clamp_bank(prg_bank);
-                    else
-                        bank = last_bank;
-                    bram_prg_rom_addr = {bank, prg_addr[13:2]};
-                end
-                default: begin
-                    bank = 0;
-                    bram_prg_rom_addr = 0;
-                end
-            endcase
-        end
+  function [4:0] clamp_bank;
+    input [4:0] val;
+    begin
+      if (val > last_bank) clamp_bank = last_bank;
+      else clamp_bank = val;
     end
+  endfunction
 
-    assign bram_prg_rom_clk = aclk;
-    assign bram_prg_rom_rst = 0;
-    assign bram_prg_rom_en = en;
-    assign bram_prg_rom_we = 0;
-    assign bram_prg_rom_din = 0;
+  reg [ 4:0] bank;
+  reg [14:0] prg_addr;
+  reg [ 4:0] bank_32;
+  reg [ 4:0] max_32;
 
-    assign cpu_d_out = prg_target_byte;
+  always @(*) begin
+    bank = 0;
+    prg_addr = 0;
+    bram_prg_rom_addr = 0;
+    if (!cartridge_romsel_n) begin
+      prg_addr = cartridge_cpu_a - 16'h8000;
+      case (control[3:2])
+        // 32 KB mode
+        2'b00, 2'b01: begin
+          bank_32 = prg_bank >> 1;
+          max_32  = last_bank >> 1;
 
-    // CHR ROM MEMORY
-    /*wire [ 1:0] chr_byte_offset = cartridge_ppu_addr_in[1:0];
+          if (bank_32 > max_32) bank_32 = max_32;
+          bank = bank_32 << 1;
+          bram_prg_rom_addr = {bank, prg_addr[14:2]};
+        end
+        // fix first bank
+        2'b10: begin
+          if (cartridge_cpu_a < 16'hC000) bank = 0;
+          else bank = clamp_bank(prg_bank);
+          bram_prg_rom_addr = {bank, prg_addr[13:2]};
+        end
+        // fix last bank
+        2'b11: begin
+          if (cartridge_cpu_a < 16'hC000) bank = clamp_bank(prg_bank);
+          else bank = last_bank;
+          bram_prg_rom_addr = {bank, prg_addr[13:2]};
+        end
+        default: begin
+          bank = 0;
+          bram_prg_rom_addr = 0;
+        end
+      endcase
+    end
+  end
+
+  assign bram_prg_rom_clk = aclk;
+  assign bram_prg_rom_rst = 0;
+  assign bram_prg_rom_en = en;
+  assign bram_prg_rom_we = 0;
+  assign bram_prg_rom_din = 0;
+
+  assign cpu_d_out = prg_target_byte;
+
+  // CHR ROM MEMORY
+  /*wire [ 1:0] chr_byte_offset = cartridge_ppu_addr_in[1:0];
     wire [ 7:0] chr_target_byte = bram_chr_rom_dout >> (chr_byte_offset * 8);
 */
-    // -----------------------------
-    // CHR ROM MEMORY (MMC1 banking)
-    // -----------------------------
-    wire [31:0] last_chr_bank =
-    ((chr_depth * 4) >> 12) - 1;
+  // -----------------------------
+  // CHR ROM MEMORY (MMC1 banking)
+  // -----------------------------
+  wire [31:0] last_chr_bank = ((chr_depth * 4) >> 12) - 1;
 
-    function [4:0] clamp_chr_bank;
+  function [4:0] clamp_chr_bank;
     input [4:0] val;
-        begin
-            if (val > last_chr_bank)
-                clamp_chr_bank = last_chr_bank;
-            else
-                clamp_chr_bank = val;
-        end
-    endfunction
-
-    reg [4:0] chr_bank_sel;
-    reg [12:0] chr_addr;
-    reg [4:0] last_chr_bank_8k;
-
-    always @(*) begin
-        chr_bank_sel = 0;
-        chr_addr = 0;
-        bram_chr_rom_addr = 0;
-        // Only when PPU is accessing CHR ($0000–1FFF)
-        if (!cartridge_ppu_a13_n) begin
-            chr_addr = cartridge_ppu_a;
-            if (control[4] == 1'b0) begin
-                last_chr_bank_8k = last_chr_bank & 5'b11110;  // force even limit
-                chr_bank_sel = chr_bank_0 & 5'b11110;         // force even selection
-                if (chr_bank_sel > last_chr_bank_8k)
-                    chr_bank_sel = last_chr_bank_8k;
-                bram_chr_rom_addr = {chr_bank_sel, chr_addr[12:2]};
-            end else begin
-                // -------------------------
-                // 4 KB + 4 KB CHR mode
-                // -------------------------
-                if (chr_addr < 13'h1000) begin
-                    // $0000–0FFF → bank 0
-                    chr_bank_sel = clamp_chr_bank(chr_bank_0);
-                    bram_chr_rom_addr = {chr_bank_sel, chr_addr[11:2]};
-                end else begin
-                    // $1000–1FFF → bank 1
-                    chr_bank_sel = clamp_chr_bank(chr_bank_1);
-                    bram_chr_rom_addr = {chr_bank_sel, chr_addr[11:2]};
-                end
-            end
-        end
+    begin
+      if (val > last_chr_bank) clamp_chr_bank = last_chr_bank;
+      else clamp_chr_bank = val;
     end
-    // -----------------------------
-    // CHR byte extraction (safe)
-    // -----------------------------
-    reg [7:0] chr_target_byte;
-    wire [1:0] chr_byte_offset = cartridge_ppu_a[1:0];
-    always @(*) begin
-        case (chr_byte_offset)
-            2'd0: chr_target_byte = bram_chr_rom_dout[7:0];
-            2'd1: chr_target_byte = bram_chr_rom_dout[15:8];
-            2'd2: chr_target_byte = bram_chr_rom_dout[23:16];
-            2'd3: chr_target_byte = bram_chr_rom_dout[31:24];
-        endcase
-    end
+  endfunction
 
-    assign ppu_d_out = chr_target_byte;
-    assign bram_chr_rom_clk = aclk;
-    assign bram_chr_rom_rst = 0;
-    assign bram_chr_rom_en = en;
-    assign bram_chr_rom_we = 0;
-    assign bram_chr_rom_din = 0;
+  reg [ 4:0] chr_bank_sel;
+  reg [12:0] chr_addr;
+  reg [ 4:0] last_chr_bank_8k;
+
+  always @(*) begin
+    chr_bank_sel = 0;
+    chr_addr = 0;
+    bram_chr_rom_addr = 0;
+    // Only when PPU is accessing CHR ($0000–1FFF)
+    if (!cartridge_ppu_a13_n) begin
+      chr_addr = cartridge_ppu_a;
+      if (control[4] == 1'b0) begin
+        last_chr_bank_8k = last_chr_bank & 5'b11110;  // force even limit
+        chr_bank_sel     = chr_bank_0 & 5'b11110;  // force even selection
+        if (chr_bank_sel > last_chr_bank_8k) chr_bank_sel = last_chr_bank_8k;
+        bram_chr_rom_addr = {chr_bank_sel, chr_addr[12:2]};
+      end else begin
+        // -------------------------
+        // 4 KB + 4 KB CHR mode
+        // -------------------------
+        if (chr_addr < 13'h1000) begin
+          // $0000–0FFF → bank 0
+          chr_bank_sel = clamp_chr_bank(chr_bank_0);
+          bram_chr_rom_addr = {chr_bank_sel, chr_addr[11:2]};
+        end else begin
+          // $1000–1FFF → bank 1
+          chr_bank_sel = clamp_chr_bank(chr_bank_1);
+          bram_chr_rom_addr = {chr_bank_sel, chr_addr[11:2]};
+        end
+      end
+    end
+  end
+  // -----------------------------
+  // CHR byte extraction (safe)
+  // -----------------------------
+  reg  [7:0] chr_target_byte;
+  wire [1:0] chr_byte_offset = cartridge_ppu_a[1:0];
+  always @(*) begin
+    case (chr_byte_offset)
+      2'd0: chr_target_byte = bram_chr_rom_dout[7:0];
+      2'd1: chr_target_byte = bram_chr_rom_dout[15:8];
+      2'd2: chr_target_byte = bram_chr_rom_dout[23:16];
+      2'd3: chr_target_byte = bram_chr_rom_dout[31:24];
+    endcase
+  end
+
+  assign ppu_d_out = chr_target_byte;
+  assign bram_chr_rom_clk = aclk;
+  assign bram_chr_rom_rst = 0;
+  assign bram_chr_rom_en = en;
+  assign bram_chr_rom_we = 0;
+  assign bram_chr_rom_din = 0;
 endmodule

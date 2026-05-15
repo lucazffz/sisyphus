@@ -242,5 +242,5 @@ module bridge (
   assign m_cartridge_ppu_wr_n = ppu_wr_n_filt;
   assign m_cartridge_ppu_a    = ppu_addr_lat;
   assign m_cartridge_ppu_d_in = ppu_data_lat;
-  assign ppu_d_tx_en          = ~ppu_rd_n_filt & ~ppu_a13_n_filt;
+  assign ppu_d_tx_en          = ~ppu_rd_n_filt & ppu_a13_n_filt;
 endmodule
