@@ -271,7 +271,7 @@ set_property PACKAGE_PIN T22 [get_ports {led[0]}]
 #set_property PACKAGE_PIN M19 [get_ports {FMC_LA00_CC_P}];  # "FMC-LA00_CC_P"
 #set_property PACKAGE_PIN N20 [get_ports {FMC_LA01_CC_N}];  # "FMC-LA01_CC_N"
 #set_property PACKAGE_PIN N19 [get_ports {FMC_LA01_CC_P}];  # "FMC-LA01_CC_P" - corrected 6/6/16 GE
-set_property PACKAGE_PIN P18 [get_ports {S_CARTRIDGE_RAW_cpu_addr[0]}];  # "FMC-LA02_N"
+set_property PACKAGE_PIN P18 [get_ports {S_CARTRIDGE_RAW_cpu_addr[0]}]
 set_property PACKAGE_PIN P17 [get_ports ppu_d_dir]
 set_property PACKAGE_PIN P22 [get_ports {S_CARTRIDGE_RAW_cpu_addr[2]}]
 set_property PACKAGE_PIN N22 [get_ports {S_CARTRIDGE_RAW_cpu_addr[1]}]
@@ -289,7 +289,7 @@ set_property PACKAGE_PIN R21 [get_ports {S_CARTRIDGE_RAW_cpu_addr[14]}]
 set_property PACKAGE_PIN R20 [get_ports {S_CARTRIDGE_RAW_cpu_addr[13]}]
 
 set_property PACKAGE_PIN T19 [get_ports {S_CARTRIDGE_RAW_ppu_addr[12]}]
-set_property PACKAGE_PIN R19 [get_ports {S_CARTRIDGE_RAW_ppu_addr[13]}];  # "FMC-LA10_P"
+set_property PACKAGE_PIN R19 [get_ports {S_CARTRIDGE_RAW_ppu_addr[13]}]
 set_property PACKAGE_PIN N18 [get_ports {S_CARTRIDGE_RAW_ppu_addr[10]}]
 set_property PACKAGE_PIN N17 [get_ports {S_CARTRIDGE_RAW_ppu_addr[11]}]
 set_property PACKAGE_PIN P21 [get_ports {S_CARTRIDGE_RAW_ppu_addr[8]}]
@@ -373,4 +373,5 @@ set_property IOSTANDARD LVCMOS33 [get_ports -of_objects [get_iobanks 35]]
 # set_property IOSTANDARD LVCMOS18 [get_ports -of_objects [get_iobanks 35]];
 
 # Note that the bank voltage for IO Bank 13 is fixed to 3.3V on ZedBoard.
-set_property IOSTANDARD LVCMOS33 [get_ports -of_objects [get_iobanks 13]]
+
+
