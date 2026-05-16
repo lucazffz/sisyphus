@@ -82,6 +82,7 @@
         <ActiveVariantSim FileName="bd/nrom_inst_0/nrom_inst_0.bd"/>
         <VariantsCollection>
           <BDFile BDFilePath="bd/nrom_inst_0/nrom_inst_0.bd" BDFileset="nrom_inst_0" BDSourceFile="../nrom/nrom.bd" BDSourceFileset="sources_1" BDVariantType="ALL"/>
+          <BDFile BDFilePath="bd/sxrom_inst_0/sxrom_inst_0.bd" BDFileset="sxrom_inst_0" BDSourceFile="../sxrom/sxrom.bd" BDSourceFileset="sources_1" BDVariantType="ALL"/>
           <BDFile BDFilePath="bd/uxrom_inst_1/uxrom_inst_1.bd" BDFileset="uxrom_inst_1" BDSourceFile="../uxrom/uxrom.bd" BDSourceFileset="sources_1" BDVariantType="ALL"/>
         </VariantsCollection>
       </BlockContainer>
@@ -99,6 +100,13 @@
         <FileCollection>
           <File Name="../../rtl/nrom_mapper.v"/>
           <File Name="../nrom/nrom.bd"/>
+        </FileCollection>
+      </ModuleReference>
+      <ModuleReference TargetName="sxrom" Type="Block Design" SubInstancePath="system_top_sxrom_0">
+        <TopFile Name="../sxrom/sxrom.bd"/>
+        <FileCollection>
+          <File Name="../../rtl/mmc1_mapper.v"/>
+          <File Name="../sxrom/sxrom.bd"/>
         </FileCollection>
       </ModuleReference>
     </ReferenceCollection>

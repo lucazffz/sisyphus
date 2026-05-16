@@ -680,7 +680,7 @@
             "direction": "I",
             "parameters": {
               "FREQ_HZ": {
-                "value": "1e+08",
+                "value": "100000000",
                 "value_src": "user_prop"
               },
               "CLK_DOMAIN": {
@@ -1181,6 +1181,9 @@
           },
           "PCW_INCLUDE_ACP_TRANS_CHECK": {
             "value": "0"
+          },
+          "PCW_IRQ_F2P_MODE": {
+            "value": "DIRECT"
           },
           "PCW_MIO_0_IOTYPE": {
             "value": "LVCMOS 3.3V"
@@ -2638,6 +2641,9 @@
             "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
             "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
             "parameters": {
+              "MAX_BURST_LENGTH": {
+                "value": "1"
+              },
               "NUM_READ_OUTSTANDING": {
                 "value": "8"
               },
@@ -2651,6 +2657,9 @@
                 "value": "1"
               },
               "RUSER_BITS_PER_BYTE": {
+                "value": "0"
+              },
+              "SUPPORTS_NARROW_BURST": {
                 "value": "0"
               },
               "WUSER_BITS_PER_BYTE": {
@@ -2669,6 +2678,9 @@
             "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
             "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
             "parameters": {
+              "MAX_BURST_LENGTH": {
+                "value": "1"
+              },
               "NUM_READ_OUTSTANDING": {
                 "value": "8"
               },
@@ -2682,6 +2694,9 @@
                 "value": "1"
               },
               "RUSER_BITS_PER_BYTE": {
+                "value": "0"
+              },
+              "SUPPORTS_NARROW_BURST": {
                 "value": "0"
               },
               "WUSER_BITS_PER_BYTE": {
@@ -2986,13 +3001,13 @@
                 "value": "true"
               },
               "LIST_SIM_BD": {
-                "value": "uxrom.bd:nrom.bd"
+                "value": "uxrom.bd:nrom.bd:sxrom.bd"
               },
               "LIST_SYNTH_BD": {
-                "value": "uxrom.bd:nrom.bd"
+                "value": "uxrom.bd:nrom.bd:sxrom.bd"
               },
               "LOCK_PROPAGATE": {
-                "value": "true"
+                "value": "false"
               },
               "TRAINING_MODULE": {
                 "value": "nrom.bd",
@@ -3129,12 +3144,7 @@
                 "bd_attributes": {
                   "TYPE": {
                     "value": "END_POINT",
-                    "value_src": "default"
-                  }
-                },
-                "hdl_attributes": {
-                  "LOCKED": {
-                    "value": "true"
+                    "value_src": "auto"
                   }
                 },
                 "port_maps": {
@@ -3260,22 +3270,6 @@
                     "value_src": "default"
                   }
                 },
-                "base_address": {
-                  "minimum": "0x00000000",
-                  "maximum": "0xFFFFFFFF",
-                  "width": "32"
-                },
-                "apertures": {
-                  "aperture_0": {
-                    "offset": "0x00000000",
-                    "range": "4G"
-                  }
-                },
-                "hdl_attributes": {
-                  "LOCKED": {
-                    "value": "true"
-                  }
-                },
                 "port_maps": {
                   "EN": {
                     "physical_name": "BRAM_CHR_MEM_en",
@@ -3341,22 +3335,6 @@
                     "value_src": "default"
                   }
                 },
-                "base_address": {
-                  "minimum": "0x00000000",
-                  "maximum": "0xFFFFFFFF",
-                  "width": "32"
-                },
-                "apertures": {
-                  "aperture_0": {
-                    "offset": "0x00000000",
-                    "range": "4G"
-                  }
-                },
-                "hdl_attributes": {
-                  "LOCKED": {
-                    "value": "true"
-                  }
-                },
                 "port_maps": {
                   "EN": {
                     "physical_name": "BRAM_PRG_MEM_en",
@@ -3400,17 +3378,6 @@
                 "mode": "Slave",
                 "vlnv_bus_definition": "user:user:cartridge:1.0",
                 "vlnv": "user:user:cartridge_rtl:1.0",
-                "apertures": {
-                  "aperture_0": {
-                    "offset": "0x00000000",
-                    "range": "4G"
-                  }
-                },
-                "hdl_attributes": {
-                  "LOCKED": {
-                    "value": "true"
-                  }
-                },
                 "port_maps": {
                   "CIRAM_A10": {
                     "physical_name": "S_CARTRIDGE_ciram_a10",
@@ -3508,6 +3475,15 @@
                 "source_type": "all",
                 "active": "all"
               },
+              "sxrom.bd": {
+                "scoped_diagram": "sxrom_inst_0.bd",
+                "design_checksum": "0xC6F2F9726CADD23E",
+                "ref_name": "sxrom",
+                "ref_subinst_path": "system_top_sxrom_0",
+                "ref_type": "Block Design",
+                "source_type": "all",
+                "active": "none"
+              },
               "uxrom.bd": {
                 "scoped_diagram": "uxrom_inst_1.bd",
                 "design_checksum": "0x6EB5BDE9F558BB16",
@@ -3561,7 +3537,7 @@
                     "value_src": "constant"
                   },
                   "FREQ_HZ": {
-                    "value": "1e+08",
+                    "value": "100000000",
                     "value_src": "user_prop"
                   },
                   "CLK_DOMAIN": {
@@ -3629,7 +3605,7 @@
                 "direction": "I",
                 "parameters": {
                   "FREQ_HZ": {
-                    "value": "1e+08",
+                    "value": "100000000",
                     "value_src": "user_prop"
                   },
                   "CLK_DOMAIN": {
@@ -3651,6 +3627,12 @@
           }
         },
         "interface_nets": {
+          "S_AXI_CTRL_1": {
+            "interface_ports": [
+              "mapper/S_AXI_CTRL",
+              "dfx_decoupler_0/rp_AXI_MAPPER_CTRL"
+            ]
+          },
           "bridge_M_CARTRIDGE": {
             "interface_ports": [
               "S_CARTRIDGE",
@@ -3663,12 +3645,6 @@
               "mapper/S_CARTRIDGE",
               "dfx_decoupler_0/rp_CARTRIDGE",
               "jam_detection_0/S_CARTRIDGE"
-            ]
-          },
-          "dfx_decoupler_0_rp_AXI_MAPPER_CTRL": {
-            "interface_ports": [
-              "dfx_decoupler_0/rp_AXI_MAPPER_CTRL",
-              "mapper/S_AXI_CTRL"
             ]
           },
           "dfx_decoupler_0_s_BRAM_CHR_MEM": {
@@ -3743,11 +3719,11 @@
           "processing_system7_0_FCLK_CLK0": {
             "ports": [
               "clk",
-              "mapper/clk",
               "dfx_decoupler_0/aclk",
               "reset_detection_0/clk",
               "jam_detection_0/clk",
-              "dfx_decoupler_0/AXI_MAPPER_CTRL_aclk"
+              "dfx_decoupler_0/AXI_MAPPER_CTRL_aclk",
+              "mapper/clk"
             ]
           },
           "reset_detection_0_strobe_n": {
@@ -3759,9 +3735,9 @@
           "rst_ps7_0_100M_peripheral_aresetn": {
             "ports": [
               "aresetn",
-              "mapper/aresetn",
               "dfx_decoupler_0/s_axi_reg_aresetn",
-              "dfx_decoupler_0/AXI_MAPPER_CTRL_arstn"
+              "dfx_decoupler_0/AXI_MAPPER_CTRL_arstn",
+              "mapper/aresetn"
             ]
           }
         }
@@ -3931,6 +3907,7 @@
                 "address_block": "/mapper_heir/mapper/axi_nrom_config_0/S00_AXI/S00_AXI_reg",
                 "offset": "0x43C10000",
                 "range": "64K",
+                "is_excluded": "TRUE",
                 "offset_base_param": "C_S00_AXI_BASEADDR",
                 "offset_high_param": "C_S00_AXI_HIGHADDR"
               },

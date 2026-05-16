@@ -37,14 +37,10 @@ module mmc1_mapper (
     (* X_INTERFACE_INFO = "xilinx.com:interface:bram_rtl:1.0 BRAM_CHR_ROM WE"   *) output [3:0] bram_chr_rom_we,
     // verilog_format: on
 
-    //göra samma för ram också?
-    input aclk,
+    input clk,
     input en,
-    output cpu_d_tx_en,
-    output ppu_d_tx_en,
 
-    input nametable_arrangement,  // 0: horizontal, 1: vertical
-    input prg_rom_cap  // 0: 256 KiB, 1: 512 KiB
+    input prg_size_sel  // 0: 256 KiB, 1: 512 KiB
 );
   reg [4:0] shift_reg;
   reg [2:0] shift_count;
@@ -56,29 +52,13 @@ module mmc1_mapper (
 
   wire cartridge_ppu_a13_n = !cartridge_ppu_a[13];
 
-  wire [7:0] cpu_data_in = cartridge_cpu_d;
-
-  //bank select logic
-  wire [31:0] prg_depth = prg_rom_cap ? 32'd524288 : 32'd262144;
-  wire [31:0] chr_depth = 32'd131072;
-
-  assign cpu_d_tx_en = ~cartridge_romsel_n & cartridge_cpu_rw;
-  assign ppu_d_tx_en = ~cartridge_ppu_rd_n & cartridge_ppu_a13_n;
-
-  assign cartridge_cpu_d = cpu_d_tx_en ? cpu_d_out : 8'hZ;
-  assign cpu_d_dir = cpu_d_tx_en;
-
-  assign cartridge_ppu_d = ppu_d_tx_en ? ppu_d_out : 8'hZ;
-  assign ppu_d_dir = ppu_d_tx_en;
-
-  assign cartridge_mirroring = control[1:0];
+  assign cartridge_mirroring  = control[1:0];
   assign cartridge_ciram_ce_n = 0;
-  //assign cartridge_ciram_a10  = control[0]; // not fully correct but works for now
 
-  assign cartridge_prg_addr = bram_prg_rom_addr;
-  assign cartridge_chr_addr = bram_chr_rom_addr;
+  assign cartridge_prg_addr   = bram_prg_rom_addr;
+  assign cartridge_chr_addr   = bram_chr_rom_addr;
 
-  wire [31:0] last_bank = ((prg_depth * 4) >> 14) - 1;
+  wire [31:0] last_bank = (((prg_size_sel ? 2 << 18 : 2 << 17) * 4) >> 14) - 1;
 
   initial begin
     shift_reg   = 0;
@@ -104,12 +84,12 @@ module mmc1_mapper (
 
   always @(posedge cartridge_m2) begin
     if (!cartridge_romsel_n && !cartridge_cpu_rw && cartridge_cpu_a >= 16'h8000) begin
-      if (cpu_data_in[7]) begin
+      if (cartridge_ppu_d_in[7]) begin
         shift_reg <= 0;
         shift_count <= 0;
         control <= control | 5'b01100;
       end else begin
-        shift_reg <= {cpu_data_in[0], shift_reg[4:1]};
+        shift_reg <= {cartridge_cpu_d_in[0], shift_reg[4:1]};
         if (shift_count == 3'd4) begin
           case (cartridge_cpu_a[14:13])
             2'b00: control <= shift_reg;
@@ -192,7 +172,7 @@ module mmc1_mapper (
     end
   end
 
-  assign bram_prg_rom_clk = aclk;
+  assign bram_prg_rom_clk = clk;
   assign bram_prg_rom_rst = 0;
   assign bram_prg_rom_en = en;
   assign bram_prg_rom_we = 0;
@@ -207,7 +187,7 @@ module mmc1_mapper (
   // -----------------------------
   // CHR ROM MEMORY (MMC1 banking)
   // -----------------------------
-  wire [31:0] last_chr_bank = ((chr_depth * 4) >> 12) - 1;
+  wire [31:0] last_chr_bank = (((2 << 14) * 4) >> 12) - 1;
 
   function [4:0] clamp_chr_bank;
     input [4:0] val;
@@ -264,7 +244,7 @@ module mmc1_mapper (
   end
 
   assign ppu_d_out = chr_target_byte;
-  assign bram_chr_rom_clk = aclk;
+  assign bram_chr_rom_clk = clk;
   assign bram_chr_rom_rst = 0;
   assign bram_chr_rom_en = en;
   assign bram_chr_rom_we = 0;
