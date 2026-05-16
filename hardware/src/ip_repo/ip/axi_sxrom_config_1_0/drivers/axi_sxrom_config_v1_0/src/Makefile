@@ -9,12 +9,12 @@ RELEASEDIR=../../../lib
 INCLUDEDIR=../../../include
 INCLUDES=-I./. -I${INCLUDEDIR}
 
-INCLUDEFILES=$(wildcard *.h)
-LIBSOURCES=$(wildcard *.c)
-OUTS = $(wildcard *.o)
+INCLUDEFILES=*.h
+LIBSOURCES=*.c
+OUTS = *.o
 
 libs:
-	echo "Compiling sxrom_config_ip..."
+	echo "Compiling axi_sxrom_config..."
 	$(COMPILER) $(COMPILER_FLAGS) $(EXTRA_COMPILER_FLAGS) $(INCLUDES) $(LIBSOURCES)
 	$(ARCHIVER) -r ${RELEASEDIR}/${LIB} ${OUTS}
 	make clean

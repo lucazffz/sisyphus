@@ -1,26 +1,26 @@
 
-#ifndef SXROM_CONFIG_IP_H
-#define SXROM_CONFIG_IP_H
+#ifndef AXI_SXROM_CONFIG_H
+#define AXI_SXROM_CONFIG_H
 
 
 /****************** Include Files ********************/
 #include "xil_types.h"
 #include "xstatus.h"
 
-#define SXROM_CONFIG_IP_S00_AXI_SLV_REG0_OFFSET 0
-#define SXROM_CONFIG_IP_S00_AXI_SLV_REG1_OFFSET 4
-#define SXROM_CONFIG_IP_S00_AXI_SLV_REG2_OFFSET 8
-#define SXROM_CONFIG_IP_S00_AXI_SLV_REG3_OFFSET 12
+#define AXI_SXROM_CONFIG_S00_AXI_SLV_REG0_OFFSET 0
+#define AXI_SXROM_CONFIG_S00_AXI_SLV_REG1_OFFSET 4
+#define AXI_SXROM_CONFIG_S00_AXI_SLV_REG2_OFFSET 8
+#define AXI_SXROM_CONFIG_S00_AXI_SLV_REG3_OFFSET 12
 
 
 /**************************** Type Definitions *****************************/
 /**
  *
- * Write a value to a SXROM_CONFIG_IP register. A 32 bit write is performed.
+ * Write a value to a AXI_SXROM_CONFIG register. A 32 bit write is performed.
  * If the component is implemented in a smaller width, only the least
  * significant data is written.
  *
- * @param   BaseAddress is the base address of the SXROM_CONFIG_IPdevice.
+ * @param   BaseAddress is the base address of the AXI_SXROM_CONFIGdevice.
  * @param   RegOffset is the register offset from the base to write to.
  * @param   Data is the data written to the register.
  *
@@ -28,30 +28,30 @@
  *
  * @note
  * C-style signature:
- * 	void SXROM_CONFIG_IP_mWriteReg(u32 BaseAddress, unsigned RegOffset, u32 Data)
+ * 	void AXI_SXROM_CONFIG_mWriteReg(u32 BaseAddress, unsigned RegOffset, u32 Data)
  *
  */
-#define SXROM_CONFIG_IP_mWriteReg(BaseAddress, RegOffset, Data) \
+#define AXI_SXROM_CONFIG_mWriteReg(BaseAddress, RegOffset, Data) \
   	Xil_Out32((BaseAddress) + (RegOffset), (u32)(Data))
 
 /**
  *
- * Read a value from a SXROM_CONFIG_IP register. A 32 bit read is performed.
+ * Read a value from a AXI_SXROM_CONFIG register. A 32 bit read is performed.
  * If the component is implemented in a smaller width, only the least
  * significant data is read from the register. The most significant data
  * will be read as 0.
  *
- * @param   BaseAddress is the base address of the SXROM_CONFIG_IP device.
+ * @param   BaseAddress is the base address of the AXI_SXROM_CONFIG device.
  * @param   RegOffset is the register offset from the base to write to.
  *
  * @return  Data is the data from the register.
  *
  * @note
  * C-style signature:
- * 	u32 SXROM_CONFIG_IP_mReadReg(u32 BaseAddress, unsigned RegOffset)
+ * 	u32 AXI_SXROM_CONFIG_mReadReg(u32 BaseAddress, unsigned RegOffset)
  *
  */
-#define SXROM_CONFIG_IP_mReadReg(BaseAddress, RegOffset) \
+#define AXI_SXROM_CONFIG_mReadReg(BaseAddress, RegOffset) \
     Xil_In32((BaseAddress) + (RegOffset))
 
 /************************** Function Prototypes ****************************/
@@ -63,7 +63,7 @@
  * If the hardware system is not built correctly, this function may never
  * return to the caller.
  *
- * @param   baseaddr_p is the base address of the SXROM_CONFIG_IP instance to be worked on.
+ * @param   baseaddr_p is the base address of the AXI_SXROM_CONFIG instance to be worked on.
  *
  * @return
  *
@@ -74,6 +74,6 @@
  * @note    Self test may fail if data memory and device are not on the same bus.
  *
  */
-XStatus SXROM_CONFIG_IP_Reg_SelfTest(void * baseaddr_p);
+XStatus AXI_SXROM_CONFIG_Reg_SelfTest(void * baseaddr_p);
 
-#endif // SXROM_CONFIG_IP_H
+#endif // AXI_SXROM_CONFIG_H

@@ -1,6 +1,6 @@
 
 
 /***************************** Include Files *******************************/
-#include "sxrom_config_ip.h"
+#include "axi_sxrom_config.h"
 
 /************************** Function Definitions ***************************/
