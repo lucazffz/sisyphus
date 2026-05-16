@@ -2,20 +2,20 @@
 <Root MajorVersion="0" MinorVersion="43">
   <CompositeFile CompositeFileTopName="system_top" CanBeSetAsTop="false" CanDisplayChildGraph="true">
     <Description>Composite Fileset</Description>
-    <Generation Name="SYNTHESIS" State="GENERATED" Timestamp="1778631257"/>
-    <Generation Name="SIMULATION" State="GENERATED" Timestamp="1778631257"/>
-    <Generation Name="IMPLEMENTATION" State="GENERATED" Timestamp="1778631257"/>
-    <Generation Name="HW_HANDOFF" State="GENERATED" Timestamp="1778631257"/>
-    <Generation Name="INSTANTIATION_TEMPLATE" State="GENERATED" Timestamp="1778631257"/>
+    <Generation Name="SYNTHESIS" State="STALE" Timestamp="1778951793"/>
+    <Generation Name="SIMULATION" State="STALE" Timestamp="1778951793"/>
+    <Generation Name="IMPLEMENTATION" State="STALE" Timestamp="1778951793"/>
+    <Generation Name="HW_HANDOFF" State="STALE" Timestamp="1778951793"/>
+    <Generation Name="INSTANTIATION_TEMPLATE" State="STALE" Timestamp="1778956430"/>
     <FileCollection Name="SOURCES" Type="SOURCES">
-      <File Name="synth/system_top.v" Type="Verilog">
+      <File Name="synth\system_top.v" Type="Verilog">
         <Properties IsEditable="false" IsVisible="true" IsNetlistSimulation="false" Timestamp="0" IsTrackable="false" IsStatusTracked="false"/>
         <Library Name="xil_defaultlib"/>
         <UsedIn Val="SYNTHESIS"/>
         <UsedIn Val="IMPLEMENTATION"/>
         <ProcessingOrder Val="NORMAL"/>
       </File>
-      <File Name="sim/system_top.v" Type="Verilog">
+      <File Name="sim\system_top.v" Type="Verilog">
         <Properties IsEditable="false" IsVisible="true" IsNetlistSimulation="false" Timestamp="0" IsTrackable="false" IsStatusTracked="false"/>
         <Library Name="xil_defaultlib"/>
         <UsedIn Val="SIMULATION"/>
@@ -51,7 +51,7 @@
         <UsedIn Val="OUT_OF_CONTEXT"/>
         <ProcessingOrder Val="NORMAL"/>
       </File>
-      <File Name="hw_handoff/system_top.hwh" Type="HwHandoff">
+      <File Name="hw_handoff\system_top.hwh" Type="HwHandoff">
         <Properties IsEditable="false" IsVisible="true" IsNetlistSimulation="false" Timestamp="0" IsTrackable="false" IsStatusTracked="false"/>
         <Library Name="xil_defaultlib"/>
         <UsedIn Val="HW_HANDOFF"/>
@@ -63,13 +63,13 @@
         <UsedIn Val="HW_HANDOFF"/>
         <ProcessingOrder Val="NORMAL"/>
       </File>
-      <File Name="synth/system_top.hwdef">
+      <File Name="synth\system_top.hwdef">
         <Properties IsEditable="false" IsVisible="true" IsNetlistSimulation="false" Timestamp="0" IsTrackable="false" IsStatusTracked="false"/>
         <Library Name="xil_defaultlib"/>
         <UsedIn Val="HW_HANDOFF"/>
         <ProcessingOrder Val="NORMAL"/>
       </File>
-      <File Name="sim/system_top.protoinst">
+      <File Name="sim\system_top.protoinst">
         <Properties IsEditable="false" IsVisible="true" IsNetlistSimulation="false" Timestamp="0" IsTrackable="false" IsStatusTracked="false"/>
         <Library Name="xil_defaultlib"/>
         <UsedIn Val="SIMULATION"/>
@@ -77,28 +77,36 @@
       </File>
     </FileCollection>
     <BlockContainerCollection>
-      <BlockContainer InstPath="/mapper_heir/mapper" IsPR="true" State="Generated">
-        <ActiveVariantSynth FileName="bd/nrom_inst_0/nrom_inst_0.bd"/>
-        <ActiveVariantSim FileName="bd/nrom_inst_0/nrom_inst_0.bd"/>
+      <BlockContainer InstPath="/mapper_heir/mapper" IsPR="true" State="Stale">
+        <ActiveVariantSynth FileName="bd\nrom_inst_0\nrom_inst_0.bd"/>
+        <ActiveVariantSim FileName="bd\nrom_inst_0\nrom_inst_0.bd"/>
         <VariantsCollection>
-          <BDFile BDFilePath="bd/nrom_inst_0/nrom_inst_0.bd" BDFileset="nrom_inst_0" BDSourceFile="../nrom/nrom.bd" BDSourceFileset="sources_1" BDVariantType="ALL"/>
-          <BDFile BDFilePath="bd/uxrom_inst_1/uxrom_inst_1.bd" BDFileset="uxrom_inst_1" BDSourceFile="../uxrom/uxrom.bd" BDSourceFileset="sources_1" BDVariantType="ALL"/>
+          <BDFile BDFilePath="bd\nrom_inst_0\nrom_inst_0.bd" BDFileset="nrom_inst_0" BDSourceFile="..\nrom\nrom.bd" BDSourceFileset="sources_1" BDVariantType="ALL"/>
+          <BDFile BDFilePath="bd\sxrom_inst_0\sxrom_inst_0.bd" BDFileset="sxrom_inst_0" BDSourceFile="..\..\..\vivado\sisyphus.srcs\sources_1\bd\sxrom\sxrom.bd" BDSourceFileset="sources_1" BDVariantType="ALL"/>
+          <BDFile BDFilePath="bd\uxrom_inst_1\uxrom_inst_1.bd" BDFileset="uxrom_inst_1" BDSourceFile="..\uxrom\uxrom.bd" BDSourceFileset="sources_1" BDVariantType="ALL"/>
         </VariantsCollection>
       </BlockContainer>
     </BlockContainerCollection>
     <ReferenceCollection>
       <ModuleReference TargetName="uxrom" Type="Block Design" SubInstancePath="design_1_uxrom_0">
-        <TopFile Name="../uxrom/uxrom.bd"/>
+        <TopFile Name="..\uxrom\uxrom.bd"/>
         <FileCollection>
-          <File Name="../../rtl/uxrom_mapper.v"/>
-          <File Name="../uxrom/uxrom.bd"/>
+          <File Name="..\..\rtl\uxrom_mapper.v"/>
+          <File Name="..\uxrom\uxrom.bd"/>
         </FileCollection>
       </ModuleReference>
       <ModuleReference TargetName="nrom" Type="Block Design" SubInstancePath="system_top_nrom_0">
-        <TopFile Name="../nrom/nrom.bd"/>
+        <TopFile Name="..\nrom\nrom.bd"/>
         <FileCollection>
-          <File Name="../../rtl/nrom_mapper.v"/>
-          <File Name="../nrom/nrom.bd"/>
+          <File Name="..\..\rtl\nrom_mapper.v"/>
+          <File Name="..\nrom\nrom.bd"/>
+        </FileCollection>
+      </ModuleReference>
+      <ModuleReference TargetName="sxrom" Type="Block Design" SubInstancePath="system_top_sxrom_0">
+        <TopFile Name="..\..\..\vivado\sisyphus.srcs\sources_1\bd\sxrom\sxrom.bd"/>
+        <FileCollection>
+          <File Name="..\..\rtl\mmc1_mapper.v"/>
+          <File Name="..\..\..\vivado\sisyphus.srcs\sources_1\bd\sxrom\sxrom.bd"/>
         </FileCollection>
       </ModuleReference>
     </ReferenceCollection>

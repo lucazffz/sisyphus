@@ -40,8 +40,8 @@ module mmc1_mapper (
     //göra samma för ram också?
     input aclk,
     input en,
-    output cpu_d_tx_en,
-    output ppu_d_tx_en,
+ //   output cpu_d_tx_en,
+ //   output ppu_d_tx_en,
 
     input nametable_arrangement,  // 0: horizontal, 1: vertical
     input prg_rom_cap  // 0: 256 KiB, 1: 512 KiB
@@ -56,20 +56,20 @@ module mmc1_mapper (
 
   wire cartridge_ppu_a13_n = !cartridge_ppu_a[13];
 
-  wire [7:0] cpu_data_in = cartridge_cpu_d;
+ // wire [7:0] cpu_data_in = cartridge_cpu_d;
 
   //bank select logic
   wire [31:0] prg_depth = prg_rom_cap ? 32'd524288 : 32'd262144;
   wire [31:0] chr_depth = 32'd131072;
 
-  assign cpu_d_tx_en = ~cartridge_romsel_n & cartridge_cpu_rw;
-  assign ppu_d_tx_en = ~cartridge_ppu_rd_n & cartridge_ppu_a13_n;
+ // assign cpu_d_tx_en = ~cartridge_romsel_n & cartridge_cpu_rw;
+ // assign ppu_d_tx_en = ~cartridge_ppu_rd_n & cartridge_ppu_a13_n;
 
-  assign cartridge_cpu_d = cpu_d_tx_en ? cpu_d_out : 8'hZ;
-  assign cpu_d_dir = cpu_d_tx_en;
+  //assign cartridge_cpu_d = cpu_d_tx_en ? cpu_d_out : 8'hZ;
+  //assign cpu_d_dir = cpu_d_tx_en;
 
-  assign cartridge_ppu_d = ppu_d_tx_en ? ppu_d_out : 8'hZ;
-  assign ppu_d_dir = ppu_d_tx_en;
+  //assign cartridge_ppu_d = ppu_d_tx_en ? ppu_d_out : 8'hZ;
+  //assign ppu_d_dir = ppu_d_tx_en;
 
   assign cartridge_mirroring = control[1:0];
   assign cartridge_ciram_ce_n = 0;
