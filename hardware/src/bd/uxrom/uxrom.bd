@@ -874,8 +874,8 @@
       "uxrom_mapper_0": {
         "vlnv": "xilinx.com:module_ref:uxrom_mapper:1.0",
         "ip_revision": "1",
-        "xci_name": "uxrom_uxrom_mapper_0_1",
-        "xci_path": "ip/uxrom_uxrom_mapper_0_1/uxrom_uxrom_mapper_0_1.xci",
+        "xci_name": "uxrom_uxrom_mapper_0_0",
+        "xci_path": "ip/uxrom_uxrom_mapper_0_0_1/uxrom_uxrom_mapper_0_0.xci",
         "inst_hier_path": "uxrom_mapper_0",
         "has_run_ip_tcl": "true",
         "reference_info": {

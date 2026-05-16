@@ -148,6 +148,7 @@ vivado/
 **/bd/*/*.veo
 **/bd/*/*.vho
 **/bd/*/*.bda
+**/bd/*/*.bxml
 **/bd/*/*.bmm
 **/bd/*/*.xdc
 **/bd/*/*.sv

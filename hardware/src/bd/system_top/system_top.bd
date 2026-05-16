@@ -3036,6 +3036,10 @@
                     "value": "0",
                     "value_src": "strong"
                   },
+                  "CLK_DOMAIN": {
+                    "value": "nrom_axi_aclk",
+                    "value_src": "default"
+                  },
                   "DATA_WIDTH": {
                     "value": "32",
                     "value_src": "strong"
@@ -3049,15 +3053,15 @@
                     "value_src": "strong"
                   },
                   "HAS_BURST": {
-                    "value": "0",
+                    "value": "1",
                     "value_src": "strong"
                   },
                   "HAS_CACHE": {
-                    "value": "0",
+                    "value": "1",
                     "value_src": "strong"
                   },
                   "HAS_LOCK": {
-                    "value": "0",
+                    "value": "1",
                     "value_src": "strong"
                   },
                   "HAS_PROT": {
@@ -3065,11 +3069,11 @@
                     "value_src": "strong"
                   },
                   "HAS_QOS": {
-                    "value": "0",
+                    "value": "1",
                     "value_src": "strong"
                   },
                   "HAS_REGION": {
-                    "value": "0",
+                    "value": "1",
                     "value_src": "strong"
                   },
                   "HAS_RRESP": {
@@ -3093,7 +3097,7 @@
                     "value_src": "strong"
                   },
                   "NUM_READ_OUTSTANDING": {
-                    "value": "8",
+                    "value": "1",
                     "value_src": "strong"
                   },
                   "NUM_READ_THREADS": {
@@ -3101,7 +3105,7 @@
                     "value_src": "strong"
                   },
                   "NUM_WRITE_OUTSTANDING": {
-                    "value": "8",
+                    "value": "1",
                     "value_src": "strong"
                   },
                   "NUM_WRITE_THREADS": {
@@ -3144,7 +3148,12 @@
                 "bd_attributes": {
                   "TYPE": {
                     "value": "END_POINT",
-                    "value_src": "auto"
+                    "value_src": "default"
+                  }
+                },
+                "hdl_attributes": {
+                  "LOCKED": {
+                    "value": "true"
                   }
                 },
                 "port_maps": {
@@ -3270,6 +3279,11 @@
                     "value_src": "default"
                   }
                 },
+                "hdl_attributes": {
+                  "LOCKED": {
+                    "value": "true"
+                  }
+                },
                 "port_maps": {
                   "EN": {
                     "physical_name": "BRAM_CHR_MEM_en",
@@ -3335,6 +3349,11 @@
                     "value_src": "default"
                   }
                 },
+                "hdl_attributes": {
+                  "LOCKED": {
+                    "value": "true"
+                  }
+                },
                 "port_maps": {
                   "EN": {
                     "physical_name": "BRAM_PRG_MEM_en",
@@ -3378,6 +3397,11 @@
                 "mode": "Slave",
                 "vlnv_bus_definition": "user:user:cartridge:1.0",
                 "vlnv": "user:user:cartridge_rtl:1.0",
+                "hdl_attributes": {
+                  "LOCKED": {
+                    "value": "true"
+                  }
+                },
                 "port_maps": {
                   "CIRAM_A10": {
                     "physical_name": "S_CARTRIDGE_ciram_a10",
@@ -3432,13 +3456,7 @@
             },
             "ports": {
               "aresetn": {
-                "direction": "I",
-                "parameters": {
-                  "POLARITY": {
-                    "value": "ACTIVE_LOW",
-                    "value_src": "strong"
-                  }
-                }
+                "direction": "I"
               },
               "id": {
                 "direction": "O",
@@ -3446,21 +3464,7 @@
                 "right": "0"
               },
               "clk": {
-                "direction": "I",
-                "parameters": {
-                  "CLK_DOMAIN": {
-                    "value": "system_top_processing_system7_0_0_FCLK_CLK0",
-                    "value_src": "strong"
-                  },
-                  "FREQ_HZ": {
-                    "value": "100000000",
-                    "value_src": "strong"
-                  },
-                  "PHASE": {
-                    "value": "0.0",
-                    "value_src": "strong"
-                  }
-                }
+                "direction": "I"
               }
             },
             "post_compiled_compname": "nrom_inst_0",
@@ -3486,7 +3490,7 @@
               },
               "uxrom.bd": {
                 "scoped_diagram": "uxrom_inst_1.bd",
-                "design_checksum": "0x6EB5BDE9F558BB16",
+                "design_checksum": "0x4F82B9AFF558BB16",
                 "ref_name": "uxrom",
                 "ref_subinst_path": "design_1_uxrom_0",
                 "ref_type": "Block Design",
