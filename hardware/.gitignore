@@ -1,0 +1,128 @@
+# =============================================================================
+# KiCad (https://www.kicad.org/)
+
+# temp files
+*.000
+*.bak
+*.bck
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*-backups
+*-cache*
+*-bak
+*-bak*
+*~
+~*
+_autosave-*
+\#auto_saved_files\#
+*.tmp
+*-save.pro
+*-save.kicad_pcb
+fp-info-cache
+~*.lck
+
+# netlist files (exported from Eeschema)
+*.net
+
+# autorouter files (exported from Pcbnew)
+*.dsn
+*.ses
+
+# exported BOM files
+# *.xml
+*.csv
+
+# archived Backups (KiCad 6.0)
+**/*-backups/*.zip
+
+# local project settings
+*.kicad_prl
+
+# =============================================================================
+# Vivado / Xilinx FPGA
+
+# Generated project directory (recreate with create_project.tcl)
+vivado/
+
+# logs and reports
+logs/
+*.log
+*.jou
+*.rpt
+
+# bitstream and programming files
+*.bit
+*.bin
+*.mcs
+*.svf
+
+# netlists
+*.edf
+*.edif
+*.vn
+*.vm
+
+# SDF timing
+*.sdf
+
+# sim dumps
+*.vcd
+*.saif
+*.tcf
+*.wdb
+
+# checkpoint files
+*.dcp
+
+# instantiation templates and block design metadata 
+*.veo
+*.vho
+*.sveo
+*.bda
+*.bxml
+*.bmm
+
+# generated project subdirectories
+*.cache
+*.sim
+*.runs
+*.hw
+*.ip_user_files
+*.gen/
+*.backup.*
+*.debug
+
+# Xilinx scratch / temp
+.Xil/
+.cache/
+.rigel_lopper/
+_ide/
+vitis_hls.log
+fsm_encoding.os
+tab_*/
+webtalk.*
+vivado_pid*.str
+hs_err_pid*
+xelab.*
+xsim.*
+xvlog.*
+ipshared/
+hw_handoff/
+unisims/
+
+# generated BD outputs
+**/bd/*/ip/
+**/bd/*/bd/
+**/bd/*/synth/
+**/bd/*/sim/
+**/bd/*/hdl/
+**/bd/*/ui/
+**/bd/*/*.xdc
+**/bd/*/*.sv
+
+# generated IP output products
+**/ip/*/sim/
+**/ip/*/synth/
+**/ip/*/impl/
+**/ip/*/ui/
+**/ip/*/*.xci.bak
