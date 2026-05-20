@@ -46,6 +46,7 @@ vivado/
 
 # logs and reports
 logs/
+NA/
 *.log
 *.jou
 *.rpt
