@@ -1,51 +1,9 @@
-# =============================================================================
-# KiCad (https://www.kicad.org/)
-
-# temp files
-*.000
-*.bak
-*.bck
-*.kicad_pcb-bak
-*.kicad_sch-bak
-*-backups
-*-cache*
-*-bak
-*-bak*
-*~
-~*
-_autosave-*
-\#auto_saved_files\#
-*.tmp
-*-save.pro
-*-save.kicad_pcb
-fp-info-cache
-~*.lck
-
-# netlist files (exported from Eeschema)
-*.net
-
-# autorouter files (exported from Pcbnew)
-*.dsn
-*.ses
-
-# exported BOM files
-# *.xml
-*.csv
-
-# archived Backups (KiCad 6.0)
-**/*-backups/*.zip
-
-# local project settings
-*.kicad_prl
-
-# =============================================================================
-# Vivado / Xilinx FPGA
-
-# Generated project directory (recreate with create_project.tcl)
 vivado/
+build/
 
 # logs and reports
 logs/
+NA/
 *.log
 *.jou
 *.rpt

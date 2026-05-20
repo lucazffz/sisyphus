@@ -41,7 +41,7 @@ fp-info-cache
 # =============================================================================
 # Vivado / Xilinx FPGA
 
-# Generated project directory (recreate with create_project.tcl)
+# generated project directory
 vivado/
 
 # logs and reports

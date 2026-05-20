@@ -18,7 +18,6 @@
           cc65
           verible
           veridian
-          asm-lsp
         ];
 
         shellHook = ''
