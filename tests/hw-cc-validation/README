@@ -1,0 +1,48 @@
+- test is independent except for gitignore which is inherited from root
+- made to test the physical connection between nes and zedboard to ensure
+that the nes can actually run a program by using the zedboard as a cartridge
+- use vivado integrated logic analyzer to monitor relevant pins (note that
+it is synchornized)
+- build using make
+- flake.nix included for needed programs (not vivado itself)
+
+
+IMPORTANT
+- all CPU pins (except pins 2, AD2) are high impedence during reset sequence.
+  this means that we can use pull-down/pull-up resistors to get stable values
+  during reset as to not interfere with cartridge memory
+- ensure that cartridge connector has good contact with NES (press down)
+- CPU singals must be latched based on filtered m2_rising and m2_falling, otherwise
+  execution is not consistent
+
+
+ISSUES
+- NES will overwrite program code during power-up/reset while signals are undefined
+- must filter m2
+- why is it that even when tying r/w to power, the program code still get overwritten
+  when able to write to memory? cant see r/w going low on multimeter or oscilloscope
+- CIC bypass seems to be interupted by bus contention. When driving the ppu_d_tx_en
+  based on filtered/latched values of ppu_rd_n and ppu_a13_n CIC wont be bypassed
+  The issues does appear on bus contention for the CPU aswell but not as
+  requently, a reset if always enough to fix it (maybe because the NES has
+  precedence for its data bus in a way the PPU doesn't)
+
+
+- the PPU data bus is not corrupted on the way back to NES. Wrongly displayed
+  tiles must be caused by bus contention. Conclusion drawn by seeing
+  color-test corretly displayed when NMI fails to trigger more than once, halting
+  execution
+
+- color-test did not halt execution when driving cpu_d_tx_en from raw signals (romsel and rw)
+- color-test atrtifacts removed when driving ppu_d_tx_en from raw signals (ppu_a13 and ppu_rd)
+- color-test did not display tiles correctly when using raw address signals, must be latched
+
+
+
+are ppu MMIO registers really level triggered?????
+
+
+TODO
+- check how long data bus is stable after negedge of m2.
+  seems to be super short. 2ff method might not work
+- use MTBF formula for signal synchronizer to figure out how many stages are needed
