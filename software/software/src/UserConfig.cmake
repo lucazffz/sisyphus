@@ -73,7 +73,7 @@ set(USER_COMPILE_OPTIMIZATION_OTHER_FLAGS )
 # -----------------------------------------
 
 # Debug level "" [None], "-g1" [Minimum], "g2" [Default], "g3" [Maximum]
-set(USER_COMPILE_DEBUG_LEVEL -g3)
+set(USER_COMPILE_DEBUG_LEVEL "-g1")
 
 # Other flags related to debugging
 set(USER_COMPILE_DEBUG_OTHER_FLAGS )
