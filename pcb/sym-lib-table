@@ -1,4 +1,0 @@
-(sym_lib_table
-  (version 7)
-  (lib (name "Sisyphus_Library")(type "KiCad")(uri "${KIPRJMOD}/Sisyphus_Library.kicad_sym")(options "")(descr ""))
-)

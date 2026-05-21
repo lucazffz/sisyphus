@@ -18,13 +18,11 @@
           cc65
           verible
           veridian
-          minicom
         ];
 
         shellHook = ''
-          echo "Entered Sisyphus dev environment (cc65, mesen, minicom)"
-          ln -sf $PWD/.minirc.zed $HOME/.minirc.zed
-          echo "Monitor Zedboard UART output using: minicom zed"'';
+          echo "Entered Sisyphus dev environment (cc65, mesen, picocom)"
+        '';
       };
     };
 }
