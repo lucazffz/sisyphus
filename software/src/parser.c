@@ -184,8 +184,8 @@ void ines_print_header(Nes_2_Header_t header) {
         printf("Format: Unknown\n");
         break;
     }
-    printf("PRG ROM Size: %d bytes\n", (header.prg_rom_size_msb << 8 | header.prg_rom_size));
-    printf("CHR ROM Size: %d bytes\n", (header.chr_rom_size_msb << 8 | header.chr_rom_size));
+    printf("PRG ROM Size: %d bytes\n", (header.prg_rom_size));
+    printf("CHR ROM Size: %d bytes\n", (header.chr_rom_size));
     printf("Mapper Number: %d\n", header.mapper);
     printf("Submapper Number: %d\n", header.submapper);
     printf("Mirroring: %s\n", header.mirroring == MIRRORING_VERTICAL ? "Vertical" : "Horizontal");
