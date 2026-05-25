@@ -11,16 +11,24 @@ CPU = os.environ.get("SIS_CPU", "ps7_cortexa9_0")
 OS_NAME = os.environ.get("SIS_OS_NAME", "standalone")
 DOMAIN = os.environ.get("SIS_DOMAIN", "standalone_domain")
 FORCE = os.environ.get("SIS_FORCE", "0") == "1"
+LOG = os.environ.get("SIS_LOG", "[Sisyphus]")
 
 def log(msg):
-    print(f"[Sisyphus] {msg}", flush=True)
-
+    print(f"{LOG} {msg}", flush=True)
 
 def platform_xpfm() -> Path:
     return WORKSPACE / PLATFORM / "export" / PLATFORM / f"{PLATFORM}.xpfm"
 
 
 def create_platform(client):
+    # Force .repo.yaml to be populated before platform creation.
+    # On a fresh workspace, empyro create_bsp fails with "Couldnt find
+    # the src directory for empty_application" because Vitis hasn't
+    # written the repo index yet when it calls empyro internally.
+    # xilinx_vitis = os.environ.get("XILINX_VITIS", "")
+    # if xilinx_vitis:
+    #     client.set_repo(path=f"{xilinx_vitis}/data/embeddedsw")
+
     platform = client.create_platform_component(
         name=PLATFORM,
         hw_design=str(XSA),
@@ -45,7 +53,7 @@ def build_platform(client):
 def main():
     WORKSPACE.mkdir(parents=True, exist_ok=True)
     client = vitis.create_client()
-    client.set_workspace(path=str(WORKSPACE))
+    client.set_workspace(WORKSPACE)
 
     try:
         match sys.argv[1]:
