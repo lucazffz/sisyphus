@@ -1,5 +1,5 @@
 set platform_dir $env(SIS_PLATFORM_DIR)
-set target $env(SIS_TARGET)
+set target $env(SIS_ELF)
 set log [expr {[info exists env(SIS_LOG)] ? $env(SIS_LOG) : "[Sisyphus]"}]
 
 proc fatal {msg} {
@@ -12,7 +12,7 @@ proc fatal {msg} {
 }
 
 if {![info exists env(SIS_PLATFORM_DIR)]} { fatal "SIS_PLATFORM_DIR not set" }
-if {![info exists env(SIS_TARGET)]} { fatal "SIS_TARGET not set" }
+if {![info exists env(SIS_ELF)]} { fatal "SIS_ELF not set" }
 
 set bitstream $platform_dir/hw/sdt/sisyphus.bit
 set ps7_init_script $platform_dir/hw/sdt/ps7_init.tcl
@@ -51,9 +51,9 @@ if {[catch {rst -processor} err]} {
 	fatal "Failed to reset processing system: $err"
 }
 
-puts "$log Uploading $target.elf"
-dow ${target}.elf
-if {[catch {verify ${target}.elf} err ]} {
+puts "$log Uploading $target"
+dow ${target}
+if {[catch {verify ${target}} err ]} {
 	fatal "ELF was not successfully uploaded: $err"
 }
 con

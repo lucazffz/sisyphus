@@ -6,11 +6,10 @@ from pathlib import Path
 
 XSA = Path(os.environ.get("SIS_XSA", "sisyphus.xsa")).resolve()
 PLATFORM = os.environ.get("SIS_PLATFORM", "platform")
-WORKSPACE = Path(os.environ.get("SIS_WORKSPACE", "build")).resolve()
+WORKSPACE = Path(os.environ.get("SIS_BUILD_DIR", "build")).resolve()
 CPU = os.environ.get("SIS_CPU", "ps7_cortexa9_0")
 OS_NAME = os.environ.get("SIS_OS_NAME", "standalone")
 DOMAIN = os.environ.get("SIS_DOMAIN", "standalone_domain")
-FORCE = os.environ.get("SIS_FORCE", "0") == "1"
 LOG = os.environ.get("SIS_LOG", "[Sisyphus]")
 
 def log(msg):

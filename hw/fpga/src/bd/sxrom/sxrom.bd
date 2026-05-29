@@ -207,10 +207,6 @@
           "BUSER_WIDTH": {
             "value": "0"
           },
-          "CLK_DOMAIN": {
-            "value": "nrom_axi_aclk",
-            "value_src": "default"
-          },
           "DATA_WIDTH": {
             "value": "32"
           },
@@ -251,7 +247,8 @@
             "value": "0"
           },
           "MAX_BURST_LENGTH": {
-            "value": "1"
+            "value": "1",
+            "value_src": "default"
           },
           "NUM_READ_OUTSTANDING": {
             "value": "1"
@@ -281,7 +278,8 @@
             "value": "0"
           },
           "SUPPORTS_NARROW_BURST": {
-            "value": "0"
+            "value": "0",
+            "value_src": "default"
           },
           "WUSER_BITS_PER_BYTE": {
             "value": "0"
@@ -722,10 +720,6 @@
                 "left": "7",
                 "right": "0"
               },
-              "SYSTEM_CLK": {
-                "physical_name": "cartridge_system_clk",
-                "direction": "I"
-              },
               "PPU_DATA_OUT": {
                 "physical_name": "cartridge_ppu_d_out",
                 "direction": "O",
@@ -903,8 +897,8 @@
       "mclk_1": {
         "ports": [
           "clk",
-          "mmc1_mapper_0/clk",
-          "axi_sxrom_config_0/s00_axi_aclk"
+          "axi_sxrom_config_0/s00_axi_aclk",
+          "mmc1_mapper_0/clk"
         ]
       }
     },
@@ -913,7 +907,16 @@
         "address_spaces": {
           "S_AXI_CTRL": {
             "range": "4G",
-            "width": "32"
+            "width": "32",
+            "segments": {
+              "SEG_axi_sxrom_config_0_S00_AXI_reg": {
+                "address_block": "/axi_sxrom_config_0/S00_AXI/S00_AXI_reg",
+                "offset": "0x44A00000",
+                "range": "64K",
+                "offset_base_param": "C_S00_AXI_BASEADDR",
+                "offset_high_param": "C_S00_AXI_HIGHADDR"
+              }
+            }
           }
         }
       }

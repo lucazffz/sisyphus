@@ -11,7 +11,7 @@ module mmc1_mapper (
     (* X_INTERFACE_INFO = "user:user:cartridge_rtl:1.0 S_CARTRIDGE CPU_ADDR"      *) input  [14:0] cartridge_cpu_a,
     (* X_INTERFACE_INFO = "user:user:cartridge_rtl:1.0 S_CARTRIDGE CPU_RW"        *) input  cartridge_cpu_rw,
     (* X_INTERFACE_INFO = "user:user:cartridge_rtl:1.0 S_CARTRIDGE M2"            *) input  cartridge_m2,
-    (* X_INTERFACE_INFO = "user:user:cartridge_rtl:1.0 S_CARTRIDGE SYSTEM_CLK"    *) input  cartridge_system_clk,
+    // (* X_INTERFACE_INFO = "user:user:cartridge_rtl:1.0 S_CARTRIDGE SYSTEM_CLK"    *) input  cartridge_system_clk,
     (* X_INTERFACE_INFO = "user:user:cartridge_rtl:1.0 S_CARTRIDGE ROMSEL_N"      *) input  cartridge_romsel_n,
     (* X_INTERFACE_INFO = "user:user:cartridge_rtl:1.0 S_CARTRIDGE IRQ_N"         *) output cartridge_irq_n,
     (* X_INTERFACE_INFO = "user:user:cartridge_rtl:1.0 S_CARTRIDGE CIRAM_CE_N"    *) output cartridge_ciram_ce_n,
