@@ -57,7 +57,7 @@ set_property ip_repo_paths "$root_dir/src/ip_repo" [current_project]
 update_ip_catalog
 
 make_wrapper -files [get_files system_top.bd] -top -import
-set_property top system_top_wrapper [get_filesets source_1]
+set_property top system_top_wrapper [current_fileset]
 
 
 set_property target_constrs_file [get_files "$root_dir/constr/constraints.xdc"] [current_fileset -constrset]
