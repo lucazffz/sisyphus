@@ -12,7 +12,6 @@
 #include <xgpiops_hw.h>
 #include <xil_util.h>
 #include <xparameters_ps.h>
-#include "platform.h"
 
 /* BRAM sizes from xparameters HIGHADDR. PRG is currently only 8 KB — writes
  * beyond HIGHADDR hit an unmapped AXI address and hang the PS. Resize the
@@ -49,7 +48,6 @@ static FATFS g_fatfs;
 static uint8_t g_bit_buffer[MAX_BIT_SIZE] __attribute__((aligned(64)));
 static XDcfg g_dcfg_inst;
 static int g_dcfg_ready = 0;
-
 
 typedef enum Mapper_ID {
     MAPPER_ID_NROM = 0,
@@ -481,8 +479,12 @@ int run() {
 }
 
 int main() {
-    init_platform();
-    
+    // init_platform();
+    // for (;;) {
+    //     xil_printf("hello world");
+    //     // usleep(10000000); // poll every 100 ms
+    // }
+
     XGpioPs_Config* cfg = XGpioPs_LookupConfig(GPIO_DEVICE_ID);
     XGpioPs_CfgInitialize(&g_gpio, cfg, cfg->BaseAddr);
     XGpioPs_SetDirection(&g_gpio, SD_CD_PIN, 0); // input
@@ -508,8 +510,8 @@ int main() {
         }
 
         prev_inserted = inserted;
-        usleep(1000000); // poll every 100 ms
+        // usleep(1000000); // poll every 100 ms
     }
 
-    cleanup_platform();
+    // cleanup_platform();
 }
