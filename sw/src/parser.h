@@ -1,6 +1,8 @@
 #ifndef INES_H
 #define INES_H
 
+#define HEADER_SIZE 16
+
 #include <stdbool.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -10,19 +12,19 @@
 typedef enum {
     FORMAT_INES,
     FORMAT_NES_2
-} File_Format;
+} File_Format_t;
 
 typedef enum {
     MIRRORING_HORIZONTAL,
     MIRRORING_VERTICAL
-} Mirroring;
+} Mirroring_t;
 
 typedef enum {
     CONSOLE_NES_FAMICOM,
     CONSOLE_VS_UNISYSTEM,
     CONSOLE_PLAYCHOICE_10,
     CONSOLE_EXTENDED
-} Console_Type;
+} Console_Type_t;
 
 typedef enum {
     TIMING_NTSC,
@@ -30,19 +32,19 @@ typedef enum {
     TIMING_MULTIPLE_REGION,
     TIMING_DENDY,
     TIMING_UNDEFINED
-} Timing_Mode;
+} Timing_Mode_t;
 
 /* ─── Structs ────────────────────────────────────────────────────────────── */
 
 typedef struct {
-    File_Format    format;
+    File_Format_t    format;
     uint32_t       prg_rom_size;       /* header[4]          */
     uint32_t       chr_rom_size;       /* header[5]          */
-    Mirroring      mirroring;
+    Mirroring_t      mirroring;
     uint8_t        battery;
     uint8_t        trainer;
     uint8_t        alternate_nametable; /* header[6]         */
-    Console_Type   console_type;       /* lower 2 bits of header[7] */
+    Console_Type_t   console_type;       /* lower 2 bits of header[7] */
     uint8_t        ines_2_identifier;  /* header[7]          */
     uint16_t       mapper;             /* header[6-8]        */
     uint8_t        submapper;          /* upper 4 bits of header[8] */
@@ -52,7 +54,7 @@ typedef struct {
     uint32_t       prg_nvram_size;     /* header[10]         */
     uint32_t       chr_ram_size;
     uint32_t       chr_nvram_size;     /* header[11]         */
-    Timing_Mode    timing_mode;        /* lower 2 bits of header[12] */
+    Timing_Mode_t    timing_mode;        /* lower 2 bits of header[12] */
     uint8_t        console_type_data;  /* header[13]         */
     uint8_t        misc_rom;           /* header[14]         */
     uint8_t        default_expansion_device; /* header[15]   */
@@ -72,7 +74,7 @@ typedef struct {
  * Parse the 16-byte iNES/NES2.0 header from a raw data buffer.
  * Returns true on success, false if the magic number is invalid.
  */
-bool ines_parse_header(uint8_t data[], Nes_2_Header_t* header);
+bool ines_parse_header_from_bytes(const uint8_t data[], Nes_2_Header_t* header);
 
 /**
  * Populate a Nes_2_t struct with pointers into the raw data buffer.
