@@ -1,21 +1,34 @@
 # =============================================================================
 # run.tcl
 # Programs the FPGA and uploads the ELF to the ARM core via XSDB.
+#
+# Usage:
+#   xsdb scripts/run.tcl <platform_workspace> <elf>
 # =============================================================================
 set root_dir [file normalize [file dirname [info script]]/../]
 source ${root_dir}/../scripts/shared.tcl
 
 if {$argc < 1} {
-    puts "Usage: [info script] <platform path> <elf path>"
+    puts "Usage: [info script] <platform_workspace> <elf>"
     exit 1
 }
 
-set platform_dir [lindex $argv 0]
+# workspace and platform are assumed to have the same name
+set workspace [lindex $argv 0]
+set platform [file tail $workspace]
 set target [lindex $argv 1]
 
 set log "\[sisyphus\]"
-set bitstream $platform_dir/hw/sdt/sisyphus.bit
-set ps7_init_script $platform_dir/hw/sdt/ps7_init.tcl
+set bitstream $workspace/$platform/hw/sdt/sisyphus.bit
+set ps7_init_script $workspace/$platform/hw/sdt/ps7_init.tcl
+
+if {![file exists $bitstream]} {
+	fatal "Bitstream not found at $bitstream: ensure Vitis platform is built"
+}
+
+if {![file exists $ps7_init_script]} {
+	fatal "Init script not found at $ps7_init_script: ensure Vitis platform is built"
+}
 
 if {[catch {connect} err]} {
 	fatal "Failed to connect to hw_server: $err"
@@ -34,19 +47,12 @@ if {[catch {rst -system} err]} {
 }
 
 log "Running $ps7_init_script on APU"
-if {![file exists $ps7_init_script]} {
-	fatal "Init script not found at $ps7_init_script: ensure Vitis platform is built"
-}
-
 source $ps7_init_script
 ps7_init
 ps7_post_config
 
 targets -set -filter {name =~ "xc7z*"}
 log "Writing bitstream $bitstream to FPGA"
-if {![file exists $bitstream]} {
-	fatal "Bitstream not found at $bitstream: ensure Vitis platform is built"
-}
 if {[catch {fpga -file $bitstream} err]} {
 	fatal "Failed to configure fpga: $err"
 }

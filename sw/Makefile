@@ -29,12 +29,13 @@ SIZE := $(CROSS)-size
 
 SRC_DIR := src
 BUILD_DIR := build
-STAMP_DIR := $(BUILD_DIR)/.stamp
+STAMP_DIR := $(BUILD_DIR)/.stamps
 SCRIPTS_DIR := scripts
 RUN_SCRIPT  := $(SCRIPTS_DIR)/run.tcl
 
 PLATFORM := $(NAME)_base
-PLATFORM_DIR := $(BUILD_DIR)/$(PLATFORM)/$(PLATFORM)/export/$(PLATFORM)
+PLATFORM_WORKSPACE := $(BUILD_DIR)/$(PLATFORM)
+PLATFORM_DIR := $(PLATFORM_WORKSPACE)/$(PLATFORM)/export/$(PLATFORM)
 PLATFORM_CREATE_SCRIPT := $(SCRIPTS_DIR)/create_platform.py
 PLATFORM_BUILD_SCRIPT  := $(SCRIPTS_DIR)/build_platform.py
 PLATFORM_BUILD_STAMP := $(STAMP_DIR)/platform_built
@@ -95,7 +96,7 @@ platform: $(PLATFORM_BUILD_STAMP)
 compile-commands: $(CCJSON)
 bootimage: $(BOOTBIN)
 run: $(ELF)
-	$(XSDB) $(RUN_SCRIPT) $(PLATFORM_DIR) $(ELF) target run
+	$(XSDB) $(RUN_SCRIPT) $(PLATFORM_WORKSPACE) $(ELF)
 
 clean: ;rm -rf $(BUILD_DIR)
 clean-elf: ;rm -f $(ELF)
@@ -166,8 +167,8 @@ $(ELF): $(OBJS) $(PLATFORM_BUILD_STAMP)
 $(PLATFORM_CREATE_STAMP): | $(BUILD_DIR) $(STAMP_DIR)
 	@rm -rf $(BUILD_DIR)/$(PLATFORM)
 	@echo "$(LOG) Create platform '$(PLATFORM)' from '$(XSA_PATH)'"
-	$(VITIS) -s $(PLATFORM_CREATE_SCRIPT) $(XSA_PATH) $(BUILD_DIR)/$(PLATFORM) && touch $@
+	$(VITIS) -s $(PLATFORM_CREATE_SCRIPT) $(XSA_PATH) $(PLATFORM_WORKSPACE) && touch $@
 
 $(PLATFORM_BUILD_STAMP): $(XSA_PATH) $(PLATFORM_CREATE_STAMP)
 	@echo "$(LOG) Build platform '$(PLATFORM)'"
-	$(VITIS) -s $(PLATFORM_BUILD_SCRIPT) $(BUILD_DIR)/$(PLATFORM) && touch $@
+	$(VITIS) -s $(PLATFORM_BUILD_SCRIPT) $(PLATFORM_WORKSPACE) && touch $@

@@ -1,6 +1,9 @@
 # =============================================================================
 # create_platform.py
 # Creates the Vitis platform component and configures BSP libraries.
+#
+# Usage:
+#   vitis -s scripts/create_platform.py <xsa_path> <platform_workspace>
 # =============================================================================
 import vitis
 import os
@@ -8,7 +11,7 @@ import sys
 from pathlib import Path
 
 if len(sys.argv) < 3:
-    print(f"Usage: {sys.argv[0]} <xsa path> <platform workspace>", file=sys.stderr, flush=True)
+    print(f"Usage: vitis -s {sys.argv[0]} <xsa_path> <platform_workspace>", file=sys.stderr, flush=True)
     sys.exit(1)
 
 # workspace and platform are assumed to have the same name

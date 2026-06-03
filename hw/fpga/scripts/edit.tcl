@@ -1,3 +1,10 @@
+# =============================================================================
+# edit.tcl
+# Opens (or creates) the Vivado block design project for interactive editing.
+#
+# Usage:
+#   vivado -mode batch -script scripts/edit.tcl -notrace
+# =============================================================================
 set_msg_config -severity INFO -suppress
 set_msg_config -id {[Board 49-26]} -limit 5
 source [file join [file dirname [info script]] shared.tcl]
