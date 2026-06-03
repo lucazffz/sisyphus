@@ -1,9 +1,19 @@
 set_msg_config -severity INFO -suppress
+set_msg_config -id {[Board 49-26]} -limit 5
 source [file join [file dirname [info script]] shared.tcl]
 
 set project_name edit
 set project_dir $build_dir/_${project_name}_project
 
+if {[file exists $project_dir]} {
+    set xpr $project_dir/${project_name}.xpr
+    log "Project already exist, opening $xpr"
+    open_project $xpr -part $part
+    start_gui
+    return
+}
+
+log "No previous project exist, creating at $project_dir"
 file mkdir $project_dir
 create_project $project_name $project_dir -part $part -force
 set_property board_part $board [current_project]
@@ -25,12 +35,6 @@ set mem_files [glob -nocomplain -directory $mem_dir *.mem *.coe]
 if {[llength $mem_files] > 0} {
     add_files -fileset [get_filesets sources_1] $mem_files
 }
-
-# add block designs (.bd)
-# set bd_files [glob -nocomplain -join $bd_dir "*" "*.bd"]
-# if {[llength $bd_files] > 0} {
-#     add_files -fileset [get_filesets sources_1] $bd_files
-# }
 
 # add constraints (.xdc)
 set xdc_files [glob -nocomplain -directory $constrs_dir *.xdc]

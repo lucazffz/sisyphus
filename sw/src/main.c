@@ -1,6 +1,7 @@
 #include "ff.h"
 #include "parser.h"
 #include "platform.h"
+#include "xil_assert.h"
 #include "xil_io.h"
 #include "xil_printf.h"
 #include "xstatus.h"
@@ -81,8 +82,13 @@ FRESULT find_first_nes(FILINFO* fno) {
 }
 
 int main() {
+    // volatile char value = *(volatile char*)0x10000000;
+    // xil_printf("This is uxrom data in BOOT.BIN: %02x", value);
+
     platform_init();
     xil_printf("Starting...\r\n");
+
+   
 
     FRESULT res;
     UINT byte_read;
@@ -185,11 +191,13 @@ int main() {
         // while PCAP requires swapped word byte order
         // must be done before bitstream verification
         for (uint32_t i = 0; i < bit_size / 4; i++) {
-            uint32_t word = g_bit_buf[i];
-            g_bit_buf[i] = ((word & 0x000000FF) << 24) |
-                           ((word & 0x0000FF00) << 8) |
-                           ((word & 0x00FF0000) >> 8) |
-                           ((word & 0xFF000000) >> 24);
+            // must ensure that g_bit_buf is a uint32_t pointer
+            uint32_t* ptr = (uint32_t*)g_bit_buf;
+            uint32_t word = ptr[i];
+            ptr[i] = ((word & 0x000000FF) << 24) |
+                     ((word & 0x0000FF00) << 8) |
+                     ((word & 0x00FF0000) >> 8) |
+                     ((word & 0xFF000000) >> 24);
         }
 
         int status = verify_partial_bitstream((uint32_t*)g_bit_buf, bit_size / 4);

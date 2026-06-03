@@ -1,4 +1,19 @@
-VIVADO := $(XILINX_VIVADO)/bin/vivado
+include ../.env
+
+ifeq ($(XILINX_VITIS),)
+msg := Could not find 'XLINIX_VITIS' on path. \
+Run 'source path/to/your/vitis/installation/settings64.sh'
+$(error $(msg))
+endif
+
+VITIS_VERSION  := $(shell $(XILINX_VITIS)/bin/vitis --version 2>&1 | grep -oP '(?<=v)\d+\.\d+')
+
+ifneq ($(VITIS_REQUIRED), $(VITIS_VERSION))
+msg := Vitis $(VITIS_REQUIRED) required, found $(VITIS_VERSION)
+$(error $(msg))
+endif
+
+# === VARIABLES ===============================================================
 VITIS := $(XILINX_VITIS)/bin/vitis
 XSDB := $(XILINX_VITIS)/bin/xsdb
 BOOTGEN := $(XILINX_VITIS)/bin/bootgen
@@ -12,39 +27,24 @@ OBJCOPY := $(CROSS)-objcopy
 GDB := $(CROSS)-gdb
 SIZE := $(CROSS)-size
 
-XSA ?= ../sisyphus.xsa
-CPU := ps7_cortexa9_0
-DOMAIN := standalone_domain
-OS := standalone
-
 SRC_DIR := src
 BUILD_DIR := build
 STAMP_DIR := $(BUILD_DIR)/.stamp
 SCRIPTS_DIR := scripts
+RUN_SCRIPT  := $(SCRIPTS_DIR)/run.tcl
 
-# VIVADO_PROJECT := sisyphus
-# VIVADO_PROJECT_DIR := $(BUILD_DIR)/vivado-project
-# VIVADO_LOG_DIR := $(BUILD_DIR)/vivado-log
-# VIVADO_JOU_DIR := $(BUILD_DIR)/vivado-jou
-# VIVADO_PROJECT_SCRIPT  := $(SCRIPTS_DIR)/create_vivado_project.tcl
-# VIVADO_BITSTREAM_SCRIPT := $(SCRIPTS_DIR)/build_vivado_bitstream.tcl
-# VIVADO_BITSTREAM_XSA    := $(BUILD_DIR)/$(VIVADO_PROJECT).xsa
-BOARD_PART := digilentinc.com:zedboard:part0:1.1
-PART_NUMBER := xc7z020clg484-1
-
-PLATFORM := sisyphus_base
-PLATFORM_DIR := $(BUILD_DIR)/$(PLATFORM)/export/$(PLATFORM)
-PLATFORM_SCRIPT := $(SCRIPTS_DIR)/generate_platform.py
+PLATFORM := $(NAME)_base
+PLATFORM_DIR := $(BUILD_DIR)/$(PLATFORM)/$(PLATFORM)/export/$(PLATFORM)
+PLATFORM_CREATE_SCRIPT := $(SCRIPTS_DIR)/create_platform.py
+PLATFORM_BUILD_SCRIPT  := $(SCRIPTS_DIR)/build_platform.py
 PLATFORM_BUILD_STAMP := $(STAMP_DIR)/platform_built
 PLATFORM_CREATE_STAMP := $(STAMP_DIR)/platform_created
-
-TARGET_SCRIPT := $(SCRIPTS_DIR)/target.tcl
 
 BSP_DIR := $(PLATFORM_DIR)/sw/$(DOMAIN)
 BSP_INC := $(BSP_DIR)/include
 BSP_LIB := $(BSP_DIR)/lib
 
-# FIX: allow for nested source directories
+# TODO: allow for nested source directories
 SRCS := $(wildcard $(SRC_DIR)/*.c)
 OBJS := $(patsubst $(SRC_DIR)/%.c,$(BUILD_DIR)/%.o,$(SRCS))
 LSCRIPT := $(SRC_DIR)/lscript.ld
@@ -56,6 +56,7 @@ CFLAGS := $(CPU_FLAGS) \
           -Wall -O2 -g \
           -I$(BSP_INC) \
 
+# FIX: don't hardcode linkage of XIL libraries 
 LDFLAGS := $(CPU_FLAGS) \
            -specs=$(BSP_DIR)/Xilinx.spec \
            -T$(LSCRIPT) \
@@ -65,11 +66,12 @@ LDFLAGS := $(CPU_FLAGS) \
            -Wl,--gc-sections \
 
 FSBL:= $(PLATFORM_DIR)/sw/boot/fsbl.elf
-# TODO: dont hardcode sisyphus
-BIT := $(PLATFORM_DIR)/hw/sdt/sisyphus.bit
-ELF := $(BUILD_DIR)/sisyphus.elf
+BIT := $(PLATFORM_DIR)/hw/sdt/$(NAME).bit
+ELF := $(BUILD_DIR)/$(NAME).elf
 BIF := $(BUILD_DIR)/boot.bif
 BOOTBIN := $(BUILD_DIR)/BOOT.BIN
+
+XSA_PATH := ../$(NAME).xsa
 
 define BIF_CONTENT
 the_ROM_image:
@@ -80,49 +82,50 @@ the_ROM_image:
 }
 endef
 
-LOG := [Sisyphus]
+LOG := [$(NAME)]
 
-SIS_ENV := SIS_XSA=$(abspath $(XSA)) \
-	SIS_PLATFORM=$(PLATFORM) \
-	SIS_PLATFORM_DIR=$(PLATFORM_DIR) \
-	SIS_CPU=$(CPU) \
-	SIS_DOMAIN=$(DOMAIN) \
-	SIS_OS_NAME=$(OS) \
-	SIS_BUILD_DIR=$(BUILD_DIR) \
-	SIS_BOARD_PART=$(BOARD_PART) \
-	SIS_PART_NUMBER=$(PART_NUMBER) \
-	SIS_ELF=$(ELF) \
-	SIS_LOG=$(LOG)
-
-.PHONY: all clean run create-platform compile-commands
+# === PHONY TARGETS ===========================================================
+.PHONY: all run elf platform compile-commands bootimage help \
+		clean clean-elf clean-platform clean-compile-commands clean-bootimage
 .DEFAULT_GOAL := all
 
 all: $(BOOTBIN) $(CCJSON)
 elf: $(ELF)
 platform: $(PLATFORM_BUILD_STAMP)
-# vivado-project: $(VIVADO_PROJECT_DIR)
-# vivado-bitstream: $(VIVADO_BITSTREAM_XSA)
 compile-commands: $(CCJSON)
 bootimage: $(BOOTBIN)
+run: $(ELF)
+	$(XSDB) $(RUN_SCRIPT) $(PLATFORM_DIR) $(ELF) target run
 
 clean: ;rm -rf $(BUILD_DIR)
 clean-elf: ;rm -f $(ELF)
 clean-platform: ;rm -f $(PLATFORM_CREATE_STAMP) $(PLATFORM_BUILD_STAMP)
 clean-compile-commands: ;rm -f $(CCJSON)
-# clean-vivado-project: ;rm -rf $(VIVADO_PROJECT_DIR)
-# clean-vivado-bitstream: ;rm -rf $(BUILD_DIR)/synth $(BUILD_DIR)/impl $(BUILD_DIR)/bit $(VIVADO_BITSTREAM_XSA)
 clean-bootimage: ;rm -f $(BOOTBIN)
 
-run: $(ELF)
-	$(SIS_ENV) $(XSDB) $(TARGET_SCRIPT) target run
+help:
+	@printf "Usage: make [target]\n\n"
+	@printf "Build targets:\n"
+	@printf "  all                  Build BOOT.BIN and compile_commands.json (default)\n"
+	@printf "  elf                  Build ELF binary only\n"
+	@printf "  platform             Build Vitis platform\n"
+	@printf "  bootimage            Build BOOT.BIN from existing ELF\n"
+	@printf "  compile-commands     Generate compile_commands.json for LSP\n"
+	@printf "\nClean targets:\n"
+	@printf "  clean                Remove entire build directory\n"
+	@printf "  clean-elf            Remove ELF binary\n"
+	@printf "  clean-platform       Remove platform build stamps (force rebuild)\n"
+	@printf "  clean-bootimage      Remove BOOT.BIN\n"
+	@printf "  clean-compile-commands  Remove compile_commands.json\n"
 
 # TODO: implement debugger target using GDB
 # gdb: $(TARGET).elf
 # 	@echo " $(LOG) Launching XSDB background server..."
-# 	$(SIS_ENV) $(XSDB) $(TARGET_SCRIPT) detarget & \
-# 	sleep 2; \
+# 	$(SIS_ENV) $(XSDB) $(RUN_SCRIPT ) detarget & \
+# runsleep 2; \
 # 	$(GDB) -ex "target remote localhost:1234" $(TARGET).elf
 
+# === TARGETS =================================================================
 $(CCJSON): $(SRCS) $(PLATFORM_BUILD_STAMP)
 	@echo "$(LOG) Generating $@"
 	@( \
@@ -159,19 +162,12 @@ $(BUILD_DIR)/%.o: $(SRC_DIR)/%.c $(PLATFORM_BUILD_STAMP)
 
 $(ELF): $(OBJS) $(PLATFORM_BUILD_STAMP)
 	$(LD) $(OBJS) $(LDFLAGS) -o $@
-	$(SIZE) $@
 
 $(PLATFORM_CREATE_STAMP): | $(BUILD_DIR) $(STAMP_DIR)
 	@rm -rf $(BUILD_DIR)/$(PLATFORM)
-	@echo "$(LOG) Create platform '$(PLATFORM)' in workspace '$(BUILD_DIR)' from '$(abspath $(XSA))'"
-	$(SIS_ENV) $(VITIS) -s $(PLATFORM_SCRIPT) create && touch $@
+	@echo "$(LOG) Create platform '$(PLATFORM)' from '$(XSA_PATH)'"
+	$(VITIS) -s $(PLATFORM_CREATE_SCRIPT) $(XSA_PATH) $(BUILD_DIR)/$(PLATFORM) && touch $@
 
-$(PLATFORM_BUILD_STAMP): $(XSA) $(PLATFORM_CREATE_STAMP)
-	@echo "$(LOG) Build platform '$(PLATFORM)' in workspace '$(BUILD_DIR)'"
-	$(SIS_ENV) $(VITIS) -s $(PLATFORM_SCRIPT) build && touch $@
-
-# $(VIVADO_PROJECT_DIR): $(BUILD_DIR)
-# 	$(SIS_ENV) $(VIVADO) -mode batch -script $(VIVADO_PROJECT_SCRIPT) -log $(BUILD_DIR)/vivado.log -journal $(BUILD_DIR)/vivado.jou
-
-# $(VIVADO_BITSTREAM_XSA): $(BUILD_DIR)
-# 	$(SIS_ENV) $(VIVADO) -mode batch -script $(VIVADO_BITSTREAM_SCRIPT) -log $(BUILD_DIR)/vivado-bitstream.log -journal $(BUILD_DIR)/vivado-bitstream.jou
+$(PLATFORM_BUILD_STAMP): $(XSA_PATH) $(PLATFORM_CREATE_STAMP)
+	@echo "$(LOG) Build platform '$(PLATFORM)'"
+	$(VITIS) -s $(PLATFORM_BUILD_SCRIPT) $(BUILD_DIR)/$(PLATFORM) && touch $@
