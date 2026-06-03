@@ -2,6 +2,10 @@
 # edit.tcl
 # Opens (or creates) the Vivado block design project for interactive editing.
 #
+# The generated 'edit' project is TEMPORARY and not version controlled.
+# For changes to block designs to be saved, TCL scripts must be exported
+# from Vivado and placed under the 'hw/fpga/src/bd' directory.
+#
 # Usage:
 #   vivado -mode batch -script scripts/edit.tcl -notrace
 # =============================================================================

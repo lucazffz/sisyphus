@@ -72,7 +72,7 @@ ELF := $(BUILD_DIR)/$(NAME).elf
 BIF := $(BUILD_DIR)/boot.bif
 BOOTBIN := $(BUILD_DIR)/BOOT.BIN
 
-XSA_PATH := ../$(NAME).xsa
+XSA_PATH ?= ../$(NAME).xsa
 
 define BIF_CONTENT
 the_ROM_image:
