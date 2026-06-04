@@ -7,6 +7,7 @@
 # =============================================================================
 import vitis
 import sys
+from shared import *
 from pathlib import Path
 
 if len(sys.argv) < 2:
@@ -22,7 +23,9 @@ client = vitis.create_client()
 client.set_workspace(WORKSPACE)
 
 try:
+    log(f"Building platform '{PLATFORM}'")
     platform = client.get_component(name=PLATFORM)
     platform.build()
+    log("Platform built successfully")
 finally:
     vitis.dispose()

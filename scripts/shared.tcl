@@ -14,18 +14,20 @@ proc load_env {path} {
 
 load_env [file join [file dirname [info script]] "../.env"]
 
+set prefix "\[sisyphus\]"
+
 proc fatal {msg} {
     set frame [info frame -1]
     set file [dict get $frame file]
     set line [dict get $frame line]
-    puts stderr "\033\[31m\[Sisyphus\] FATAL: $msg ($file:$line)\033\[0m"
+    puts stderr "\033\[31m${::prefix} FATAL: $msg ($file:$line)\033\[0m"
     exit 1
 }
 
 proc warn {msg} {
-    puts "\033\[33m\[Sisyphus\] WARN: $msg\033\[0m"
+    puts "\033\[33m${::prefix} WARN: $msg\033\[0m"
 }
 
 proc log {msg} {
-    puts "\033\[34m\[Sisyphus\] INFO: $msg\033\[0m"
+    puts "\033\[34m${::prefix} INFO: $msg\033\[0m"
 }
