@@ -49,8 +49,9 @@ hw/fpga/
     │   └── mappers/            # Per-mapper block designs (nrom, sxrom, uxrom)
     ├── rtl/                    # Verilog RTL modules
     └── ip_repo/                # Custom IP cores and interfaces 
-### Build
 ```
+
+### Build
 
 ```sh
 make edit          # Open block design in Vivado GUI (creates or reopens edit project)
