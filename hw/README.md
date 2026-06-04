@@ -31,6 +31,7 @@ The fabric runs at **100 MHz (F_CLK)**. All NES signals are asynchronous relativ
 
 ### Structure
 
+```
 hw/fpga/
 ├── Makefile
 ├── constrs/
@@ -49,6 +50,7 @@ hw/fpga/
     ├── rtl/                    # Verilog RTL modules
     └── ip_repo/                # Custom IP cores and interfaces 
 ### Build
+```
 
 ```sh
 make edit          # Open block design in Vivado GUI (creates or reopens edit project)

@@ -15,6 +15,8 @@ The software is built with the **Xilinx Vitis 2025.2** toolchain targeting the A
 7. Release the DFX decoupler — the NES can now access the cartridge.
 
 ## Structure
+
+```
 sw/
 ├── Makefile
 ├── scripts/
@@ -26,6 +28,7 @@ sw/
     ├── parser.c / parser.h     # NES 2.0 ROM file parser
     ├── platform.c / platform.h # Hardware abstraction: AXI BRAM, DFX, mapper config
     └── lscript.ld              # Linker script
+```
 
 ## Build
 
@@ -45,4 +48,10 @@ Run with the ZedBoard connected via USB-JTAG:
 
 ```sh
 make run
+```
+
+The program output can be monitored over the ZedBoard's UART port via a terminal emulator such as Picocom (included in the [flake.nix](../flake.nix)) using:
+
+```sh
+picocom -b 115200 /dev/ttyACM0   # might be ttyACM1 or something else depending on your machine
 ```
