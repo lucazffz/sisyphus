@@ -24,7 +24,11 @@ The project uses the Xilinx Vivado and Vitis toolchains. See Digilent's installa
 source /path/to/Xilinx/Vivado/2025.2/settings64.sh && source /path/to/Xilinx/Vitis/2025.2/settings64.sh
 ```
 
-Additionally, other tools used for development are managed through the [`flake.nix`](flake.nix) flake. To utalize it, make sure to have the [Nix](https://nixos.org/download/) package manager installed. In the repository root directory, run the flake via ```nix develop .```.
+Additionally, other tools used for development are managed through the [`flake.nix`](flake.nix) flake. To utalize it, make sure to have the [Nix](https://nixos.org/download/) package manager installed. In the repository root directory, run the flake via:
+
+ ```sh
+nix develop .
+```
 
 ## Build
 
@@ -49,9 +53,10 @@ If you want to run Sisyphus you're out of luck. It requires a converter board fr
 
 Regardless, after building the software and hardware, the generated `BOOT.BIN` file together with all mapper partial bitstreams (exported as binary files) must be placed on an FAT32 formatted SD card and inserted into the ZedBoard. The mapper partial bitstreams must follow the naming convention `<mapper_name>_p.bin`. Alternatively, its possible to run over JTAG by execution ```make -C sw run```. However, the mapper partial bitstreams must still be present on the SD card.
 
+Your ROM must also be present on the SD card. Sisyphus currently does not support switching between games, it will simply use the first file encountered.
+
 ## Project Structure
 
-```
 sisyphus/
 ├── .env                        # Shared build configuration 
 ├── scripts/
@@ -67,8 +72,6 @@ sisyphus/
 ├── images/                     # Photos and screenshots
 ├── tests/
 │   └── cc-validation/          # Cartridge connector signal integrity validation tests
-├── sisyphus.xsa                # Hardware handoff file exported from Vivado
 └── flake.nix                   # Nix development environment
-```
 
 > **NOTE:** The `tests/cc-validation` directory is a remnent of the development process and should be removed/reworked. Currently, it contains a custom hardware design based on the NROM mapper and a family of test ROMs for verifying the connection between the NES and ZedBaord.

@@ -4,11 +4,11 @@ This directory contains everything related to the physical hardware of Sisyphus:
 
 ## Physical Assembly
 
-Sisyphus is built around the **Digilent ZedBoard** and its FMC LPC connector. An **AMD FMC XM105 Debug Card** is attached to the FMC connector, exposing 68 user-defined GPIO pins (LA pins) needed to interface the 56 relevant signals on the 72-pin NES cartridge connector.
+Sisyphus is built around the **Digilent ZedBoard** and its FMC LPC connector. An [AMD FMC XM105 Debug Card](https://www.amd.com/en/products/adaptive-socs-and-fpgas/board-accessories/hw-fmc-xm105-g.html) is attached to the FMC connector, exposing 68 user-defined GPIO pins (LA pins) needed to interface the 56 relevant signals on the 72-pin NES cartridge connector.
 
 ![Sisyphus physical assembly](../images/sisyphus-physical-connection.png)
 
-A hand-wired perfboard houses **SN74LVC245A** octal bus transceivers that perform 5 V TTL ↔ 3.3 V LVCMOS level translation. NES signals are downshifted to 3.3 V at the ZedBoard; ZedBoard signals are passed to the NES unchanged at 3.3 V, which is sufficient since the NES uses TTL thresholds (V_IH = 2.0 V). The board connects to the NES via a cartridge breakout board.
+A hand-wired perfboard houses **SN74LVC245A** octal bus transceivers that perform 5 V TTL to 3.3 V LVCMOS level translation. NES signals are downshifted to 3.3 V at the ZedBoard; ZedBoard signals are passed to the NES unchanged at 3.3 V, which is sufficient since the NES uses TTL thresholds (V_IH = 2.0 V). The board connects to the NES via a cartridge breakout board.
 
 A separate **ATtiny13A** microcontroller on the breakout board implements the CIC lockout bypass using the open-source Krikzz implementation (see `cic/`).
 
@@ -31,7 +31,6 @@ The fabric runs at **100 MHz (F_CLK)**. All NES signals are asynchronous relativ
 
 ### Structure
 
-```
 hw/fpga/
 ├── Makefile
 ├── constrs/
@@ -41,29 +40,25 @@ hw/fpga/
 ├── scripts/
 │   ├── shared.tcl              # Shared Vivado project settings
 │   ├── edit.tcl                # Open block design for interactive editing
-│   ├── static_synth.tcl        # Synthesize static partition wrapper
+│   ├── static_synth.tcl        # Synthesize static partition wrapper (not working)
 │   └── mapper_rm_synth.tcl     # OOC synthesis for a single mapper RM
 └── src/
     ├── bd/
     │   ├── system_top.tcl      # Top-level block design
     │   └── mappers/            # Per-mapper block designs (nrom, sxrom, uxrom)
-    ├── rtl/                    # Verilog RTL modules (bridge, synchronizers, mappers)
-    └── ip_repo/                # Custom AXI4-Lite IP cores (mapper config registers)
-```
-
+    ├── rtl/                    # Verilog RTL modules
+    └── ip_repo/                # Custom IP cores and interfaces 
 ### Build
 
 ```sh
-# Source Vivado first
-source /path/to/Xilinx/Vivado/2025.2/settings64.sh
-
 make edit          # Open block design in Vivado GUI (creates or reopens edit project)
-make help          # List all targets
 ```
 
-The generated `edit` project under `build/_edit_project/` is temporary and not version controlled. To persist block design changes, export the Tcl script from Vivado and place it under `src/bd/`.
+The generated `edit` project under `build/_edit_project/` is **temporary** and not version controlled. To persist block design changes, export the Tcl script from Vivado and place it under `src/bd/`.
 
 Once the design is finalized in the GUI, use Vivado to synthesize, implement, and export the `.xsa` hardware handoff file to the repo root for the software build.
+
+Run ```make help``` to list all available targets.
 
 ## CIC Lockout Bypass (`cic/`)
 
