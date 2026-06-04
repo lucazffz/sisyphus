@@ -1,11 +1,12 @@
 `timescale 1ns / 1ps
 
 module nrom #(
-    parameter PRG_MEM_INIT_FILE = "color-test-prg.mem",
-    parameter CHR_MEM_INIT_FILE = "color-test-chr.mem",
+    parameter PRG_MEM_INIT_FILE = "simple-store-prg.mem",
+    parameter CHR_MEM_INIT_FILE = "",
     parameter LED_DATA_ADDR = 15'h0000,
-    parameter LED_DATA_WRITABLE = 0,
-    parameter PRG_MEM_CAP = 1 // 0: 16KiB, 1: 32KiB (needed for mirroring)
+    parameter LED_DATA_WRITABLE = 1,
+    parameter MIRRORING = 1,  // 0: horizontal, 1: vertical
+    parameter PRG_MEM_CAP = 0  // 0: 16KiB, 1: 32KiB (needed for mirroring)
 ) (
     input gclk,
     input system_clk,
@@ -33,15 +34,15 @@ module nrom #(
 );
 
   (* mark_debug = "true" *) wire [7:0] cpu_data_out;
-  (* mark_debug = "true" *) wire [7:0] cpu_data_in;
+  // (* mark_debug = "true" *) wire [7:0] cpu_data_in;
   (* mark_debug = "true" *) wire cpu_d_tx_en;
 
   (* mark_debug = "true" *) wire [7:0] ppu_data_out;
-  (* mark_debug = "true" *) wire [7:0] ppu_data_in;
+  // (* mark_debug = "true" *) wire [7:0] ppu_data_in;
   (* mark_debug = "true" *) wire ppu_d_tx_en;
 
   assign cpu_data = cpu_d_tx_en ? cpu_data_out : 8'hzz;
-  assign cpu_data_in = !cpu_d_tx_en ? cpu_data : 8'hcd;
+  // assign cpu_data_in = !cpu_d_tx_en ? cpu_data : 8'hcd;
   assign cpu_data_dir = ~cpu_d_tx_en;
 
   assign ppu_data = ppu_d_tx_en ? ppu_data_out : 8'hzz;
@@ -50,179 +51,189 @@ module nrom #(
 
   assign irq_n = 1;
 
-  // m2 3-stage synchronizer for reduced metastability probability.
-  // m2_sync and m2_sync_prev represents the "current" value of m2 but
-  // synchronized to clk. Their values will be updated 3 and 4 clk cycles
-  // after m2 respectively.
-  reg m2_tmp1, m2_tmp2;
-  reg m2_sync, m2_sync_prev;
-  always @(posedge gclk) begin
-    m2_tmp1 <= m2;
-    // m2_tmp2 <= m2_tmp1;
-    m2_sync <= m2_tmp1;
-    m2_sync_prev <= m2_sync;
+  // --- CPU ------------------------------------------------------------------
+  wire m2_sync;
+  synchronizer #(
+      .STAGES(2)
+  ) m2_synchronizer (
+      .clk(gclk),
+      .rst_n(1),
+      .sig_in(m2),
+      .sig_out(m2_sync)
+  );
+
+  wire m2_filt;
+  schmitt_trigger_buf #(
+      .HIGH_THRESHOLD(1),
+      .LOW_THRESHOLD (1)
+  ) m2_schmitt_trigger_buf (
+      .clk(gclk),
+      .rst_n(1),
+      .sig_in(m2_sync),
+      .sig_out(m2_filt)
+  );
+
+  wire romsel_n_sync;
+  synchronizer #(
+      .STAGES(2)
+  ) romsel_n_synchronizer (
+      .clk(gclk),
+      .rst_n(1),
+      .sig_in(romsel_n),
+      .sig_out(romsel_n_sync)
+  );
+
+  wire romsel_n_filt;
+  schmitt_trigger_buf #(
+      .HIGH_THRESHOLD(1),
+      .LOW_THRESHOLD (1)
+  ) romsel_n_schmitt_trigger_buf (
+      .clk(gclk),
+      .rst_n(1),
+      .sig_in(romsel_n),
+      .sig_out(romsel_n_filt)
+  );
+
+  (* mark_debug = "true" *) reg [7:0] cpu_data_lat = 0;
+  (* mark_debug = "true" *) reg [14:0] cpu_addr_lat = 0;
+  (* mark_debug = "true" *) reg cpu_rw_lat = 1;
+  (* mark_debug = "true" *) reg romsel_n_lat = 1;
+
+  always @(posedge m2_filt) begin
+    cpu_addr_lat <= cpu_addr;
+    cpu_rw_lat   <= cpu_rw;
+    romsel_n_lat <= romsel_n;
   end
 
-  // m2 must be held high for GLITCH_FILTER (16) consecutive clk cycles
-  // before the transition is accepted. Addresses are held for the entire
-  // m2 high phase (~301 ns at PAL), so a 160 ns filter delay has ample margin.
-  // 
-  // The falling edge uses the raw sync signal (m2_sync) for timing accuracy —
-  // 6502 write data hold time after m2 falls is minimum 60 ns so we cannot
-  // afford extra delay. The gate on m2_filter ensures we only latch if m2 was
-  // genuinely high (i.e. not a glitch that never cleared the filter).
-  localparam CPU_GLITCH_FILTER = 1;  // 160 ns at 100 MHz
-  reg [4:0] m2_count = 0;
-  (* mark_debug = "true" *) reg m2_filter = 0;
-  reg m2_filter_prev = 0;
-
-  always @(posedge gclk) begin
-    m2_filter_prev <= m2_filter;
-    if (m2_sync == m2_filter) begin
-      m2_count <= 0;
-    end else begin
-      if (m2_count == CPU_GLITCH_FILTER - 1) begin
-        m2_filter <= m2_sync;
-        m2_count  <= 0;
-      end else begin
-        m2_count <= m2_count + 1;
-      end
-    end
+  always @(negedge m2_filt) begin
+    cpu_data_lat <= cpu_data;
   end
 
-  (* mark_debug = "true" *)wire m2_falling = m2_filter & m2_sync_prev & ~m2_sync;
-  (* mark_debug = "true" *)wire m2_rising = m2_filter & ~m2_filter_prev;
+  assign cpu_d_tx_en = ~romsel_n_filt & cpu_rw_lat;
 
-  // ppu_wr_n 3-stage synchronizer
-  reg ppu_wr_n_tmp1, ppu_wr_n_tmp2;
-  reg ppu_wr_n_sync, ppu_wr_n_sync_prev;
-  always @(posedge gclk) begin
-    ppu_wr_n_tmp1      <= ppu_wr_n;
-    // ppu_wr_n_tmp2      <= ppu_wr_n_tmp1;
-    ppu_wr_n_sync      <= ppu_wr_n_tmp1;
-    ppu_wr_n_sync_prev <= ppu_wr_n_sync;
-  end
+  // --- PPU -----------------------------------------------------------------
+  wire ppu_rd_n_sync;
+  synchronizer #(
+      .STAGES(1)
+  ) ppu_rd_n_synchronizer (
+      .clk(gclk),
+      .rst_n(1),
+      .sig_in(ppu_rd_n),
+      .sig_out(ppu_rd_n_sync)
+  );
 
-  localparam PPU_GLITCH_FILTER = 1;  // 80 ns at 100 MHz
-  reg [3:0] ppu_wr_n_count = 0;
-  (* mark_debug = "true" *) reg ppu_wr_n_filter = 1;
-  reg ppu_wr_n_filter_prev = 1;
+  wire ppu_rd_n_filt;
+  schmitt_trigger_buf #(
+      .HIGH_THRESHOLD(1),
+      .LOW_THRESHOLD (1)
+  ) ppu_rd_n_schmitt_trigger_buf (
+      .clk(gclk),
+      .rst_n(1),
+      .sig_in(ppu_rd_n_sync),
+      .sig_out(ppu_rd_n_filt)
+  );
 
-  always @(posedge gclk) begin
-    ppu_wr_n_filter_prev <= ppu_wr_n_filter;
-    if (ppu_wr_n_sync == ppu_wr_n_filter) begin
-      ppu_wr_n_count <= 0;
-    end else begin
-      if (ppu_wr_n_count == PPU_GLITCH_FILTER - 1) begin
-        ppu_wr_n_filter <= ppu_wr_n_sync;
-        ppu_wr_n_count  <= 0;
-      end else begin
-        ppu_wr_n_count <= ppu_wr_n_count + 1;
-      end
-    end
-  end
+  wire ppu_wr_n_sync;
+  synchronizer #(
+      .STAGES(1)
+  ) ppu_wr_n_synchronizer (
+      .clk(gclk),
+      .rst_n(1),
+      .sig_in(ppu_wr_n),
+      .sig_out(ppu_wr_n_sync)
+  );
 
-  (* mark_debug = "true" *) wire ppu_wr_assert = ppu_wr_n_filter_prev & ~ppu_wr_n_filter;
-  // (* mark_debug = "true" *)wire ppu_wr_deassert = ~ppu_wr_n_filter & ~ppu_wr_n_sync_prev & ppu_wr_n_sync;
+  wire ppu_wr_n_filt;
+  schmitt_trigger_buf #(
+      .HIGH_THRESHOLD(1),
+      .LOW_THRESHOLD (1)
+  ) ppu_wr_n_schmitt_trigger_buf (
+      .clk(gclk),
+      .rst_n(1),
+      .sig_in(ppu_wr_n_sync),
+      .sig_out(ppu_wr_n_filt)
+  );
 
-  // ppu_rd_n 3-stage synchronizer
-  reg ppu_rd_n_tmp1, ppu_rd_n_tmp2;
-  reg ppu_rd_n_sync, ppu_rd_n_sync_prev;
-  always @(posedge gclk) begin
-    ppu_rd_n_tmp1      <= ppu_rd_n;
-    // ppu_rd_n_tmp2      <= ppu_rd_n_tmp1;
-    ppu_rd_n_sync      <= ppu_rd_n_tmp1;
-    ppu_rd_n_sync_prev <= ppu_rd_n_sync;
-  end
+  wire ppu_a13_n_sync;
+  synchronizer #(
+      .STAGES(2)
+  ) ppu_a13_n_synchronizer (
+      .clk(gclk),
+      .rst_n(1),
+      .sig_in(~ppu_addr[13]),
+      .sig_out(ppu_a13_n_sync)
+  );
 
-  reg [3:0] ppu_rd_n_count = 0;
-  (* mark_debug = "true" *) reg ppu_rd_n_filter = 1;
-  reg ppu_rd_n_filter_prev = 1;
+  wire ppu_a13_n_filt;
+  schmitt_trigger_buf #(
+      .HIGH_THRESHOLD(1),
+      .LOW_THRESHOLD (1)
+  ) ppu_a13_n_schmitt_trigger_buf (
+      .clk(gclk),
+      .rst_n(1),
+      .sig_in(ppu_a13_n_sync),
+      .sig_out(ppu_a13_n_filt)
+  );
 
-  always @(posedge gclk) begin
-    ppu_rd_n_filter_prev <= ppu_rd_n_filter;
-    if (ppu_rd_n_sync == ppu_rd_n_filter) begin
-      ppu_rd_n_count <= 0;
-    end else begin
-      if (ppu_rd_n_count == PPU_GLITCH_FILTER - 1) begin
-        ppu_rd_n_filter <= ppu_rd_n_sync;
-        ppu_rd_n_count  <= 0;
-      end else begin
-        ppu_rd_n_count <= ppu_rd_n_count + 1;
-      end
-    end
-  end
-
-  (* mark_debug = "true" *) wire ppu_rd_assert = ppu_rd_n_filter_prev & ~ppu_rd_n_filter;
-  // (* mark_debug = "true" *) wire ppu_rd_deassert = ~ppu_rd_n_filter & ~ppu_rd_n_sync_prev & ppu_rd_n_sync;
-
-  reg ppu_addr_latched = 0;
-  reg ppu_data_in_latched = 0;
-  (* mark_debug = "true" *) reg [7:0] ppu_data_in_lat = 0;
   (* mark_debug = "true" *) reg [13:0] ppu_addr_lat = 0;
 
+  reg ppu_rd_n_filt_prev = 1, ppu_wr_n_filt_prev = 1;
   always @(posedge gclk) begin
-    if (ppu_wr_assert | ppu_rd_assert) begin
-      ppu_addr_latched <= 1;
+    ppu_rd_n_filt_prev <= ppu_rd_n_filt;
+    ppu_wr_n_filt_prev <= ppu_wr_n_filt;
+    if ((ppu_rd_n_filt_prev & ~ppu_rd_n_filt) | (ppu_wr_n_filt_prev & ~ppu_wr_n_filt))
       ppu_addr_lat <= ppu_addr;
-    end
-
-    if (ppu_addr_latched) begin
-      ppu_addr_latched <= 0;
-      ppu_data_in_latched <= 1;
-      ppu_data_in_lat <= ppu_data_in;
-    end
   end
 
-  // wire ppu_addr_13_n = ~ppu_addr[13];
-  // reg ppu_addr_13_n_tmp1, ppu_addr_13_n_tmp2;
-  // reg ppu_addr_13_n_sync, ppu_addr_13_n_sync_prev;
-  // always @(posedge gclk) begin
-  //   ppu_addr_13_n_tmp1      <= ppu_addr_13_n;
-  //   // ppu_addr_13_n_tmp2      <= ppu_addr_13_n_tmp1;
-  //   ppu_addr_13_n_sync      <= ppu_addr_13_n_tmp1;
-  //   ppu_addr_13_n_sync_prev <= ppu_addr_13_n_sync;
-  // end
-
-  assign ppu_d_tx_en = ~ppu_rd_n_filter & ~ppu_addr_lat[13];
-  //assign ppu_d_tx_en = 0;
-  assign ciram_ce_n  = ~ppu_addr_lat[13];
-  // assign ciram_a10   = ppu_addr[10];  // vertical mirroring
-  // assign ciram_ce_n  = 0;
-  assign ciram_a10   = ppu_addr_lat[10];
-
-  (* mark_debug = "true" *) reg [7:0] cpu_data_in_lat = 0;
-  (* mark_debug = "true" *) reg [14:0] cpu_addr_lat = 0;
-  (* mark_debug = "true" *) reg romsel_n_lat = 1;
-  (* mark_debug = "true" *) reg cpu_rw_lat = 1;
-
-  always @(posedge gclk) begin
-    if (m2_rising) begin
-      cpu_addr_lat <= cpu_addr;
-      cpu_rw_lat   <= cpu_rw;
-      romsel_n_lat <= romsel_n;
-    end
-
-    if (m2_falling) begin
-      cpu_data_in_lat <= cpu_data_in;
-    end
-  end
-
-  reg romsel_n_tmp1, romsel_n_tmp2;
-  reg romsel_n_sync, romsel_n_sync_prev;
-  always @(posedge gclk) begin
-    romsel_n_tmp1      <= romsel_n;
-    // romsel_n_tmp2      <= romsel_n_tmp1;
-    romsel_n_sync      <= romsel_n_tmp1;
-    romsel_n_sync_prev <= romsel_n_sync;
-  end
-
-  assign cpu_d_tx_en = ~romsel_n_sync & cpu_rw_lat & m2_filter;
-  //assign cpu_d_tx_en = ~romsel_n_lat & cpu_rw_lat;
-  //assign cpu_d_tx_en = 0;
+  assign ppu_d_tx_en = ~ppu_rd_n_filt & ~ppu_addr_lat[13];
+  // assign ppu_d_tx_en = 1;
+  // assign ciram_ce_n  = ppu_a13_n;
+  assign ciram_a10   = MIRRORING ? ppu_addr_lat[10] : ppu_addr_lat[11];
 
   // possible to write to LED_DATA_ADDR only
-  wire wr_n_a = ~(cpu_addr_lat[13:0] == LED_DATA_ADDR && LED_DATA_WRITABLE && !cpu_rw_lat);
+  wire wr_n_a = ~(cpu_addr_lat[14:0] == LED_DATA_ADDR && LED_DATA_WRITABLE && !cpu_rw_lat && !romsel_n_lat);
+
+  // --- JAM detection ---------------------------------------------------------
+  // A JAM instruction halts the CPU by repeatedly fetching from the same
+  // address of $FFFF. Wait for ~5 ms at 100 MHz gclk before asserting JAM
+  // , eliminating any false positives.
+  localparam RESET_VECTOR = 16'hFFFD;
+  localparam JAM_THRESHOLD = 500000;
+  localparam JAM_LED = 8'hFF;
+
+  reg [19:0] jam_counter = 0;
+  reg        jam_detected = 0;
+
+  always @(posedge gclk) begin
+    if (cpu_addr_lat == RESET_VECTOR[14:0] && !romsel_n_lat) begin
+      jam_detected <= 0;
+      jam_counter  <= 0;
+    end else if (cpu_addr_lat == 15'h7FFF && !romsel_n_lat) begin
+      if (!jam_detected) begin
+        if (jam_counter == JAM_THRESHOLD[19:0]) jam_detected <= 1;
+        else jam_counter <= jam_counter + 1;
+      end
+    end else begin
+      jam_counter <= 0;
+    end
+  end
+
+  // --- IRQ detection ---------------------------------------------------------
+  localparam IRQ_VECTOR = 16'hFFFE;
+  localparam IRQ_LED = 8'hEE;
+  reg irq_detected = 0;
+
+  always @(posedge gclk) begin
+    if (cpu_addr_lat == RESET_VECTOR[14:0] && !romsel_n_lat) begin
+      irq_detected <= 0;
+    end else if (cpu_addr_lat == IRQ_VECTOR[14:0] && !romsel_n_lat) begin
+      irq_detected = 1;
+    end
+  end
+
+
+  wire [7:0] led_mem;
+  assign led = jam_detected ? JAM_LED : (irq_detected ? IRQ_LED : led_mem);
 
   // memory mapping
   mem #(
@@ -230,8 +241,8 @@ module nrom #(
       .INIT_FILE(PRG_MEM_INIT_FILE)
   ) prg_mem (
       .clk_a(gclk),
-      .addr_a(PRG_MEM_CAP ? cpu_addr_lat : cpu_addr_lat[13:0]),
-      .data_in_a(cpu_data_in_lat),
+      .addr_a(PRG_MEM_CAP ? cpu_addr_lat[14:0] : cpu_addr_lat[13:0]),
+      .data_in_a(cpu_data_lat),
       .data_out_a(cpu_data_out),
       .wr_n_a(wr_n_a),
       .ce_a(1),
@@ -239,7 +250,7 @@ module nrom #(
       .clk_b(gclk),
       .addr_b(LED_DATA_ADDR),
       .data_in_b(8'h00),
-      .data_out_b(led),
+      .data_out_b(led_mem),
       .wr_n_b(1),
       .ce_b(1)
   );
@@ -249,8 +260,8 @@ module nrom #(
       .INIT_FILE(CHR_MEM_INIT_FILE)
   ) chr_mem (
       .clk_a(gclk),
-      .addr_a(ppu_addr_lat),
-      .data_in_a(ppu_data_in_lat),
+      .addr_a(ppu_addr_lat[12:0]),
+      .data_in_a(0),
       .data_out_a(ppu_data_out),
       .wr_n_a(1),
       .ce_a(1)
