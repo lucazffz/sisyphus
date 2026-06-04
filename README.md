@@ -12,6 +12,8 @@ Mapper reconfigurability is achieved via **Dynamic Function eXchange (DFX)**, wh
 |:-:|:-:|
 | ![Super Mario Bros. gameplay](images/super-mario-bros-gameplay.jpg) | ![Ice Climber gameplay](images/ice-climbers-gameplay.jpg) |
 
+> **Note:** Both titles exhibit minor graphical glitches and consistently freeze or crash during gameplay. Small variations in the cartridge connector insertion angle frequently cause the CPU to halt immediately after reset via a JAM instruction — a known signal integrity limitation of the perfboard assembly. Donkey Kong (also NROM) runs more stably and rarely crashes.
+
 See [`docs/bachelors-thesis.pdf`](docs/bachelors-thesis.pdf) for the full project report.
 
 ## Prerequisites
@@ -29,14 +31,14 @@ Additionally, other tools used for development are managed through the [`flake.n
 The build is split between hardware and software. Both subdirectories have their own `Makefile` and `README.md` with detailed instructions. See which targets are available by running:
 
 ```sh
-make -C hw help
+make -C hw/fpga help
 ```
 
 ```sh
 make -C sw help
 ```
 
-The software build pipline is fully automated by running ```make -C sw all```. However, the hardware currently requires you to generate a Vivado project via ```make -C hw edit``` and manually generete the .XSA hardware handoff. This must be done before building the software.
+The software build pipline is fully automated by running ```make -C sw all```. However, the hardware currently requires you to generate a Vivado project via ```make -C hw/fpga edit``` and manually generete the .XSA hardware handoff. This must be done before building the software.
 
 See [`hw/README.md`](hw/README.md) and [`sw/README.md`](sw/README.md) for the full build flows.
 
@@ -51,10 +53,9 @@ Regardless, after building the software and hardware, the generated `BOOT.BIN` f
 
 ```
 sisyphus/
-├── .env                        # Shared build configuration (board, part, CPU, etc.)
-├── shared.mk                   # Shared Makefile — includes .env, defines derived paths
+├── .env                        # Shared build configuration 
 ├── scripts/
-│   └── shared.tcl              # Shared Tcl utilities: .env loader, log/warn/fatal helpers
+│   └── shared.tcl              # Shared Tcl utilities
 ├── hw/                         # FPGA PL design and physical hardware (see hw/README.md)
 │   ├── fpga/                   # Vivado block design + RTL
 │   ├── cic/                    # CIC lockout bypass firmware for ATtiny13A
@@ -62,10 +63,12 @@ sisyphus/
 │   └── schematic/              # KiCad schematic for the interface board
 ├── sw/                         # ARM bare-metal software — Vitis (see sw/README.md)
 ├── docs/
-│   └── bachelors-thesis.pdf    # Full design report
+│   └── bachelors-thesis.pdf    # Full project report
 ├── images/                     # Photos and screenshots
 ├── tests/
-│   └── cc-validation/          # Clock-cycle accurate Verilog testbenches
+│   └── cc-validation/          # Cartridge connector signal integrity validation tests
 ├── sisyphus.xsa                # Hardware handoff file exported from Vivado
 └── flake.nix                   # Nix development environment
 ```
+
+> **NOTE:** The `tests/cc-validation` directory is a remnent of the development process and should be removed/reworked. Currently, it contains a custom hardware design based on the NROM mapper and a family of test ROMs for verifying the connection between the NES and ZedBaord.
