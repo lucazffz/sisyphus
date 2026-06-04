@@ -2,14 +2,7 @@ include ../.env
 
 ifeq ($(XILINX_VITIS),)
 msg := Could not find 'XLINIX_VITIS' on path. \
-Run 'source path/to/your/vitis/installation/settings64.sh'
-$(error $(msg))
-endif
-
-VITIS_VERSION  := $(shell $(XILINX_VITIS)/bin/vitis --version 2>&1 | grep -oP '(?<=v)\d+\.\d+')
-
-ifneq ($(VITIS_REQUIRED), $(VITIS_VERSION))
-msg := Vitis $(VITIS_REQUIRED) required, found $(VITIS_VERSION)
+	   Run 'source path/to/vitis/settings64.sh'
 $(error $(msg))
 endif
 
@@ -86,7 +79,7 @@ endef
 LOG := [$(NAME)]
 
 # === PHONY TARGETS ===========================================================
-.PHONY: all run elf platform compile-commands bootimage help \
+.PHONY: all run elf platform compile-commands bootimage help check-vitis-version \
 		clean clean-elf clean-platform clean-compile-commands clean-bootimage
 .DEFAULT_GOAL := all
 
@@ -106,18 +99,26 @@ clean-bootimage: ;rm -f $(BOOTBIN)
 
 help:
 	@printf "Usage: make [target]\n\n"
-	@printf "Build targets:\n"
-	@printf "  all                  Build BOOT.BIN and compile_commands.json (default)\n"
-	@printf "  elf                  Build ELF binary only\n"
-	@printf "  platform             Build Vitis platform\n"
-	@printf "  bootimage            Build BOOT.BIN from existing ELF\n"
-	@printf "  compile-commands     Generate compile_commands.json for LSP\n"
-	@printf "\nClean targets:\n"
-	@printf "  clean                Remove entire build directory\n"
-	@printf "  clean-elf            Remove ELF binary\n"
-	@printf "  clean-platform       Remove platform build stamps (force rebuild)\n"
-	@printf "  clean-bootimage      Remove BOOT.BIN\n"
+	@printf "  all                     Build BOOT.BIN and compile_commands.json (default)\n"
+	@printf "  check-vitis-version     Ensure that Vitis is the correct version\n"
+	@printf "  elf                     Build ELF binary only\n"
+	@printf "  platform                Build Vitis platform\n"
+	@printf "  bootimage               Build BOOT.BIN from existing ELF\n"
+	@printf "  compile-commands        Generate compile_commands.json for LSP\n\n"
+	@printf "  clean                   Remove entire build directory\n"
+	@printf "  clean-elf               Remove ELF binary\n"
+	@printf "  clean-platform          Remove platform build stamps (force rebuild)\n"
+	@printf "  clean-bootimage         Remove BOOT.BIN\n"
 	@printf "  clean-compile-commands  Remove compile_commands.json\n"
+
+check-vitis-version:
+	@echo "$(LOG) Checking the version of Vitis"
+	@VITIS_VERSION=$$($(XILINX_VITIS)/bin/vitis --version 2>&1 | grep -oP '(?<=v)\d+\.\d+'); \
+	if [ "$$VITIS_VERSION" != "$(VITIS_REQUIRED)" ]; then \
+		echo "$(LOG) ERROR: Vitis $(VITIS_REQUIRED) required, found $$VITIS_VERSION"; \
+		exit 1; \
+	fi; \
+	echo "$(LOG) Success, got required version $(VITIS_REQUIRED)"
 
 # TODO: implement debugger target using GDB
 # gdb: $(TARGET).elf
