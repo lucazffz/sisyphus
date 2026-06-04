@@ -1,7 +1,5 @@
 # Sisyphus
 
-> **Archived:** This repository serves as the academic record accompanying the bachelor's thesis. Continued development is maintained at [lucazffz/sisyphus](https://github.com/lucazffz/sisyphus).
-
 A flash cartridge prototype for the Nintendo Entertainment System (NES) using FPGA-based hardware emulation. Sisyphus plugs into the NES cartridge slot and replaces a standard game cartridge, executing NES 2.0 ROM files loaded from an SD card.
 
 ![Sisyphus physical assembly](images/sisyphus-physical-connection.png)
