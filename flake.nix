@@ -14,10 +14,12 @@
     {
       devShells.${system}.default = pkgs.mkShellNoCC {
         packages = with pkgs; [
+          picocom
           mesen
           cc65
           verible
           veridian
+          clang-tools
         ];
 
         shellHook = ''

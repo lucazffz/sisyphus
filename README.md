@@ -12,21 +12,40 @@ Mapper reconfigurability is achieved via **Dynamic Function eXchange (DFX)**, wh
 |:-:|:-:|
 | ![Super Mario Bros. gameplay](images/super-mario-bros-gameplay.jpg) | ![Ice Climber gameplay](images/ice-climbers-gameplay.jpg) |
 
-See [`docs/bachelors-thesis.pdf`](docs/bachelors-thesis.pdf) for the full design report.
+See [`docs/bachelors-thesis.pdf`](docs/bachelors-thesis.pdf) for the full project report.
 
 ## Prerequisites
 
-| Tool | Version |
-|------|---------|
-| Xilinx Vivado | 2025.2 |
-| Xilinx Vitis | 2025.2 |
-
-Both tools must be sourced before building:
+The project uses the Xilinx Vivado and Vitis toolchains. See Digilent's installation guide for the ZedBoard [here](https://digilent.com/reference/programmable-logic/guides/installing-vivado-and-vitis). Version **2025.2** is required. Manually add them to your path by running:
 
 ```sh
-source /path/to/Xilinx/Vivado/2025.2/settings64.sh
-source /path/to/Xilinx/Vitis/2025.2/settings64.sh
+source /path/to/Xilinx/Vivado/2025.2/settings64.sh && source /path/to/Xilinx/Vitis/2025.2/settings64.sh
 ```
+
+Additionally, other tools used for development are managed through the [`flake.nix`](flake.nix) flake. To utalize it, make sure to have the [Nix](https://nixos.org/download/) package manager installed. In the repository root directory, run the flake via ```nix develop .```.
+
+## Build
+
+The build is split between hardware and software. Both subdirectories have their own `Makefile` and `README.md` with detailed instructions. See which targets are available by running:
+
+```sh
+make -C hw help
+```
+
+```sh
+make -C sw help
+```
+
+The software build pipline is fully automated by running ```make -C sw all```. However, the hardware currently requires you to generate a Vivado project via ```make -C hw edit``` and manually generete the .XSA hardware handoff. This must be done before building the software.
+
+See [`hw/README.md`](hw/README.md) and [`sw/README.md`](sw/README.md) for the full build flows.
+
+
+## Usage
+
+If you want to run Sisyphus you're out of luck. It requires a converter board from the ZedBoard's FMC LPC connector to the NES cartridge connector. During development, this was achieved using an [AMD FMC XM105 Debug Card](https://www.amd.com/en/products/adaptive-socs-and-fpgas/board-accessories/hw-fmc-xm105-g.html) together with a DIY perfboard (see image above). Naturally, developing a PCB is on the todo list.
+
+Regardless, after building the software and hardware, the generated `BOOT.BIN` file together with all mapper partial bitstreams (exported as binary files) must be placed on an FAT32 formatted SD card and inserted into the ZedBoard. The mapper partial bitstreams must follow the naming convention `<mapper_name>_p.bin`. Alternatively, its possible to run over JTAG by execution ```make -C sw run```. However, the mapper partial bitstreams must still be present on the SD card.
 
 ## Project Structure
 
@@ -50,20 +69,3 @@ sisyphus/
 ├── sisyphus.xsa                # Hardware handoff file exported from Vivado
 └── flake.nix                   # Nix development environment
 ```
-
-## Build Overview
-
-The build is split between hardware and software. Both subdirectories have their own `Makefile` and `README.md` with detailed instructions.
-
-```sh
-# 1. Build FPGA bitstream and export .xsa (hw/fpga/)
-make -C hw/fpga edit          # Open block design in Vivado GUI
-
-# 2. Build ARM software and create BOOT.BIN (sw/)
-make -C sw all
-
-# 3. Program board and run
-make -C sw run
-```
-
-See [`hw/README.md`](hw/README.md) and [`sw/README.md`](sw/README.md) for the full build flows.
