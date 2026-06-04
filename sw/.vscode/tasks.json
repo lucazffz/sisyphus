@@ -42,15 +42,5 @@
       },
       "problemMatcher": []
     },
-    {
-      "label": "debug",
-      "type": "shell",
-      "command": "make gdb",
-      "presentation": {
-        "reveal": "always",
-        "panel": "shared"
-      },
-      "problemMatcher": []
-    },
   ]
 }

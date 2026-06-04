@@ -145,11 +145,11 @@ $(CCJSON): $(SRCS) $(PLATFORM_BUILD_STAMP)
 	) > $@
 
 $(BOOTBIN): $(BIF)
-	@echo "$(LOG) Create bootimage at '$(BOOTBIN)'"
+	@echo "$(LOG) Creating bootimage at '$(BOOTBIN)'"
 	$(BOOTGEN) -image $(BIF) -arch zynq -o $(BOOTBIN) -w on
 
 $(BIF): $(ELF)
-	@echo "$(LOG) Create .bif at '$(BIF)'"
+	@echo "$(LOG) Creating.bif at '$(BIF)'"
 	$(file > $@, $(BIF_CONTENT))
 
 $(STAMP_DIR): | $(BUILD_DIR)
@@ -159,16 +159,18 @@ $(BUILD_DIR):
 	mkdir -p $@
 
 $(BUILD_DIR)/%.o: $(SRC_DIR)/%.c $(PLATFORM_BUILD_STAMP)
+	@echo "$(LOG) Compiling $(SRCS)"
 	$(CC) $(CFLAGS) -c $< -o $@
 
 $(ELF): $(OBJS) $(PLATFORM_BUILD_STAMP)
+	@echo "$(LOG) Linking $(OBJS) into $@"
 	$(LD) $(OBJS) $(LDFLAGS) -o $@
 
 $(PLATFORM_CREATE_STAMP): | $(BUILD_DIR) $(STAMP_DIR)
 	@rm -rf $(BUILD_DIR)/$(PLATFORM)
-	@echo "$(LOG) Create platform '$(PLATFORM)' from '$(XSA_PATH)'"
+	@echo "$(LOG) Creating platform '$(PLATFORM)' from '$(XSA_PATH)'"
 	$(VITIS) -s $(PLATFORM_CREATE_SCRIPT) $(XSA_PATH) $(PLATFORM_WORKSPACE) && touch $@
 
 $(PLATFORM_BUILD_STAMP): $(PLATFORM_CREATE_STAMP)
-	@echo "$(LOG) Build platform '$(PLATFORM)'"
+	@echo "$(LOG) Building platform '$(PLATFORM)'"
 	$(VITIS) -s $(PLATFORM_BUILD_SCRIPT) $(PLATFORM_WORKSPACE) && touch $@
