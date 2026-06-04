@@ -22,9 +22,11 @@ load_dotenv(f"{script_dir}/../../.env")
 XSA       = Path(sys.argv[1]).resolve()
 WORKSPACE = Path(sys.argv[2]).resolve()
 PLATFORM  = WORKSPACE.name
-CPU          = os.getenv("CPU")
-OS_NAME      = os.getenv("OS")
-DOMAIN       = os.getenv("DOMAIN")
+
+# panics if unable to get env var
+CPU          = os.environ["CPU"]
+OS_NAME      = os.environ["OS"]
+DOMAIN       = os.environ["DOMAIN"]
 
 if not XSA.exists():
     fatal(f"XSA not found at {XSA}")

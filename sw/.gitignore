@@ -3,6 +3,8 @@
 /export
 /.cache
 
+__pycache__/
+
 # Ignore object files and dependent files
 .o
 .d
